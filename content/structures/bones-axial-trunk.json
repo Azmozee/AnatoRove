@@ -1,0 +1,1832 @@
+{
+  "schemaVersion": "1.2.0",
+  "datasetId": "canis.structures.bones-axial-trunk.v1",
+  "species": "Canis lupus familiaris",
+  "reviewStatus": "draft_pending_veterinary_review",
+  "sourceDocuments": [
+    {
+      "pdfFilename": "media_1795150986564_0df517ee.pdf",
+      "deckTitle": "THORAX (Ribs, Sternum)",
+      "totalPages": 9
+    },
+    {
+      "pdfFilename": "media_1795150986568_6e750390.pdf",
+      "deckTitle": "BONES OF THE NECK, VERTEBRAL COLUMN (and Joints/Ligaments)",
+      "totalPages": 48
+    },
+    {
+      "pdfFilename": "media_1795150986573_b88d74f5.pdf",
+      "deckTitle": "SKELETAL SYSTEM",
+      "author": "Joseph Martin G. Jarcia, DVM (BUCAF)",
+      "totalPages": 24
+    }
+  ],
+  "canineVertebralFormula": {
+    "formula": "C7, T13, L7, S3, Cd 20–24",
+    "notes": "Number of vertebrae is constant in dogs except for caudal (coccygeal) vertebrae. Slide p. 5 photo lists coccygeal 20–23, table p. 6 lists Cd 20–24, and slide p. 36 notes average 20 (range 6–24 depending on breed/tail length).",
+    "sourceCitations": [
+      {
+        "pdfFilename": "media_1795150986568_6e750390.pdf",
+        "deckTitle": "BONES OF THE NECK, VERTEBRAL COLUMN",
+        "pdfPages": [
+          1,
+          5,
+          6,
+          36
+        ]
+      }
+    ]
+  },
+  "typicalVertebraAnatomy": {
+    "classification": "Irregular bone",
+    "functionsOfVertebralColumn": [
+      "Protects the spinal cord",
+      "Supports the head",
+      "Serves as muscle attachment"
+    ],
+    "components": {
+      "body": "Thick, spool-shaped ventral portion; convex cranially and concave caudally to articulate with adjacent vertebrae via fibrocartilage intervertebral discs (shock absorbers).",
+      "vertebralArch": "Dorsal part arising from body; consists of paired pedicles (walls) and paired laminae (roof).",
+      "vertebralForamenAndCanal": "Opening formed by arch and body; successive foramina form the vertebral canal housing the spinal cord.",
+      "sevenProcesses": "1 spinous process (dorsal projection for muscle attachment), 2 transverse processes (lateral extensions for muscle attachment), and 4 articular processes (2 cranial, 2 caudal forming synovial joints with adjacent vertebrae)."
+    },
+    "sourceCitations": [
+      {
+        "pdfFilename": "media_1795150986568_6e750390.pdf",
+        "deckTitle": "BONES OF THE NECK, VERTEBRAL COLUMN",
+        "pdfPages": [
+          2,
+          3,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      {
+        "pdfFilename": "media_1795150986573_b88d74f5.pdf",
+        "deckTitle": "SKELETAL SYSTEM",
+        "pdfPages": [
+          6
+        ]
+      }
+    ]
+  },
+  "thoracicCageSummary": {
+    "definition": "Bony cavity formed by the sternum, ribs, costal cartilages, and bodies of the thoracic vertebrae; protects and encloses thoracic organs such as lungs and heart.",
+    "thoracicInlet": "Bounded cranially by 1st pair of ribs, sternum (manubrium), and dorsally by T1 (NOTE: slide p. 8 erroneously says 'last cervical vertebra' — flagged for veterinary review).",
+    "thoracicOutlet": "Caudal opening sealed by the diaphragm.",
+    "sourceCitations": [
+      {
+        "pdfFilename": "media_1795150986564_0df517ee.pdf",
+        "deckTitle": "THORAX (Ribs, Sternum)",
+        "pdfPages": [
+          1,
+          2,
+          8
+        ]
+      }
+    ]
+  },
+  "structures": [
+    {
+      "id": "canis.bone.atlas",
+      "name": "Atlas (C1)",
+      "commonName": "First cervical vertebra",
+      "group": "Vertebral column — Cervical (atypical)",
+      "skeletonDivision": "Axial skeleton",
+      "classification": "Irregular bone",
+      "bodyRegion": "Neck (cervical region)",
+      "paired": false,
+      "shortDefinition": "Atypical first cervical vertebra that supports the skull; lacks a typical vertebral body and spinous process, replacing the body with a ventral arch.",
+      "function": "Supports the head and articulates with the occipital condyles at the atlanto-occipital ('yes') joint for flexion and extension, and pivots around the dens of the axis.",
+      "keyLandmarks": [
+        "Wings of the atlas (broad modified transverse processes; palpable landmark)",
+        "Ventral arch (replaces vertebral body; articulates with dens)",
+        "Dorsal arch",
+        "Transverse foramen (passes through wing)",
+        "Lateral vertebral foramen",
+        "Atlanto-occipital space (clinical landmark for cerebellomedullary CSF tap)"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_6e750390.pdf",
+          "deckTitle": "BONES OF THE NECK, VERTEBRAL COLUMN",
+          "pdfPages": [
+            4,
+            5,
+            13,
+            15,
+            16,
+            17,
+            20,
+            21
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [
+        "ANATOMICAL CORRECTION APPLIED: Removed erroneous levator scapulae/serratus ventralis attachment from wings of atlas (serratus ventralis cervicis attaches to C3–C7 in dogs)."
+      ],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-full-skeleton-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "midline/left",
+          "x": 0.232,
+          "y": 0.205,
+          "historicalPlateRef": "1.H.",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "1 (First cervical vertebra, C1 — ring-shaped vertebra without body or spinous process)",
+      "primaryPlateId": "plate-b4-vertebrae-thorax",
+      "specificParts": [
+        {
+          "partId": "canis.bone.atlas.part.wings_of_atlas",
+          "parentId": "canis.bone.atlas",
+          "parentName": "Atlas (C1)",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Wings of atlas (Expanded transverse processes)",
+          "latinName": "Alae atlantis",
+          "category": "process",
+          "description": "Wide, flat horizontal lateral shelves palpable just behind the skull; concave ventrally (atlantal fossa).",
+          "attachmentsOrContents": "Insertion/origin of obliquus capitis caudalis, obliquus capitis cranialis, rectus capitis lateralis, omotransversarius, and longissimus atlantis (note: serratus ventralis cervicis arises from C3–C7, not C1).",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.078,
+          "y": 0.142,
+          "px": 125,
+          "py": 156,
+          "zoomScale": 4.5,
+          "viewBox": "0 34 356 244"
+        },
+        {
+          "partId": "canis.bone.atlas.part.dorsal_ventral_arches_tubercles",
+          "parentId": "canis.bone.atlas",
+          "parentName": "Atlas (C1)",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Dorsal arch (+ Dorsal tubercle) & Ventral arch (+ Ventral tubercle)",
+          "latinName": "Arcus dorsalis (Tuberculum dorsale) & Arcus ventralis (Tuberculum ventrale)",
+          "category": "tubercle",
+          "description": "Ring formed by a wider dorsal arch and narrower ventral arch replacing the vertebral body.",
+          "attachmentsOrContents": "Dorsal tubercle: insertion of rectus capitis dorsalis minor; Ventral tubercle: insertion of longus colli.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.204,
+          "y": 0.131,
+          "px": 326,
+          "py": 144,
+          "zoomScale": 4.5,
+          "viewBox": "148 22 356 244"
+        },
+        {
+          "partId": "canis.bone.atlas.part.cranial_caudal_foveae_fovea_dentis",
+          "parentId": "canis.bone.atlas",
+          "parentName": "Atlas (C1)",
+          "structureType": "bone_landmark",
+          "index": 3,
+          "name": "Cranial articular foveae, Caudal articular foveae & Fovea dentis",
+          "latinName": "Foveae articulares craniales et caudales & Fovea dentis",
+          "category": "articular_surface",
+          "description": "Deep cup-like cranial sockets for the occipital condyles, shallow caudal facets for the axis (C2), and a smooth groove (fovea dentis) on the dorsal floor of the ventral arch.",
+          "attachmentsOrContents": "Fovea dentis cradles the dens of the axis held down by the transverse ligament of the atlas.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.226,
+          "y": 0.321,
+          "px": 362,
+          "py": 353,
+          "zoomScale": 4.5,
+          "viewBox": "184 231 356 244"
+        },
+        {
+          "partId": "canis.bone.atlas.part.alar_notch_lateral_transverse_foramina",
+          "parentId": "canis.bone.atlas",
+          "parentName": "Atlas (C1)",
+          "structureType": "bone_landmark",
+          "index": 4,
+          "name": "Alar notch (Incisura alaris), Lateral vertebral foramen & Transverse foramen",
+          "latinName": "Incisura alaris, Foramen vertebrale laterale & Foramen transversarium",
+          "category": "foramen",
+          "description": "In dogs, the cranial border of the wing has an open alar notch (instead of a closed alar foramen), paired with the dorsal lateral vertebral foramen and caudal transverse foramen.",
+          "attachmentsOrContents": "Transmits the first cervical spinal nerve (C1) and the vertebral artery & vein into the cranial cavity.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.105,
+          "y": 0.377,
+          "px": 168,
+          "py": 415,
+          "zoomScale": 4.5,
+          "viewBox": "0 293 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.228,
+          "y": 0.208,
+          "zoomScale": 2.4,
+          "viewBox": "31 0 667 458"
+        },
+        {
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.145,
+          "y": 0.245,
+          "zoomScale": 2.4,
+          "viewBox": "0 41 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Atlas (Vertebra cervicalis I)",
+      "laterality": "unpaired (midline)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.occipital",
+          "name": "Occipital bone (occipital condyles)",
+          "relation": "Atlanto-occipital (\"yes\") synovial joint cranially"
+        },
+        {
+          "structureId": "canis.bone.axis",
+          "name": "Axis (C2 — dens & cranial articular surfaces)",
+          "relation": "Atlanto-axial (\"no\") pivot synovial joint caudally"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.axis",
+      "name": "Axis (C2)",
+      "commonName": "Second cervical vertebra (epistropheus)",
+      "group": "Vertebral column — Cervical (atypical)",
+      "skeletonDivision": "Axial skeleton",
+      "classification": "Irregular bone",
+      "bodyRegion": "Neck (cervical region)",
+      "paired": false,
+      "shortDefinition": "Atypical second cervical vertebra featuring a large, elongated blade-like spinous process and a cranial peg-like dens (odontoid process).",
+      "function": "Forms a pivot articulation with the atlas ('no' joint) allowing head rotation and provides broad attachment for cervical muscles and the nuchal ligament.",
+      "keyLandmarks": [
+        "Dens / odontoid process (peg-like cranial projection)",
+        "Elongated blade-like spinous process (nuchal ligament attachment)",
+        "Transverse foramen",
+        "Transverse processes and caudal articular processes"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_6e750390.pdf",
+          "deckTitle": "BONES OF THE NECK, VERTEBRAL COLUMN",
+          "pdfPages": [
+            4,
+            5,
+            13,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-full-skeleton-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "midline/left",
+          "x": 0.248,
+          "y": 0.232,
+          "historicalPlateRef": null,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "1 (Second cervical vertebra, C2 — longest vertebra of the body, pivot for head rotation)",
+      "primaryPlateId": "plate-b4-vertebrae-thorax",
+      "specificParts": [
+        {
+          "partId": "canis.bone.axis.part.dens_odontoid_process",
+          "parentId": "canis.bone.axis",
+          "parentName": "Axis (C2)",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Dens (Odontoid process)",
+          "latinName": "Dens",
+          "category": "process",
+          "description": "Peg-like cranioventrally projecting pivot tooth extending from the cranial body of the axis into the ventral arch of the atlas (embryonic body of C1).",
+          "attachmentsOrContents": "Anchored by the apical ligament of the dens, paired alar ligaments (to occipital bone), and held by the transverse ligament of the atlas.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.248,
+          "y": 0.142,
+          "px": 397,
+          "py": 156,
+          "zoomScale": 4.5,
+          "viewBox": "219 34 356 244"
+        },
+        {
+          "partId": "canis.bone.axis.part.spinous_process_axis",
+          "parentId": "canis.bone.axis",
+          "parentName": "Axis (C2)",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Blade-like Spinous process of axis",
+          "latinName": "Processus spinosus axis",
+          "category": "process",
+          "description": "Long, high, laterally compressed sagittal crest overhanging the dorsal arch of the atlas cranially and bifurcating caudally into the caudal articular processes.",
+          "attachmentsOrContents": "Caudal end gives cranial attachment to the canine nuchal ligament; lateral surfaces attach obliquus capitis caudalis and rectus capitis dorsalis major.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.402,
+          "y": 0.186,
+          "px": 643,
+          "py": 205,
+          "zoomScale": 4.5,
+          "viewBox": "465 83 356 244"
+        },
+        {
+          "partId": "canis.bone.axis.part.cranial_caudal_articular_transverse_axis",
+          "parentId": "canis.bone.axis",
+          "parentName": "Axis (C2)",
+          "structureType": "bone_landmark",
+          "index": 3,
+          "name": "Cranial articular surfaces, Caudal articular processes, Transverse processes & Transverse foramen",
+          "latinName": "Facies articulares craniales, Processus transversus & Foramen transversarium",
+          "category": "articular_surface",
+          "description": "Saddle-shaped cranial articular condyles flanking the dens, small caudolaterally directed single-tipped transverse processes pierced by the transverse foramen, and deep cranial vertebral notches.",
+          "attachmentsOrContents": "Rotational pivot of the atlanto-axial ('no') joint; transverse foramen transmits the vertebral artery.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.32,
+          "y": 0.39,
+          "px": 512,
+          "py": 429,
+          "zoomScale": 4.5,
+          "viewBox": "334 307 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.248,
+          "y": 0.232,
+          "zoomScale": 2.4,
+          "viewBox": "63 26 667 458"
+        },
+        {
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.315,
+          "y": 0.245,
+          "zoomScale": 2.4,
+          "viewBox": "171 41 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Axis (Vertebra cervicalis II)",
+      "laterality": "unpaired (midline)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.atlas",
+          "name": "Atlas (C1 — fovea dentis & caudal articular foveae)",
+          "relation": "Atlanto-axial pivot joint cranially"
+        },
+        {
+          "structureId": "canis.bone.cervical_vertebrae",
+          "name": "Third cervical vertebra (C3)",
+          "relation": "Intervertebral symphysis (disc) and synovial zygapophyseal joints caudally"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.cervical_vertebrae",
+      "name": "Cervical vertebrae (C1–C7)",
+      "commonName": "Neck vertebrae",
+      "group": "Vertebral column — Cervical",
+      "skeletonDivision": "Axial skeleton",
+      "classification": "Irregular bones",
+      "bodyRegion": "Neck (cervical region)",
+      "paired": false,
+      "shortDefinition": "Seven vertebrae forming the bony axis of the canine neck; C1 (atlas) and C2 (axis) are atypical, while C3–C7 form the remainder of the neck.",
+      "function": "Supports and moves the head and neck, protects the cervical spinal cord, and transmits the vertebral vessels through the transverse canal.",
+      "keyLandmarks": [
+        "Transverse foramen (present in C1–C6, forming the transverse canal; absent in C7)",
+        "C6 transverse processes: large ventral plate-like projections ('sleds' / ventral lamina)",
+        "C7: taller spinous process and no transverse foramen",
+        "Clinical significance: Wobbler syndrome (cervical spondylomyelopathy — narrowing of cervical vertebral canal compressing spinal cord; predisposed breeds noted include Doberman Pinschers, Great Danes, Basset Hounds, Borzois)"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_6e750390.pdf",
+          "deckTitle": "BONES OF THE NECK, VERTEBRAL COLUMN",
+          "pdfPages": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            13,
+            14,
+            16,
+            19,
+            21,
+            23
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [
+        "Slide p. 23 mentions horses (Thoroughbreds) alongside dog breeds for Wobbler syndrome — horse reference excluded from dog-only main card."
+      ],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-full-skeleton-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "midline/left",
+          "x": 0.264,
+          "y": 0.295,
+          "historicalPlateRef": null,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "7 total cervical vertebrae (Atlas C1, Axis C2, and typical/transitional C3, C4, C5, C6, C7)",
+      "primaryPlateId": "plate-b4-vertebrae-thorax",
+      "specificParts": [
+        {
+          "partId": "canis.bone.cervical_vertebrae.part.cervical_body_arch_articular_processes",
+          "parentId": "canis.bone.cervical_vertebrae",
+          "parentName": "Cervical vertebrae (C1–C7)",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Vertebral body (Ventral crest), Arch, Spinous process & Cranial/Caudal articular processes (C3–C7)",
+          "latinName": "Corpus, Arcus, Processus spinosus & Processus articulares",
+          "category": "articular_surface",
+          "description": "Bodies decrease slightly in length from C3 to C7; spinous processes heighten progressively from a low crest on C3 to a tall spine on C7; wide flat articular facets permit free neck mobility.",
+          "attachmentsOrContents": "Attachments of longus colli, multifidus cervicis, spinalis cervicis, and intertransversarii.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.418,
+          "y": 0.142,
+          "px": 669,
+          "py": 156,
+          "zoomScale": 4.5,
+          "viewBox": "491 34 356 244"
+        },
+        {
+          "partId": "canis.bone.cervical_vertebrae.part.bifid_transverse_process_c6_lamina",
+          "parentId": "canis.bone.cervical_vertebrae",
+          "parentName": "Cervical vertebrae (C1–C7)",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Bifid transverse processes (C3–C5), Expanded ventral lamina of C6 & Single transverse process of C7",
+          "latinName": "Processus transversus (Tuberculum ventrale et dorsale; Lamina ventralis C6)",
+          "category": "process",
+          "description": "C3–C5 have two-pronged (cranial/ventral and caudal/dorsal) transverse processes; C6 features a large plate-like sagittally expanded ventral lamina; C7 has a single stout transverse process.",
+          "attachmentsOrContents": "Origin/insertion of scalenus, longus capitis, longus colli, and serratus ventralis cervicis.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.572,
+          "y": 0.186,
+          "px": 915,
+          "py": 205,
+          "zoomScale": 4.5,
+          "viewBox": "737 83 356 244"
+        },
+        {
+          "partId": "canis.bone.cervical_vertebrae.part.transverse_foramen_c1_to_c6_c7_costal_fovea",
+          "parentId": "canis.bone.cervical_vertebrae",
+          "parentName": "Cervical vertebrae (C1–C7)",
+          "structureType": "bone_landmark",
+          "index": 3,
+          "name": "Transverse foramen (Foramen transversarium in C1–C6; absent in C7) & Caudal costal fovea of C7",
+          "latinName": "Foramen transversarium (C1–C6) & Fovea costalis caudalis (C7)",
+          "category": "foramen",
+          "description": "Successive transverse foramina in C1–C6 form the transverse canal for the vertebral artery, vein, and sympathetic nerve (absent in C7, which instead bears paired caudal costal foveae for the heads of the 1st ribs).",
+          "attachmentsOrContents": "Protects vertebral vessels ascending to the brain.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.49,
+          "y": 0.39,
+          "px": 784,
+          "py": 429,
+          "zoomScale": 4.5,
+          "viewBox": "606 307 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.276,
+          "y": 0.292,
+          "zoomScale": 2.4,
+          "viewBox": "108 92 667 458"
+        },
+        {
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.485,
+          "y": 0.245,
+          "zoomScale": 2.4,
+          "viewBox": "443 41 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Vertebrae cervicales (C1–C7)",
+      "laterality": "unpaired (midline series)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.occipital",
+          "name": "Occipital bone",
+          "relation": "Cranially at C1 (atlanto-occipital joint)"
+        },
+        {
+          "structureId": "canis.bone.atlas",
+          "name": "Atlas (C1)",
+          "relation": "First element of cervical series"
+        },
+        {
+          "structureId": "canis.bone.axis",
+          "name": "Axis (C2)",
+          "relation": "Second element of cervical series articulating with C3"
+        },
+        {
+          "structureId": "canis.bone.thoracic_vertebrae",
+          "name": "First thoracic vertebra (T1)",
+          "relation": "Cervicothoracic intervertebral junction (C7–T1)"
+        },
+        {
+          "structureId": "canis.bone.ribs",
+          "name": "First pair of ribs (head)",
+          "relation": "Caudal costal fovea on C7 body participates in 1st costovertebral joint"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.thoracic_vertebrae",
+      "name": "Thoracic vertebrae (T1–T13)",
+      "commonName": "Chest / rib-bearing vertebrae",
+      "group": "Vertebral column — Thoracic",
+      "skeletonDivision": "Axial skeleton",
+      "classification": "Irregular bones",
+      "bodyRegion": "Thorax / upper back (thoracic region)",
+      "paired": false,
+      "shortDefinition": "Thirteen vertebrae forming the dorsal roof of the thorax, characterized by tall spinous processes, short bodies, and costal articular facets for the 13 pairs of ribs.",
+      "function": "Supports the rib cage, protects the thoracic spinal cord, and anchors epaxial back muscles and the supraspinous/nuchal ligaments.",
+      "keyLandmarks": [
+        "Costal foveae (cranial and caudal facets on body forming synovial joints with rib heads)",
+        "Transverse fovea (costal fovea on transverse process articulating with rib tubercle)",
+        "Tall spinous processes (longest cranially)",
+        "Anticlinal vertebra (T11 in dogs): vertebra with the most vertically oriented spinous process; spines cranial to T11 incline caudally and spines caudal to T11 incline cranially (key radiographic landmark)",
+        "Mamillary processes and accessory processes (present from mid-thoracic through lumbar vertebrae)"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_6e750390.pdf",
+          "deckTitle": "BONES OF THE NECK, VERTEBRAL COLUMN",
+          "pdfPages": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            10,
+            24,
+            25,
+            26,
+            27,
+            28,
+            30
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986564_0df517ee.pdf",
+          "deckTitle": "THORAX (Ribs, Sternum)",
+          "pdfPages": [
+            2,
+            5,
+            6
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [
+        "Comparative non-canine anticlinal numbers (Equine 16, Bovine 13, Ovine 13, Porcine 10) on p. 27 excluded from main dog card."
+      ],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-full-skeleton-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "midline/left",
+          "x": 0.425,
+          "y": 0.318,
+          "historicalPlateRef": "12.R.",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "13 thoracic vertebrae (T1–T13; constant 13 in domestic dogs)",
+      "primaryPlateId": "plate-b4-vertebrae-thorax",
+      "specificParts": [
+        {
+          "partId": "canis.bone.thoracic_vertebrae.part.thoracic_spinous_processes_t11_anticlinal",
+          "parentId": "canis.bone.thoracic_vertebrae",
+          "parentName": "Thoracic vertebrae (T1–T13)",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Tall Spinous processes (T1–T10 caudally sloped) & T11 Anticlinal vertebra (vertical)",
+          "latinName": "Processus spinosus & Vertebra anticlinalis (T11)",
+          "category": "process",
+          "description": "Long, high dorsal spines (tallest at T1–T3/withers): T1–T10 slope caudally, T11 stands vertically (the radiographic Anticlinal Vertebra landmark), and T12–T13 slope cranially like lumbar vertebrae.",
+          "attachmentsOrContents": "Cranial attachment of nuchal ligament on T1; attachments of trapezius, rhomboideus, latissimus dorsi, spinalis, and supraspinous ligament.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.598,
+          "y": 0.142,
+          "px": 957,
+          "py": 156,
+          "zoomScale": 4.5,
+          "viewBox": "779 34 356 244"
+        },
+        {
+          "partId": "canis.bone.thoracic_vertebrae.part.cranial_caudal_transverse_costal_foveae",
+          "parentId": "canis.bone.thoracic_vertebrae",
+          "parentName": "Thoracic vertebrae (T1–T13)",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Cranial costal fovea, Caudal costal fovea & Transverse costal fovea (for Rib Head & Tubercle)",
+          "latinName": "Fovea costalis cranialis, caudalis et transversalis",
+          "category": "articular_surface",
+          "description": "Adjacent cranial and caudal demi-facets on the vertebral bodies cup the head of each rib across the intervertebral disc, while the facet on the short transverse process articulates with the tubercle of the rib of the same number.",
+          "attachmentsOrContents": "Forms the costovertebral and costotransverse synovial joints for all 13 rib pairs.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.752,
+          "y": 0.186,
+          "px": 1203,
+          "py": 205,
+          "zoomScale": 4.5,
+          "viewBox": "1025 83 356 244"
+        },
+        {
+          "partId": "canis.bone.thoracic_vertebrae.part.mamillary_accessory_processes_thoracic",
+          "parentId": "canis.bone.thoracic_vertebrae",
+          "parentName": "Thoracic vertebrae (T1–T13)",
+          "structureType": "bone_landmark",
+          "index": 3,
+          "name": "Mamillary processes (T2/T3–T13) & Accessory processes (caudal T10–T13)",
+          "latinName": "Processus mamillaris & Processus accessorius",
+          "category": "process",
+          "description": "Knob-like dorsal projections (mamillary processes) begin on the transverse processes of T2/T3 and shift onto the cranial articular processes at T11; caudal projections (accessory processes) overhang the intervertebral notches of T10–T13.",
+          "attachmentsOrContents": "Insertion of multifidus and longissimus thoracis.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.67,
+          "y": 0.39,
+          "px": 1072,
+          "py": 429,
+          "zoomScale": 4.5,
+          "viewBox": "894 307 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.435,
+          "y": 0.305,
+          "zoomScale": 2.4,
+          "viewBox": "363 107 667 458"
+        },
+        {
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.665,
+          "y": 0.245,
+          "zoomScale": 2.4,
+          "viewBox": "731 41 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Vertebrae thoracicae (T1–T13)",
+      "laterality": "unpaired (midline series)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.cervical_vertebrae",
+          "name": "Seventh cervical vertebra (C7)",
+          "relation": "Cervicothoracic junction cranially"
+        },
+        {
+          "structureId": "canis.bone.ribs",
+          "name": "Ribs (13 pairs — heads & tubercles)",
+          "relation": "Costovertebral and costotransverse synovial joints"
+        },
+        {
+          "structureId": "canis.bone.lumbar_vertebrae",
+          "name": "First lumbar vertebra (L1)",
+          "relation": "Thoracolumbar junction caudally (T13–L1)"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.lumbar_vertebrae",
+      "name": "Lumbar vertebrae (L1–L7)",
+      "commonName": "Lower back / loin vertebrae",
+      "group": "Vertebral column — Lumbar",
+      "skeletonDivision": "Axial skeleton",
+      "classification": "Irregular bones",
+      "bodyRegion": "Lower back / loin (lumbar region)",
+      "paired": false,
+      "shortDefinition": "Seven large vertebrae of the loin region characterized by long, plate-like transverse processes angled cranioventrally and absence of costal facets.",
+      "function": "Transmits hindlimb propulsive forces to the trunk, protects the lumbar spinal cord, and anchors powerful epaxial and sublumbar muscles.",
+      "keyLandmarks": [
+        "Long plate-like transverse processes directed cranioventrally",
+        "No costal facets (distinguishes L1 from T13)",
+        "Mamillary processes (on cranial articular processes)",
+        "Accessory processes (caudal projections at pedicle/notch; mid-thoracic to lumbar)",
+        "Clinical significance: Intervertebral Disc Disease (IVDD / prolapsed or slipped disc — rupture of annulus fibrosus allowing nucleus pulposus protrusion into spinal canal)"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_6e750390.pdf",
+          "deckTitle": "BONES OF THE NECK, VERTEBRAL COLUMN",
+          "pdfPages": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            11,
+            12,
+            22,
+            29,
+            30,
+            31
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-full-skeleton-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "midline/left",
+          "x": 0.578,
+          "y": 0.308,
+          "historicalPlateRef": "1.L.–7.L.",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "7 lumbar vertebrae (L1–L7; longest and heaviest unfused vertebral bodies)",
+      "primaryPlateId": "plate-b4-vertebrae-thorax",
+      "specificParts": [
+        {
+          "partId": "canis.bone.lumbar_vertebrae.part.lumbar_body_cranially_sloped_spinous",
+          "parentId": "canis.bone.lumbar_vertebrae",
+          "parentName": "Lumbar vertebrae (L1–L7)",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Robust Body & Cranially directed blunt Spinous process (L1–L7)",
+          "latinName": "Corpus & Processus spinosus",
+          "category": "process",
+          "description": "Thick, long vertebral bodies surmounted by broad, flat, cranially inclined spinous processes that decrease slightly in height at L6–L7.",
+          "attachmentsOrContents": "Origin/insertion of multifidus lumborum, spinalis, longissimus lumborum, and psoas major/minor.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.778,
+          "y": 0.142,
+          "px": 1245,
+          "py": 156,
+          "zoomScale": 4.5,
+          "viewBox": "1067 34 356 244"
+        },
+        {
+          "partId": "canis.bone.lumbar_vertebrae.part.long_cranioventral_transverse_processes",
+          "parentId": "canis.bone.lumbar_vertebrae",
+          "parentName": "Lumbar vertebrae (L1–L7)",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Long, flat, cranioventrally directed Transverse (costal) processes",
+          "latinName": "Processus costarius (transversus)",
+          "category": "process",
+          "description": "Wing-like lateral projections directed noticeably cranially and ventrally (diagnostic of carnivore lumbar vertebrae), longest at L4–L6.",
+          "attachmentsOrContents": "Attachments of iliocostalis lumborum, longissimus lumborum, quadratus lumborum, and transversus abdominis.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.932,
+          "y": 0.186,
+          "px": 1491,
+          "py": 205,
+          "zoomScale": 4.5,
+          "viewBox": "1244 83 356 244"
+        },
+        {
+          "partId": "canis.bone.lumbar_vertebrae.part.mamillary_accessory_lumbosacral_space",
+          "parentId": "canis.bone.lumbar_vertebrae",
+          "parentName": "Lumbar vertebrae (L1–L7)",
+          "structureType": "bone_landmark",
+          "index": 3,
+          "name": "Sagittal Articular processes (+ Mamillary processes), Accessory processes (L1–L5) & Lumbosacral space (L7–S1)",
+          "latinName": "Processus articulares, mamillaris, accessorius & Spatium interarcuale lumbosacrale",
+          "category": "process",
+          "description": "Interlocking sagittal cranial/caudal articular processes restrict rotation while permitting flexion/extension; wide dorsal interarcuate space between L7 and S1.",
+          "attachmentsOrContents": "L7–S1 lumbosacral interarcuate space is the standard clinical site for epidural anesthesia and CSF/cauda equina access.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.85,
+          "y": 0.39,
+          "px": 1360,
+          "py": 429,
+          "zoomScale": 4.5,
+          "viewBox": "1182 307 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.595,
+          "y": 0.295,
+          "zoomScale": 2.4,
+          "viewBox": "619 96 667 458"
+        },
+        {
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.845,
+          "y": 0.245,
+          "zoomScale": 2.4,
+          "viewBox": "933 41 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Vertebrae lumbales (L1–L7)",
+      "laterality": "unpaired (midline series)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.thoracic_vertebrae",
+          "name": "Thirteenth thoracic vertebra (T13)",
+          "relation": "Thoracolumbar junction cranially"
+        },
+        {
+          "structureId": "canis.bone.sacrum",
+          "name": "Sacrum (S1)",
+          "relation": "Lumbosacral intervertebral joint caudally (L7–S1)"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.sacrum",
+      "name": "Sacrum (S1–S3)",
+      "commonName": "Fused sacral vertebrae",
+      "group": "Vertebral column — Sacral",
+      "skeletonDivision": "Axial skeleton",
+      "classification": "Irregular bone (fused segment)",
+      "bodyRegion": "Pelvis / croup (sacral region)",
+      "paired": false,
+      "shortDefinition": "Single wedge-shaped bone formed by the fusion of three sacral vertebrae (S1–S3) and their processes.",
+      "function": "Articulates laterally with the wings of the ilium at the sacroiliac joints to transfer pelvic limb propulsion to the axial skeleton.",
+      "keyLandmarks": [
+        "Wings of the sacrum (articulate with ilium at sacroiliac joint)",
+        "Sacral canal (continuation of vertebral canal)",
+        "Dorsal and ventral sacral foramina (passageways for sacral spinal nerves)",
+        "Median sacral crest (fused dorsal spinous processes), intermediate sacral crest, lateral sacral crest",
+        "Promontory (transverse ridge at cranioventral base margin — note slide p. 33 says 'craniolateral part of the base')",
+        "Base (cranial end) and apex (caudal end)"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_6e750390.pdf",
+          "deckTitle": "BONES OF THE NECK, VERTEBRAL COLUMN",
+          "pdfPages": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            32,
+            33,
+            34,
+            35
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            57,
+            72
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [
+        "Slide p. 33 describes the sacral promontory as a 'transverse ridge at the craniolateral part of the base'; standard canine anatomy places the promontory at the cranioventral border of the base of S1 — verify in veterinary review."
+      ],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-full-skeleton-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "midline/left",
+          "x": 0.724,
+          "y": 0.302,
+          "historicalPlateRef": "K.",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "3 sacral vertebrae fused into 1 Sacrum (S1–S3)",
+      "primaryPlateId": "plate-b4-vertebrae-thorax",
+      "specificParts": [
+        {
+          "partId": "canis.bone.sacrum.part.base_promontory_sacral_canal",
+          "parentId": "canis.bone.sacrum",
+          "parentName": "Sacrum (S1–S3)",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Base of sacrum, Promontory (Promontorium), Apex & Sacral canal",
+          "latinName": "Basis ossis sacri, Promontorium, Apex & Canalis sacralis",
+          "category": "surface",
+          "description": "Quadrangular fused bone formed by S1, S2, and S3; the ventral lip of the cranial S1 body projects as the promontory at the dorsal roof of the pelvic inlet.",
+          "attachmentsOrContents": "Transmits the cauda equina and sacral spinal nerves S1–S3.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.098,
+          "y": 0.562,
+          "px": 157,
+          "py": 618,
+          "zoomScale": 4.5,
+          "viewBox": "0 496 356 244"
+        },
+        {
+          "partId": "canis.bone.sacrum.part.wings_auricular_surface_sacrum",
+          "parentId": "canis.bone.sacrum",
+          "parentName": "Sacrum (S1–S3)",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Wings of sacrum (Alae sacrales) & Lateral Auricular surface",
+          "latinName": "Alae ossis sacri & Facies auricularis",
+          "category": "articular_surface",
+          "description": "Expanded lateral prism-like projections of S1 (and part of S2) bearing a rough crescentic auricular surface facing caudolaterally.",
+          "attachmentsOrContents": "Articulates with the auricular surface of the wing of the ilium to form the weight-transmitting sacroiliac joint.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.224,
+          "y": 0.551,
+          "px": 358,
+          "py": 606,
+          "zoomScale": 4.5,
+          "viewBox": "180 484 356 244"
+        },
+        {
+          "partId": "canis.bone.sacrum.part.median_intermediate_lateral_sacral_crests",
+          "parentId": "canis.bone.sacrum",
+          "parentName": "Sacrum (S1–S3)",
+          "structureType": "bone_landmark",
+          "index": 3,
+          "name": "Median sacral crest (3 fused spines), Intermediate crest & Lateral sacral crest",
+          "latinName": "Crista sacralis mediana, intermedia et lateralis",
+          "category": "spine_crest",
+          "description": "Median dorsal ridge with 3 distinct notches representing the fused spinous processes of S1–S3, flanked by intermediate (articular) and lateral (transverse) crests.",
+          "attachmentsOrContents": "Attachment of sacrotuberous ligament, superficial/middle gluteal muscles, piriformis, and sacrocaudalis dorsalis muscles.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.246,
+          "y": 0.741,
+          "px": 394,
+          "py": 815,
+          "zoomScale": 4.5,
+          "viewBox": "216 693 356 244"
+        },
+        {
+          "partId": "canis.bone.sacrum.part.dorsal_pelvic_sacral_foramina",
+          "parentId": "canis.bone.sacrum",
+          "parentName": "Sacrum (S1–S3)",
+          "structureType": "bone_landmark",
+          "index": 4,
+          "name": "Dorsal sacral foramina (2 pairs) & Pelvic (ventral) sacral foramina (2 pairs)",
+          "latinName": "Foramina sacralia dorsalia et pelvina",
+          "category": "foramen",
+          "description": "Two pairs of dorsal openings and two pairs of larger ventral openings at the junctions of S1–S2 and S2–S3.",
+          "attachmentsOrContents": "Transmit the dorsal and ventral branches of the first and second sacral spinal nerves (S1, S2; contributes to lumbosacral plexus and pudendal/pelvic nerves).",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.125,
+          "y": 0.797,
+          "px": 200,
+          "py": 877,
+          "zoomScale": 4.5,
+          "viewBox": "22 755 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.725,
+          "y": 0.298,
+          "zoomScale": 2.4,
+          "viewBox": "827 99 667 458"
+        },
+        {
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.165,
+          "y": 0.665,
+          "zoomScale": 2.4,
+          "viewBox": "0 503 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Os sacrum (Vertebrae sacrales I–III)",
+      "laterality": "unpaired (midline)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.lumbar_vertebrae",
+          "name": "Seventh lumbar vertebra (L7)",
+          "relation": "Lumbosacral joint cranially"
+        },
+        {
+          "structureId": "canis.bone.ilium",
+          "name": "Ilium (left & right auricular surfaces)",
+          "relation": "Paired sacroiliac joints laterally"
+        },
+        {
+          "structureId": "canis.bone.caudal_vertebrae",
+          "name": "First caudal vertebra (Cd1)",
+          "relation": "Sacrocaudal joint caudally"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.caudal_vertebrae",
+      "name": "Caudal vertebrae (Cd1–Cd20+)",
+      "commonName": "Coccygeal / tail vertebrae",
+      "group": "Vertebral column — Caudal",
+      "skeletonDivision": "Axial skeleton",
+      "classification": "Irregular bones",
+      "bodyRegion": "Tail (caudal region)",
+      "paired": false,
+      "shortDefinition": "Variable series of tail vertebrae (average ~20, range 6–24 in dogs) that progressively simplify distally into small rod-like bones.",
+      "function": "Forms the flexible bony axis of the tail for balance and communication.",
+      "keyLandmarks": [
+        "Proximal caudal vertebrae retain vertebral foramen, spinous and transverse processes",
+        "Distal caudal vertebrae simplify to rod-like bodies",
+        "Hemal arches (separate V/Y-shaped bones articulating with the ventral surface of Cd4, Cd5, and Cd6)"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_6e750390.pdf",
+          "deckTitle": "BONES OF THE NECK, VERTEBRAL COLUMN",
+          "pdfPages": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            36
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [
+        "Slide p. 5 labels coccygeal 20–23, table p. 6 lists Cd 20–24, and p. 36 states average 20 (range 6–24)."
+      ],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-full-skeleton-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "midline/left",
+          "x": 0.818,
+          "y": 0.455,
+          "historicalPlateRef": "1.S.",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "20 average caudal/coccygeal vertebrae (Cd1–Cd20; typical range 20–23 / breed range 6–24)",
+      "primaryPlateId": "plate-b4-vertebrae-thorax",
+      "specificParts": [
+        {
+          "partId": "canis.bone.caudal_vertebrae.part.proximal_arched_caudal_vertebrae",
+          "parentId": "canis.bone.caudal_vertebrae",
+          "parentName": "Caudal vertebrae (Cd1–Cd20+)",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Proximal caudal vertebrae (Cd1–Cd5/6: complete neural arch, transverse & articular/mamillary processes)",
+          "latinName": "Vertebrae caudales proximales",
+          "category": "surface",
+          "description": "First 5–6 tail vertebrae retain a complete vertebral arch enclosing the caudal end of the vertebral canal, transverse processes, and cranial mamillary/articular processes.",
+          "attachmentsOrContents": "Origin and insertion of sacrocaudalis dorsalis/ventralis medialis et lateralis and intertransversarii caudae.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.268,
+          "y": 0.562,
+          "px": 429,
+          "py": 618,
+          "zoomScale": 4.5,
+          "viewBox": "251 496 356 244"
+        },
+        {
+          "partId": "canis.bone.caudal_vertebrae.part.hemal_arches_processes",
+          "parentId": "canis.bone.caudal_vertebrae",
+          "parentName": "Caudal vertebrae (Cd1–Cd20+)",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Hemal arches (V-shaped chevron bones on Cd4–Cd6) & Paired Hemal processes (Cd7–Cd15)",
+          "latinName": "Arcus hemales & Processus hemales",
+          "category": "process",
+          "description": "Separate V-shaped ventral bony arches articulating beneath the cranial ends of Cd4, Cd5, and Cd6 (replaced by paired ventral hemal tubercles distally).",
+          "attachmentsOrContents": "Protect the median caudal artery and vein running along the ventral surface of the tail (site for tail blood pressure/pulse).",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.422,
+          "y": 0.606,
+          "px": 675,
+          "py": 667,
+          "zoomScale": 4.5,
+          "viewBox": "497 545 356 244"
+        },
+        {
+          "partId": "canis.bone.caudal_vertebrae.part.distal_rod_caudal_vertebrae",
+          "parentId": "canis.bone.caudal_vertebrae",
+          "parentName": "Caudal vertebrae (Cd1–Cd20+)",
+          "structureType": "bone_landmark",
+          "index": 3,
+          "name": "Distal caudal vertebrae (Cd7–Cd20+: solid hourglass cylindrical rods)",
+          "latinName": "Vertebrae caudales distales",
+          "category": "surface",
+          "description": "Progressive loss of neural arches and processes leaves simple solid cylindrical bony rods tapering to the tip of the tail.",
+          "attachmentsOrContents": "Insertion of long tendons of sacrocaudalis dorsalis lateralis and ventralis lateralis.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.34,
+          "y": 0.81,
+          "px": 544,
+          "py": 891,
+          "zoomScale": 4.5,
+          "viewBox": "366 769 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.845,
+          "y": 0.445,
+          "zoomScale": 2.4,
+          "viewBox": "933 261 667 458"
+        },
+        {
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.335,
+          "y": 0.665,
+          "zoomScale": 2.4,
+          "viewBox": "203 503 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Vertebrae caudales (coccygeae)",
+      "laterality": "unpaired (midline series)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.sacrum",
+          "name": "Sacrum (apex / S3)",
+          "relation": "Sacrocaudal joint cranially"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.ribs",
+      "name": "Ribs (Costae, 13 pairs)",
+      "commonName": "Ribs",
+      "group": "Thoracic cage",
+      "skeletonDivision": "Axial skeleton",
+      "classification": "Flat bones (curved elongated bones; slides call ribs 'long, curved bones' on Thorax p. 2–3 and 'flat bones' on Skeletal System p. 6)",
+      "bodyRegion": "Thorax (lateral thoracic wall)",
+      "paired": true,
+      "shortDefinition": "Thirteen pairs of curved bones articulating dorsally with the thoracic vertebrae and forming the protective lateral wall of the thoracic cage.",
+      "function": "Protects the heart and lungs and moves craniolaterally during inspiration to expand the thoracic cavity.",
+      "keyLandmarks": [
+        "True / sternal ribs (pairs 1–9): articulate directly with the sternum via costal cartilage",
+        "False / asternal / respiratory ribs (pairs 10–12): costal cartilages attach to adjacent cranial cartilage to form the costal arch",
+        "Floating ribs (pair 13): cartilaginous ends lie free in abdominal wall muscles",
+        "Head of rib (articulates with costal facets of adjacent thoracic vertebrae & disc)",
+        "Neck and angle of rib",
+        "Tubercle of rib (articulates with transverse process costal fovea of same-numbered vertebra)",
+        "Body (shaft) of rib and intercostal spaces (filled by intercostal muscles)"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986564_0df517ee.pdf",
+          "deckTitle": "THORAX (Ribs, Sternum)",
+          "pdfPages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986568_6e750390.pdf",
+          "deckTitle": "BONES OF THE NECK, VERTEBRAL COLUMN",
+          "pdfPages": [
+            45,
+            46,
+            47,
+            48
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986573_b88d74f5.pdf",
+          "deckTitle": "SKELETAL SYSTEM",
+          "pdfPages": [
+            5,
+            6
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [
+        "SOURCE CONTRADICTION FLAGGED: Thorax p. 3 states true ribs are 'first nine pair' AND false ribs are 'pairs 9th to 12th' (double-counting the 9th rib!), while Vertebral/Thorax p. 47 says sternocostal joints involve the '1st eight costal cartilages'. Standard canine anatomy is 9 sternal/true ribs (1–9), 3 asternal/false ribs (10–12), and 1 floating rib (13) — confirm in veterinary review.",
+        "CLASSIFICATION NOTE: Thorax p. 2–3 calls ribs 'long, curved bones', whereas Skeletal System p. 6 classifies ribs as 'flat bones' (no medullary cavity)."
+      ],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-full-skeleton-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.422,
+          "y": 0.44,
+          "historicalPlateRef": "12.R., 13.R.",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "26 total ribs (13 pairs: Pairs 1–9 = 18 Sternal/True ribs; Pairs 10–12 = 6 Asternal/False ribs; Pair 13 = 2 Floating ribs)",
+      "primaryPlateId": "plate-b4-vertebrae-thorax",
+      "specificParts": [
+        {
+          "partId": "canis.bone.ribs.part.head_of_rib",
+          "parentId": "canis.bone.ribs",
+          "parentName": "Ribs (Costae, 13 pairs)",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Head of rib (Caput costae) & Wedge articular facets",
+          "latinName": "Caput costae",
+          "category": "articular_surface",
+          "description": "Proximal extremity bearing craniodorsal and caudoventral articular facets separated by a crest for the intercapital (conjugal) ligament.",
+          "attachmentsOrContents": "Articulates with the costal foveae of two adjacent thoracic vertebrae and their intervertebral fibrocartilage.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.458,
+          "y": 0.542,
+          "px": 733,
+          "py": 596,
+          "zoomScale": 4.5,
+          "viewBox": "555 474 356 244"
+        },
+        {
+          "partId": "canis.bone.ribs.part.neck_tubercle_of_rib",
+          "parentId": "canis.bone.ribs",
+          "parentName": "Ribs (Costae, 13 pairs)",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Neck of rib (Collum costae) & Tubercle of rib (Tuberculum costae)",
+          "latinName": "Collum & Tuberculum costae",
+          "category": "articular_surface",
+          "description": "Constricted neck separating the head from the dorsocaudal tubercle, which bears a convex facet.",
+          "attachmentsOrContents": "Tubercle articulates with the transverse costal fovea of the thoracic vertebra of the same number.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.584,
+          "y": 0.531,
+          "px": 934,
+          "py": 584,
+          "zoomScale": 4.5,
+          "viewBox": "756 462 356 244"
+        },
+        {
+          "partId": "canis.bone.ribs.part.body_angle_costal_groove",
+          "parentId": "canis.bone.ribs",
+          "parentName": "Ribs (Costae, 13 pairs)",
+          "structureType": "bone_landmark",
+          "index": 3,
+          "name": "Body (Shaft), Angle of rib, Costal groove & Costochondral junction",
+          "latinName": "Corpus costae, Angulus costae & Sulcus costae",
+          "category": "notch_groove",
+          "description": "Curved cylindrical-to-flattened bony shaft bending ventrally at the angle of the rib; its caudal medial margin bears a vascular costal groove.",
+          "attachmentsOrContents": "Costal groove shelters the intercostal vein, artery, and nerve (always pass needle along the CRANIAL border of a rib during thoracocentesis to avoid vessels!); costochondral junction joins the costal cartilage.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.606,
+          "y": 0.721,
+          "px": 970,
+          "py": 793,
+          "zoomScale": 4.5,
+          "viewBox": "792 671 356 244"
+        },
+        {
+          "partId": "canis.bone.ribs.part.sternal_asternal_floating_classes",
+          "parentId": "canis.bone.ribs",
+          "parentName": "Ribs (Costae, 13 pairs)",
+          "structureType": "bone_landmark",
+          "index": 4,
+          "name": "Sternal ribs (Pairs 1–9), Asternal ribs (Pairs 10–12) & Floating rib (Pair 13)",
+          "latinName": "Costae verae (1–9), Costae spuriae (10–12) & Costa fluctuans (13)",
+          "category": "sub_bone",
+          "description": "First 9 pairs articulate directly with the sternum; pairs 10–12 overlap to form the costal arch; pair 13 ends freely in the abdominal wall musculature.",
+          "attachmentsOrContents": "Protect thoracic and cranial abdominal organs; expand thorax during inspiration.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.485,
+          "y": 0.777,
+          "px": 776,
+          "py": 855,
+          "zoomScale": 4.5,
+          "viewBox": "598 733 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.435,
+          "y": 0.435,
+          "zoomScale": 2.4,
+          "viewBox": "363 250 667 458"
+        },
+        {
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.525,
+          "y": 0.645,
+          "zoomScale": 2.4,
+          "viewBox": "507 481 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Costae (Ossa costalia I–XIII)",
+      "laterality": "bilateral (13 left and 13 right)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.thoracic_vertebrae",
+          "name": "Thoracic vertebrae (T1–T13; plus C7 for 1st rib)",
+          "relation": "Costovertebral (rib head) and costotransverse (rib tubercle) joints dorsally"
+        },
+        {
+          "structureId": "canis.bone.costal_cartilage",
+          "name": "Costal cartilages",
+          "relation": "Costochondral junctions ventrally"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.costal_cartilage",
+      "name": "Costal cartilages & Costal arch",
+      "commonName": "Rib cartilages",
+      "group": "Thoracic cage (cartilage)",
+      "skeletonDivision": "Axial skeleton",
+      "classification": "Hyaline cartilage",
+      "bodyRegion": "Thorax (ventral & caudolateral thoracic wall)",
+      "paired": true,
+      "shortDefinition": "Bars of hyaline cartilage continuing each bony rib ventrally from the costochondral junction to the sternum (sternal ribs), the costal arch (asternal ribs), or ending freely (floating rib).",
+      "function": "Provides elastic flexibility to the rib cage during breathing while completing the ventral thoracic wall.",
+      "keyLandmarks": [
+        "Costochondral junction (union of bony rib and costal cartilage; not a synovial joint)",
+        "Costal arch (curved caudoventral margin formed by the united costal cartilages of the false/asternal ribs)"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986564_0df517ee.pdf",
+          "deckTitle": "THORAX (Ribs, Sternum)",
+          "pdfPages": [
+            2,
+            3,
+            4,
+            6,
+            7,
+            9
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986568_6e750390.pdf",
+          "deckTitle": "BONES OF THE NECK, VERTEBRAL COLUMN",
+          "pdfPages": [
+            47
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-full-skeleton-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.465,
+          "y": 0.538,
+          "historicalPlateRef": null,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "26 hyaline/calcified costal cartilages (13 pairs extending distally from bony ribs 1–13)",
+      "primaryPlateId": "plate-b4-vertebrae-thorax",
+      "specificParts": [
+        {
+          "partId": "canis.bone.costal_cartilage.part.sternal_costal_cartilages_1_to_9",
+          "parentId": "canis.bone.costal_cartilage",
+          "parentName": "Costal cartilages & Costal arch",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Sternal costal cartilages (Pairs 1–9)",
+          "latinName": "Cartilagines costales sternales",
+          "category": "articular_surface",
+          "description": "Hyaline cartilages of ribs 1–9 articulating directly with the sternum at the intersternebral cartilages (8th and 9th pair share the junction before the xiphoid).",
+          "attachmentsOrContents": "Provide elastic recoil to the thoracic cage during respiration.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.568,
+          "y": 0.632,
+          "px": 909,
+          "py": 695,
+          "zoomScale": 4.5,
+          "viewBox": "731 573 356 244"
+        },
+        {
+          "partId": "canis.bone.costal_cartilage.part.costal_arch_10_to_12_floating_13",
+          "parentId": "canis.bone.costal_cartilage",
+          "parentName": "Costal cartilages & Costal arch",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Costal arch (Arcus costalis: Cartilages 10, 11, 12) & Free 13th cartilage",
+          "latinName": "Arcus costalis",
+          "category": "spine_crest",
+          "description": "Smooth, palpable caudoventral ribcage margin formed by cartilages 10, 11, and 12 bound successively to the cartilage cranially by fibrous tissue; the 13th cartilage ends freely.",
+          "attachmentsOrContents": "Origin of the costal part of the diaphragm and transversus abdominis.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.716,
+          "y": 0.811,
+          "px": 1146,
+          "py": 892,
+          "zoomScale": 4.5,
+          "viewBox": "968 770 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.478,
+          "y": 0.535,
+          "zoomScale": 2.4,
+          "viewBox": "431 360 667 458"
+        },
+        {
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.635,
+          "y": 0.735,
+          "zoomScale": 2.4,
+          "viewBox": "683 580 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Cartilagines costales",
+      "laterality": "bilateral (13 left and 13 right)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.ribs",
+          "name": "Bony ribs (1–13)",
+          "relation": "Costochondral junctions dorsally"
+        },
+        {
+          "structureId": "canis.bone.sternum",
+          "name": "Sternum (costal notches)",
+          "relation": "Sternocostal synovial joints (pairs 1–9; pairs 10–12 form costal arch; pair 13 free)"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.sternum",
+      "name": "Sternum",
+      "commonName": "Breastbone",
+      "group": "Thoracic cage",
+      "skeletonDivision": "Axial skeleton",
+      "classification": "Segmented flat/irregular bones (8 sternebrae)",
+      "bodyRegion": "Thorax (ventral midline floor)",
+      "paired": false,
+      "shortDefinition": "Unpaired midline series of eight bony segments (sternebrae) joined by intersternebral cartilages forming the ventral floor of the thoracic cage.",
+      "function": "Closes the ventral thoracic cage, articulates with the sternal costal cartilages, and anchors pectoral and ventral neck/abdominal muscles.",
+      "keyLandmarks": [
+        "Manubrium of sternum (1st / cranial-most sternebra projecting cranial to 1st ribs; forms ventral boundary of thoracic inlet)",
+        "Body of sternum (sternebrae 2–7 joined by intersternebral cartilages)",
+        "Xiphoid process (8th / last sternebra; longer and dorsoventrally flattened) and xiphoid cartilage"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986564_0df517ee.pdf",
+          "deckTitle": "THORAX (Ribs, Sternum)",
+          "pdfPages": [
+            1,
+            2,
+            4,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986568_6e750390.pdf",
+          "deckTitle": "BONES OF THE NECK, VERTEBRAL COLUMN",
+          "pdfPages": [
+            4,
+            47
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [
+        "SLIDE ERROR FLAGGED: Thorax p. 8 says the thoracic inlet is formed by the 'last cervical vertebra, 1st pair of ribs and the sternum'. In dogs, the dorsal boundary is the first thoracic vertebra (T1), not C7."
+      ],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-full-skeleton-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "midline/left",
+          "x": 0.342,
+          "y": 0.53,
+          "historicalPlateRef": "14, 14'",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "8 sternebrae (Manubrium [1], Body sternebrae 2–7 [6], Xiphoid process [1])",
+      "primaryPlateId": "plate-b4-vertebrae-thorax",
+      "specificParts": [
+        {
+          "partId": "canis.bone.sternum.part.manubrium_sterni_cartilage",
+          "parentId": "canis.bone.sternum",
+          "parentName": "Sternum",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Manubrium sterni (1st sternebra) & Manubrial cartilage",
+          "latinName": "Manubrium sterni & Cartilago manubrii",
+          "category": "sub_bone",
+          "description": "Longest, club-shaped cranialmost sternebra tipped cranially by a blunt conical manubrial cartilage; receives the 1st pair of costal cartilages laterally.",
+          "attachmentsOrContents": "Origin of sternocephalicus, sternohyoideus, sternothyroideus, and superficial pectoral.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.688,
+          "y": 0.582,
+          "px": 1101,
+          "py": 640,
+          "zoomScale": 4.5,
+          "viewBox": "923 518 356 244"
+        },
+        {
+          "partId": "canis.bone.sternum.part.body_sternebrae_2_to_7_notches",
+          "parentId": "canis.bone.sternum",
+          "parentName": "Sternum",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Body of sternum (Sternebrae 2–7), Intersternebral cartilages & Costal notches",
+          "latinName": "Corpus sterni (Sternebrae II–VII) & Synchondroses sternales",
+          "category": "sub_bone",
+          "description": "Six laterally compressed rectangular blocks joined by persistent intersternebral fibrocartilages (never completely fuse in young/adult dogs), with lateral costal notches for ribs 2–9.",
+          "attachmentsOrContents": "Origin of deep pectoral (ascending pectoral) and transversus thoracis.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.842,
+          "y": 0.626,
+          "px": 1347,
+          "py": 689,
+          "zoomScale": 4.5,
+          "viewBox": "1169 567 356 244"
+        },
+        {
+          "partId": "canis.bone.sternum.part.xiphoid_process_cartilage",
+          "parentId": "canis.bone.sternum",
+          "parentName": "Sternum",
+          "structureType": "bone_landmark",
+          "index": 3,
+          "name": "Xiphoid process (8th sternebra) & Spade-shaped Xiphoid cartilage",
+          "latinName": "Processus xiphoideus & Cartilago xiphoidea",
+          "category": "sub_bone",
+          "description": "Narrow, flat caudalmost sternebra prolonged caudally into the epigastric region by a flexible spade-like plate of hyaline xiphoid cartilage.",
+          "attachmentsOrContents": "Origin of the sternal part of the diaphragm and cranial attachment of the linea alba.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.76,
+          "y": 0.83,
+          "px": 1216,
+          "py": 913,
+          "zoomScale": 4.5,
+          "viewBox": "1038 791 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.365,
+          "y": 0.548,
+          "zoomScale": 2.4,
+          "viewBox": "251 374 667 458"
+        },
+        {
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.755,
+          "y": 0.685,
+          "zoomScale": 2.4,
+          "viewBox": "875 525 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Sternum (Sternebrae I–VIII)",
+      "laterality": "unpaired (midline)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.costal_cartilage",
+          "name": "Sternal costal cartilages (pairs 1–9)",
+          "relation": "Sternocostal synovial joints bilaterally along costal notches"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.os_penis",
+      "name": "Os penis (Baculum)",
+      "commonName": "Penile bone (male dogs)",
+      "group": "Splanchnic skeleton",
+      "skeletonDivision": "Splanchnic skeleton",
+      "classification": "Splanchnic bone (visceral/heterotopic bone)",
+      "bodyRegion": "Pelvic / external male genital region",
+      "paired": false,
+      "shortDefinition": "Unpaired splanchnic bone developing within the soft tissue of the penis in male dogs, unattached to the rest of the skeleton.",
+      "function": "Provides structural rigidity to the canine penis and houses the urethral groove ventrally.",
+      "keyLandmarks": [
+        "Counted as 1 splanchnic bone in the male dog skeleton table (total average 321 bones)"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986573_b88d74f5.pdf",
+          "deckTitle": "SKELETAL SYSTEM",
+          "pdfPages": [
+            3,
+            5,
+            7
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [
+        "Slide p. 7 mentions 'dog and cat'; cat reference excluded from main canine card.",
+        "Not drawn inside the Ellenberger Tafel 3 skeleton engraving — remains unmapped in 2D until a labeled male pelvic/genital diagram is added."
+      ],
+      "diagramMarkers": [],
+      "markerStatus": "unmapped_not_visible_in_current_2d_views",
+      "millerBoneCount": "1 unpaired visceral (splanchnic) bone (Male dog only; 0 in female)",
+      "primaryPlateId": "plate-b4-vertebrae-thorax",
+      "specificParts": [
+        {
+          "partId": "canis.bone.os_penis.part.base_body_os_penis",
+          "parentId": "canis.bone.os_penis",
+          "parentName": "Os penis (Baculum)",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Caudal Base & Triangular Body (Shaft) of os penis",
+          "latinName": "Basis & Corpus ossis penis",
+          "category": "surface",
+          "description": "Long (~10 cm in medium/large dog) heterotopic splanchnic bone formed by ossification of the fused corpora cavernosa inside the glans penis.",
+          "attachmentsOrContents": "Provides rigid support during intromission prior to erection of the bulbus glandis.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.828,
+          "y": 0.582,
+          "px": 1325,
+          "py": 640,
+          "zoomScale": 4.5,
+          "viewBox": "1147 518 356 244"
+        },
+        {
+          "partId": "canis.bone.os_penis.part.ventral_urethral_groove_os_penis",
+          "parentId": "canis.bone.os_penis",
+          "parentName": "Os penis (Baculum)",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Ventral urethral groove (Sulcus urethralis)",
+          "latinName": "Sulcus urethralis",
+          "category": "notch_groove",
+          "description": "Deep ventral channel running along the caudal two-thirds of the os penis.",
+          "attachmentsOrContents": "Surrounds the penile urethra and corpus spongiosum on three sides (common bottleneck where urinary calculi/stones lodge in male dogs!).",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.945,
+          "y": 0.626,
+          "px": 1512,
+          "py": 689,
+          "zoomScale": 4.5,
+          "viewBox": "1244 567 356 244"
+        },
+        {
+          "partId": "canis.bone.os_penis.part.rostral_fibrocartilaginous_apex",
+          "parentId": "canis.bone.os_penis",
+          "parentName": "Os penis (Baculum)",
+          "structureType": "bone_landmark",
+          "index": 3,
+          "name": "Rostral Apex & Curved Fibrocartilaginous prolongation",
+          "latinName": "Apex ossis penis",
+          "category": "process",
+          "description": "Slender solid rostral tip prolonged into the apex of the glans by a curved fibrocartilaginous cord.",
+          "attachmentsOrContents": "Supports the tip of the glans penis dorsal to the external urethral orifice.",
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.9,
+          "y": 0.83,
+          "px": 1440,
+          "py": 913,
+          "zoomScale": 4.5,
+          "viewBox": "1244 791 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.625,
+          "y": 0.565,
+          "zoomScale": 2.4,
+          "viewBox": "667 392 667 458"
+        },
+        {
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.895,
+          "y": 0.685,
+          "zoomScale": 2.4,
+          "viewBox": "933 525 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Os penis",
+      "laterality": "unpaired (midline; male dogs only)",
+      "articulations": [
+        {
+          "structureId": null,
+          "name": "None (splanchnic / visceral bone)",
+          "relation": "Embedded in soft tissue of glans penis; no bony articulation with axial or appendicular skeleton"
+        }
+      ]
+    }
+  ],
+  "nonCanineExclusionsFromSlides": [
+    {
+      "topic": "Comparative vertebral formulas (Horse, Ox, Pig, Ovine/Caprine, Fowl)",
+      "pdfFilename": "media_1795150986568_6e750390.pdf",
+      "pdfPages": [
+        6
+      ],
+      "reason": "Dog-only scope rule."
+    },
+    {
+      "topic": "Comparative anticlinal vertebra numbers (Equine 16, Bovine 13, Ovine 13, Porcine 10)",
+      "pdfFilename": "media_1795150986568_6e750390.pdf",
+      "pdfPages": [
+        27
+      ],
+      "reason": "Dog-only scope rule."
+    },
+    {
+      "topic": "Equine Wobbler syndrome note (Thoroughbreds)",
+      "pdfFilename": "media_1795150986568_6e750390.pdf",
+      "pdfPages": [
+        23
+      ],
+      "reason": "Dog-only scope rule."
+    }
+  ],
+  "millerReferenceSummary": {
+    "reference": "Miller's Anatomy of the Dog (Evans & de Lahunta, 4th ed., Table 4-1)",
+    "totalAverageMaleDog": 321,
+    "totalAverageFemaleDog": 320,
+    "typicalRange": "Variable (~319–321 average in reference tables; varies by sex, age/ossification, caudal vertebrae Cd 6–24, rear Digit I/dewclaw, clavicle, and sesamoids)",
+    "divisions": [
+      {
+        "divisionId": "skull_and_hyoid",
+        "name": "Skull and Hyoid Apparatus",
+        "totalBones": 50,
+        "breakdown": "Cranium (11 bones incl. interparietal + 6 middle-ear auditory ossicles [2 malleus, 2 incus, 2 stapes]) + Facial bones & Mandible (24 bones) + Hyoid apparatus (9 bones) = 50 bones",
+        "dentitionNote": "Plus 42 permanent teeth (2 × [I 3/3, C 1/1, P 4/4, M 2/3]) and 28 deciduous teeth (2 × [Di 3/3, Dc 1/1, Dp 3/3])"
+      },
+      {
+        "divisionId": "vertebral_column",
+        "name": "Vertebral Column",
+        "totalBones": 50,
+        "formula": "C7, T13, L7, S3 (fused into 1 sacrum), Cd20 (20–23)",
+        "breakdown": "Cervical (7: Atlas C1, Axis C2, C3–C7) + Thoracic (13: T1–T13, T11 anticlinal) + Lumbar (7: L1–L7) + Sacral (3: S1–S3 fused) + Caudal/Coccygeal (20 average) = 50 bones"
+      },
+      {
+        "divisionId": "ribs_and_sternum",
+        "name": "Ribs and Sternum",
+        "totalBones": 34,
+        "breakdown": "Ribs (26 = 13 pairs: 9 pairs sternal/true [18], 3 pairs asternal/false [6], 1 pair floating [2]) + Sternum (8 sternebrae: manubrium [1], body [6], xiphoid [1]) = 34 bones"
+      },
+      {
+        "divisionId": "thoracic_limbs",
+        "name": "Thoracic Limbs (Forelimbs)",
+        "totalBones": 90,
+        "perLimb": 45,
+        "breakdown": "Per limb (45 × 2 = 90): Scapula (1) + Vestigial Clavicle (1) + Humerus (1) + Radius (1) + Ulna (1) + Carpus (7) + Metacarpals I–V (5) + Phalanges (14: Digit I has 2 [P1, P3]; Digits II–V have 3 each [4×3=12]) + Sesamoids (14: 1 in Abductor digiti I longus + 4 dorsal MCP + 9 palmar proximal MCP [1 on Digit I + 2 each on Digits II–V])"
+      },
+      {
+        "divisionId": "pelvic_limbs",
+        "name": "Pelvic Limbs (Hindlimbs)",
+        "totalBones": 96,
+        "perLimb": 48,
+        "breakdown": "Per limb (48 × 2 = 96 when Digit I/hallux is complete): Os coxae (4 coalesced bones: Ilium [1], Ischium [1], Pubis [1], Acetabular bone [1]) + Femur (1) + Stifle/Popliteal Sesamoids (4: Patella [1], Lateral & Medial Fabellae [2], Popliteal sesamoid [1]) + Tibia (1) + Fibula (1) + Tarsus (7) + Metatarsals I–V (5) + Phalanges (14 when Digit I complete: Digit I has 2; Digits II–V have 12) + Pes Sesamoids (13: 4 dorsal MTP + 9 plantar proximal MTP)"
+      },
+      {
+        "divisionId": "splanchnic_visceral",
+        "name": "Visceral / Splanchnic Skeleton",
+        "totalBones": 1,
+        "breakdown": "Os penis / Baculum (1 in male dog; 0 in female dog)"
+      }
+    ],
+    "variationNote": "Canine bone counts are NOT fixed. Miller's Anatomy of the Dog (Table 4-1) cites 321 (male) / 320 (female) as reference averages, but actual counts vary significantly by sex (os penis present only in males), age/ossification (cranial sutures, interparietal-occipital, presphenoid-basisphenoid, pelvic os acetabuli, and sacral fusion), breed and caudal vertebra number (typically Cd 20–23, range 6–24), presence or absence of pelvic limb Digit I (hind dewclaw) and its sesamoids, and variable ossification of the vestigial clavicle and small sesamoids."
+  }
+}

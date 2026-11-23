@@ -1,0 +1,224 @@
+{
+  "schemaVersion": "1.1.0",
+  "diagramId": "canis.diagram.joints.full.lateral-left.v1",
+  "title": "Canine Major Joints (Axial & Appendicular) — Left Lateral View Overlay",
+  "species": "Canis lupus familiaris",
+  "layer": "joints",
+  "region": "full_body",
+  "reviewStatus": "draft_pending_veterinary_review",
+  "asset": {
+    "localPath": "assets/diagrams/dog-anatomy-lateral-skeleton-view.jpg",
+    "unmodifiedMasterPath": "assets/diagrams/dog-anatomy-lateral-skeleton-view.jpg",
+    "markerPreviewPath": "assets/diagrams/dog-joints-left-lateral-preview.jpg",
+    "mimeType": "image/jpeg",
+    "widthPx": 3451,
+    "heightPx": 2850,
+    "quizCleanPath": "assets/diagrams/dog-anatomy-lateral-skeleton-view-quiz-clean.jpg"
+  },
+  "viewingAngle": {
+    "primary": "Left lateral view",
+    "orientation": "Joint-layer overlay on Ellenberger/Baum/Dittrich/Münch Tafel 3 standing dog skeleton facing left; appendicular joint pins sit on the near (left) limbs."
+  },
+  "attributionAndRights": {
+    "creators": {
+      "authors": [
+        "Wilhelm Ellenberger (1848–1929)",
+        "Hermann Baum (1864–1932)"
+      ],
+      "illustrator": "Hermann Dittrich (1868–1946)",
+      "additionalPlateCredit": "Hermann Münch (printed on plate footer)"
+    },
+    "originalWork": "Handbuch der Anatomie der Tiere für Künstler — Der Hund, Tafel 3, Fig. 3 (Anatomie des Hundes, 1. Auflage, Dieterich'sche Verlagsbuchhandlung, Theodor Weicher, Leipzig)",
+    "sourceLinks": {
+      "canonicalWikimediaUrl": "https://commons.wikimedia.org/wiki/File:Dog_anatomy_lateral_skeleton_view.jpg",
+      "directFileUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Dog_anatomy_lateral_skeleton_view.jpg"
+    },
+    "reuseTerms": {
+      "status": "Public domain",
+      "attributionLegallyRequired": false,
+      "commercialUseAllowed": true,
+      "modificationsAllowed": true,
+      "recommendedCredit": "Wilhelm Ellenberger, Hermann Baum, Hermann Dittrich & Hermann Münch (Anatomie des Hundes, Tafel 3, Fig. 3), via Wikimedia Commons (Public Domain)."
+    },
+    "changesMade": "Original Public Domain skeleton image saved unmodified. All 17 joint pins are stored separately as normalized coordinates in this JSON file. A clean quiz-mode derivative (assets/diagrams/dog-anatomy-lateral-skeleton-view-quiz-clean.jpg, exact 3451x2850 px) was generated from the unmodified Public Domain master by retouching out the German plate title, publisher footer, and baked-in reference numbers/abbreviations while preserving all skeletal linework and pixel coordinates.",
+    "knownVisualGapsForApp": [
+      "Intracapsular ligaments, menisci, joint capsules, pelvic symphysis, and skull sutures/gomphoses cannot be individually inspected at full-body lateral scale and are described in content/structures/joints-and-ligaments.json."
+    ]
+  },
+  "coordinateSystem": {
+    "origin": "top-left (0.0, 0.0) to bottom-right (1.0, 1.0)",
+    "units": "normalized_ratio"
+  },
+  "markers": [
+    {
+      "structureId": "canis.joint.temporomandibular",
+      "label": "Temporomandibular joint (TMJ)",
+      "side": "left",
+      "x": 0.184,
+      "y": 0.192,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Articulation between mandibular condylar process and temporal bone."
+    },
+    {
+      "structureId": "canis.joint.atlanto_occipital",
+      "label": "Atlanto-occipital joint ('Yes' joint)",
+      "side": "midline/left",
+      "x": 0.222,
+      "y": 0.198,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Junction between occipital condyles and atlas (C1)."
+    },
+    {
+      "structureId": "canis.joint.atlanto_axial",
+      "label": "Atlanto-axial joint ('No' joint)",
+      "side": "midline/left",
+      "x": 0.24,
+      "y": 0.22,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Pivot joint between atlas (C1) and axis (C2)."
+    },
+    {
+      "structureId": "canis.joint.intervertebral",
+      "label": "Intervertebral joints (Discs & Facets)",
+      "side": "midline/left",
+      "x": 0.558,
+      "y": 0.312,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Representative lumbar intervertebral disc & articular process joint (L2–L3)."
+    },
+    {
+      "structureId": "canis.joint.costovertebral",
+      "label": "Costovertebral & Costotransverse joints",
+      "side": "left",
+      "x": 0.435,
+      "y": 0.342,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Representative dorsal rib-to-thoracic-vertebra articulation (T8–T9)."
+    },
+    {
+      "structureId": "canis.joint.sternocostal",
+      "label": "Sternocostal joints",
+      "side": "left",
+      "x": 0.382,
+      "y": 0.538,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Articulation of sternal costal cartilages with ventral sternum."
+    },
+    {
+      "structureId": "canis.joint.shoulder",
+      "label": "Shoulder joint (Glenohumeral)",
+      "side": "left",
+      "x": 0.278,
+      "y": 0.442,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Left scapulohumeral ball-and-socket joint."
+    },
+    {
+      "structureId": "canis.joint.elbow",
+      "label": "Elbow joint (Cubiti)",
+      "side": "left",
+      "x": 0.348,
+      "y": 0.592,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Left compound hinge joint between humerus, radius, and ulna."
+    },
+    {
+      "structureId": "canis.joint.carpal",
+      "label": "Carpal joints (Wrist)",
+      "side": "left",
+      "x": 0.354,
+      "y": 0.798,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Left compound carpal joint (antebrachiocarpal, middle carpal, carpometacarpal)."
+    },
+    {
+      "structureId": "canis.joint.metacarpophalangeal",
+      "label": "Metacarpophalangeal joints (MCP)",
+      "side": "left",
+      "x": 0.342,
+      "y": 0.878,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Left forepaw metacarpal-to-proximal-phalanx joints."
+    },
+    {
+      "structureId": "canis.joint.interphalangeal_manus",
+      "label": "Forepaw interphalangeal joints (PIP & DIP)",
+      "side": "left",
+      "x": 0.318,
+      "y": 0.902,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Left forepaw saddle joints between phalanges."
+    },
+    {
+      "structureId": "canis.joint.sacroiliac",
+      "label": "Sacroiliac joint",
+      "side": "left",
+      "x": 0.708,
+      "y": 0.304,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Union of wing of sacrum and wing of left ilium."
+    },
+    {
+      "structureId": "canis.joint.hip",
+      "label": "Hip joint (Coxofemoral)",
+      "side": "left",
+      "x": 0.745,
+      "y": 0.374,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Left femoral head in acetabulum of os coxae."
+    },
+    {
+      "structureId": "canis.joint.stifle",
+      "label": "Stifle joint (Genual)",
+      "side": "left",
+      "x": 0.745,
+      "y": 0.574,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Left femoropatellar and femorotibial compound joint."
+    },
+    {
+      "structureId": "canis.joint.tarsal",
+      "label": "Tarsal joints (Hock)",
+      "side": "left",
+      "x": 0.848,
+      "y": 0.778,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Left compound hock joint (tibiotarsal, intertarsal, tarsometatarsal)."
+    },
+    {
+      "structureId": "canis.joint.metatarsophalangeal",
+      "label": "Metatarsophalangeal joints (MTP)",
+      "side": "left",
+      "x": 0.845,
+      "y": 0.878,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Left hindpaw metatarsal-to-proximal-phalanx joints."
+    },
+    {
+      "structureId": "canis.joint.interphalangeal_pes",
+      "label": "Hindpaw interphalangeal joints (PIP & DIP)",
+      "side": "left",
+      "x": 0.824,
+      "y": 0.904,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Left hindpaw toe joints between phalanges."
+    }
+  ]
+}

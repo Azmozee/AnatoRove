@@ -1,0 +1,4481 @@
+{
+  "schemaVersion": "1.2.0",
+  "datasetId": "canis.structures.bones-appendicular-remaining.v1",
+  "species": "Canis lupus familiaris",
+  "reviewStatus": "draft_pending_veterinary_review",
+  "noteOnExistingPrototypeBones": "Scapula, Humerus, Ulna, Femur, and Tibia reuse their permanent Milestone 1 IDs in content/structures/milestone-1-bones.json (enriched there with all new PDF osteology landmarks and clinical notes).",
+  "sourceDocuments": [
+    {
+      "pdfFilename": "media_1795150986568_74058b50.pdf",
+      "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+      "totalPages": 82
+    },
+    {
+      "pdfFilename": "media_1795150986573_b88d74f5.pdf",
+      "deckTitle": "SKELETAL SYSTEM",
+      "author": "Joseph Martin G. Jarcia, DVM (BUCAF)",
+      "totalPages": 24
+    }
+  ],
+  "limbTerminologyTable": {
+    "sourceCitations": [
+      {
+        "pdfFilename": "media_1795150986568_74058b50.pdf",
+        "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+        "pdfPages": [
+          4,
+          5
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "commonTerm": "Cingulum (girdle)",
+        "forelimbRegion": "Shoulder region",
+        "forelimbBones": "Scapula and vestigial clavicle",
+        "hindlimbRegion": "Pelvis",
+        "hindlimbBones": "Os coxae (ilium, ischium, pubis)"
+      },
+      {
+        "commonTerm": "Stylopodium",
+        "forelimbRegion": "Arm (brachium)",
+        "forelimbBones": "Humerus",
+        "hindlimbRegion": "Thigh",
+        "hindlimbBones": "Femur (+ patella)"
+      },
+      {
+        "commonTerm": "Zeugopodium",
+        "forelimbRegion": "Forearm (antebrachium)",
+        "forelimbBones": "Radius and ulna",
+        "hindlimbRegion": "Leg (crus)",
+        "hindlimbBones": "Tibia and fibula"
+      },
+      {
+        "commonTerm": "Basipodium (Autopodium)",
+        "forelimbRegion": "Carpus / wrist (Manus)",
+        "forelimbBones": "Carpal bones (7)",
+        "hindlimbRegion": "Hock / tarsus (Pes)",
+        "hindlimbBones": "Tarsal bones (7)"
+      },
+      {
+        "commonTerm": "Metapodium (Autopodium)",
+        "forelimbRegion": "Metacarpus (Manus)",
+        "forelimbBones": "Metacarpal bones (I–V)",
+        "hindlimbRegion": "Metatarsus (Pes)",
+        "hindlimbBones": "Metatarsal bones (I–V; I variable)"
+      },
+      {
+        "commonTerm": "Acropodium (Autopodium)",
+        "forelimbRegion": "Digits (Manus)",
+        "forelimbBones": "Proximal, middle, distal phalanges",
+        "hindlimbRegion": "Digits (Pes)",
+        "hindlimbBones": "Proximal, middle, distal phalanges"
+      }
+    ]
+  },
+  "structures": [
+    {
+      "id": "canis.bone.clavicle",
+      "name": "Clavicle (Vestigial)",
+      "commonName": "Collarbone remnant",
+      "group": "Thoracic limb — Pectoral girdle",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Vestigial bone / connective intersection",
+      "bodyRegion": "Thoracic limb — Cranial shoulder",
+      "paired": true,
+      "shortDefinition": "Small vestigial oval plate located cranial to the shoulder within the clavicular intersection/tendon of the brachiocephalicus muscle; frequently absent or purely fibrous/cartilaginous in dogs.",
+      "function": "Does not articulate with the axial skeleton in dogs; permits a longer, freer forelimb stride.",
+      "keyLandmarks": [
+        "Embedded within the clavicular intersection of brachiocephalicus"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            4,
+            5,
+            8,
+            9
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [
+        "Cat clavicle reference and cat radiograph on p. 8–9 excluded from dog-only main card."
+      ],
+      "diagramMarkers": [],
+      "markerStatus": "unmapped_not_visible_in_current_2d_views",
+      "millerBoneCount": "2 (1 per thoracic limb — Vestigial bone in clavicular intersection)",
+      "primaryPlateId": "plate-b5-scapula-humerus",
+      "specificParts": [
+        {
+          "partId": "canis.bone.clavicle.part.clavicular_plate",
+          "parentId": "canis.bone.clavicle",
+          "parentName": "Clavicle (Vestigial)",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Vestigial clavicular bony/cartilaginous plate",
+          "latinName": "Clavicula",
+          "category": "sub_bone",
+          "description": "Small, flat, oval plate (1–2 cm long, often radiographically visible in medial shoulder region) embedded inside the fibrous clavicular intersection.",
+          "attachmentsOrContents": "Embedded inside the clavicular intersection between cleidobrachialis and cleidocephalicus (brachiocephalicus).",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.418,
+          "y": 0.682,
+          "px": 669,
+          "py": 750,
+          "zoomScale": 4.5,
+          "viewBox": "491 628 356 244"
+        },
+        {
+          "partId": "canis.bone.clavicle.part.clavicular_intersection_tendon",
+          "parentId": "canis.bone.clavicle",
+          "parentName": "Clavicle (Vestigial)",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Clavicular intersection (fibrous raphe)",
+          "latinName": "Intersectio clavicularis",
+          "category": "surface",
+          "description": "Transverse tendinous inscription across the brachiocephalicus muscle cranial to the shoulder joint representing the reduced pectoral girdle bar.",
+          "attachmentsOrContents": "Divides brachiocephalicus into cleidobrachialis distally and cleidocephalicus proximally.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.566,
+          "y": 0.861,
+          "px": 906,
+          "py": 947,
+          "zoomScale": 4.5,
+          "viewBox": "728 825 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.282,
+          "y": 0.478,
+          "zoomScale": 2.4,
+          "viewBox": "118 297 667 458"
+        },
+        {
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.485,
+          "y": 0.785,
+          "zoomScale": 2.4,
+          "viewBox": "443 635 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Clavicula",
+      "laterality": "bilateral (left and right; vestigial / frequently unossified)",
+      "articulations": [
+        {
+          "structureId": null,
+          "name": "None (embedded in clavicular intersection of brachiocephalicus)",
+          "relation": "No bony articulation with sternum or scapula in dogs"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.radius",
+      "name": "Radius",
+      "commonName": "Main forearm weight-bearing bone",
+      "group": "Thoracic limb — Forearm (antebrachium)",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Long bone",
+      "bodyRegion": "Thoracic limb — Forearm (antebrachium)",
+      "paired": true,
+      "shortDefinition": "Shorter, thicker, main weight-bearing bone of the canine forearm positioned craniomedially relative to the ulna.",
+      "function": "Bears the majority of weight through the forearm, articulates proximally with the humerus and ulna at the elbow, and distally with the intermedioradial carpal bone.",
+      "keyLandmarks": [
+        "Head of radius with fovea capitis (capitular fovea articulating with humeral capitulum) and articular circumference",
+        "Neck and radial tuberosity (medial border distal to neck)",
+        "Body (shaft) and interosseous border",
+        "Trochlea (distal articular extremity)",
+        "Ulnar notch (distolateral concave facet for ulna)",
+        "Medial styloid process (pointed distomedial projection)",
+        "Three distal dorsal extensor grooves: medial oblique groove for abductor digiti I longus, middle longest groove for extensor carpi radialis, lateral wide groove for common digital extensor"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            4,
+            5,
+            6,
+            22,
+            23,
+            24,
+            25,
+            28
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [
+        "SLIDE ERROR FLAGGED: Slide p. 23 under RADIUS says 'Styloid process — rounded projection in the distal end of ulna on the medial border'. That contradicts p. 22 and p. 28: the medial styloid process is on the distal radius, while the lateral styloid process is on the distal ulna.",
+        "POSITION CLARIFICATION: Slide p. 22 calls radius 'medial' and ulna 'lateral'; in dogs, proximally the radius is cranial to the ulna and distally lies medially while the ulna crosses caudolaterally."
+      ],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.forepaw.carpus.lateral.v1",
+          "diagramFile": "content/diagrams/canine-forepaw-carpus-bones-lateral.json",
+          "viewingAngle": "External (dorsolateral) view",
+          "side": "left (external/lateral)",
+          "x": 0.5,
+          "y": 0.145,
+          "historicalPlateRef": null,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        },
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-full-skeleton-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.345,
+          "y": 0.68,
+          "historicalPlateRef": "9",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "2 (1 per thoracic limb — Left & Right Radius, primary weight-bearing forearm bone)",
+      "primaryPlateId": "plate-b6-radius-ulna-manus",
+      "specificParts": [
+        {
+          "partId": "canis.bone.radius.part.head_of_radius",
+          "parentId": "canis.bone.radius",
+          "parentName": "Radius",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Head of radius",
+          "latinName": "Caput radii",
+          "category": "articular_surface",
+          "description": "Flattened, oval proximal extremity expanded transversely across the cranial aspect of the elbow.",
+          "attachmentsOrContents": "Forms craniolateral weight-bearing surface of elbow joint.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.132,
+          "y": 0.34,
+          "px": 211,
+          "py": 374,
+          "zoomScale": 4.5,
+          "viewBox": "33 252 356 244"
+        },
+        {
+          "partId": "canis.bone.radius.part.fovea_capitis_radii",
+          "parentId": "canis.bone.radius",
+          "parentName": "Radius",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Articular fovea (Fovea capitis radii)",
+          "latinName": "Fovea capitis radii",
+          "category": "articular_surface",
+          "description": "Concave proximal articular surface of the radial head.",
+          "attachmentsOrContents": "Articulates with the lateral part (capitulum) of the humeral condyle.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.27,
+          "y": 0.372,
+          "px": 432,
+          "py": 409,
+          "zoomScale": 4.5,
+          "viewBox": "254 287 356 244"
+        },
+        {
+          "partId": "canis.bone.radius.part.articular_circumference_radius",
+          "parentId": "canis.bone.radius",
+          "parentName": "Radius",
+          "structureType": "bone_landmark",
+          "index": 3,
+          "name": "Articular circumference (Caudal rim)",
+          "latinName": "Circumferentia articularis",
+          "category": "articular_surface",
+          "description": "Smooth caudal convex band around the margin of the radial head.",
+          "attachmentsOrContents": "Articulates with the radial notch of the ulna inside the annular ligament of the radius for pronation/supination.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.146,
+          "y": 0.404,
+          "px": 234,
+          "py": 444,
+          "zoomScale": 4.5,
+          "viewBox": "56 322 356 244"
+        },
+        {
+          "partId": "canis.bone.radius.part.neck_of_radius",
+          "parentId": "canis.bone.radius",
+          "parentName": "Radius",
+          "structureType": "bone_landmark",
+          "index": 4,
+          "name": "Neck of radius",
+          "latinName": "Collum radii",
+          "category": "surface",
+          "description": "Distinctly constricted segment immediately distal to the radial head.",
+          "attachmentsOrContents": "Encircled by annular ligament; insertion of supinator distally.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.169,
+          "y": 0.437,
+          "px": 270,
+          "py": 481,
+          "zoomScale": 4.5,
+          "viewBox": "92 359 356 244"
+        },
+        {
+          "partId": "canis.bone.radius.part.radial_tuberosity",
+          "parentId": "canis.bone.radius",
+          "parentName": "Radius",
+          "structureType": "bone_landmark",
+          "index": 5,
+          "name": "Radial tuberosity",
+          "latinName": "Tuberositas radii",
+          "category": "tuberosity",
+          "description": "Small roughened prominence on the medial border just distal to the neck.",
+          "attachmentsOrContents": "Insertion of part of the tendons of biceps brachii and brachialis.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.106,
+          "y": 0.469,
+          "px": 170,
+          "py": 516,
+          "zoomScale": 4.5,
+          "viewBox": "0 394 356 244"
+        },
+        {
+          "partId": "canis.bone.radius.part.body_of_radius",
+          "parentId": "canis.bone.radius",
+          "parentName": "Radius",
+          "structureType": "bone_landmark",
+          "index": 6,
+          "name": "Body (Shaft) & Interosseous border",
+          "latinName": "Corpus radii & Margo interossea",
+          "category": "surface",
+          "description": "Craniocaudally compressed, slightly bowed diaphysis with a rough lateral interosseous border facing the ulna.",
+          "attachmentsOrContents": "Origin of abductor digiti I longus, radial head of deep digital flexor, and pronator quadratus; insertion of pronator teres.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.259,
+          "y": 0.501,
+          "px": 414,
+          "py": 551,
+          "zoomScale": 4.5,
+          "viewBox": "236 429 356 244"
+        },
+        {
+          "partId": "canis.bone.radius.part.trochlea_of_radius",
+          "parentId": "canis.bone.radius",
+          "parentName": "Radius",
+          "structureType": "bone_landmark",
+          "index": 7,
+          "name": "Trochlea of radius (Carpal articular surface)",
+          "latinName": "Trochlea radii / Facies articularis carpea",
+          "category": "articular_surface",
+          "description": "Broad, transversely concave distal articular surface.",
+          "attachmentsOrContents": "Articulates with the intermedioradial carpal bone at the antebrachiocarpal joint.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.169,
+          "y": 0.533,
+          "px": 270,
+          "py": 586,
+          "zoomScale": 4.5,
+          "viewBox": "92 464 356 244"
+        },
+        {
+          "partId": "canis.bone.radius.part.ulnar_notch",
+          "parentId": "canis.bone.radius",
+          "parentName": "Radius",
+          "structureType": "bone_landmark",
+          "index": 8,
+          "name": "Ulnar notch",
+          "latinName": "Incisura ulnaris",
+          "category": "notch_groove",
+          "description": "Small concave facet on the lateral aspect of the distal extremity of the radius.",
+          "attachmentsOrContents": "Articulates with the articular circumference of the distal ulna (distal radioulnar joint).",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.185,
+          "y": 0.566,
+          "px": 296,
+          "py": 623,
+          "zoomScale": 4.5,
+          "viewBox": "118 501 356 244"
+        },
+        {
+          "partId": "canis.bone.radius.part.medial_styloid_process",
+          "parentId": "canis.bone.radius",
+          "parentName": "Radius",
+          "structureType": "bone_landmark",
+          "index": 9,
+          "name": "Medial styloid process",
+          "latinName": "Processus styloideus medialis",
+          "category": "process",
+          "description": "Conical distal projection on the medial aspect of the radial trochlea.",
+          "attachmentsOrContents": "Attachment of the short radial (medial) collateral ligament of the carpus.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.087,
+          "y": 0.598,
+          "px": 139,
+          "py": 658,
+          "zoomScale": 4.5,
+          "viewBox": "0 536 356 244"
+        },
+        {
+          "partId": "canis.bone.radius.part.dorsal_extensor_grooves",
+          "parentId": "canis.bone.radius",
+          "parentName": "Radius",
+          "structureType": "bone_landmark",
+          "index": 10,
+          "name": "Cranial (dorsal) extensor tendon grooves",
+          "latinName": "Sulci tendinum extensorum",
+          "category": "notch_groove",
+          "description": "Three distinct longitudinal grooves on the cranial face of the distal radial extremity: medial (oblique), middle (broadest), and lateral.",
+          "attachmentsOrContents": "Medial groove: abductor digiti I longus; Middle groove: extensor carpi radialis; Lateral groove: common digital extensor.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.238,
+          "y": 0.63,
+          "px": 381,
+          "py": 693,
+          "zoomScale": 4.5,
+          "viewBox": "203 571 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.326,
+          "y": 0.688,
+          "zoomScale": 2.4,
+          "viewBox": "188 528 667 458"
+        },
+        {
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.175,
+          "y": 0.485,
+          "zoomScale": 2.4,
+          "viewBox": "0 305 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Radius",
+      "laterality": "bilateral (left and right)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.humerus",
+          "name": "Humerus (capitulum)",
+          "relation": "Humeroradial part of elbow joint proximally"
+        },
+        {
+          "structureId": "canis.bone.ulna",
+          "name": "Ulna (radial notch proximally; head of ulna distally)",
+          "relation": "Proximal and distal radioulnar joints + interosseous ligament/membrane"
+        },
+        {
+          "structureId": "canis.bone.intermedioradial_carpal",
+          "name": "Intermedioradial carpal bone",
+          "relation": "Primary antebrachiocarpal weight-bearing articulation distally"
+        },
+        {
+          "structureId": "canis.bone.ulnar_carpal",
+          "name": "Ulnar carpal bone",
+          "relation": "Minor lateral antebrachiocarpal contact distally"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.carpus",
+      "name": "Carpal bones (Carpus — 7 bones)",
+      "commonName": "Wrist bones",
+      "group": "Thoracic limb — Forepaw (manus)",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Short bones",
+      "bodyRegion": "Thoracic limb — Carpus / wrist",
+      "paired": true,
+      "shortDefinition": "Seven short bones arranged in two transverse rows (3 proximal: intermedioradial, ulnar, accessory; 4 distal: 1st, 2nd, 3rd, 4th) connecting the forearm to the metacarpus.",
+      "function": "Absorbs impact during weight-bearing and permits flexion, extension, and slight gliding at the wrist.",
+      "keyLandmarks": [
+        "Proximal row (3 bones in dogs): intermedioradial (fused radial + intermediate), ulnar, accessory",
+        "Distal row (4 bones): 1st, 2nd, 3rd, and 4th carpal bones",
+        "Sesamoid bone in the tendon of abductor digiti I longus (medial carpus)",
+        "Carpal canal (bounded dorsally by carpal bones, laterally by accessory carpal bone, palmarly by flexor retinaculum)"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            4,
+            5,
+            6,
+            30,
+            31,
+            32,
+            33,
+            34,
+            53
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986573_b88d74f5.pdf",
+          "deckTitle": "SKELETAL SYSTEM",
+          "pdfPages": [
+            6
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [
+        "COUNT CLARIFICATION: Slide p. 30 says 'seven short bones' but lists 4 proximal names (radial, intermediate, ulnar, accessory) + 4 distal names; slide p. 32 clarifies that in dogs the radial and intermediate carpal bones fuse into one intermedioradial carpal bone (= 7 total)."
+      ],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-full-skeleton-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.352,
+          "y": 0.805,
+          "historicalPlateRef": "10",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "14 total (7 per thoracic limb — 3 proximal row + 4 distal row)",
+      "primaryPlateId": "plate-b6-radius-ulna-manus",
+      "specificParts": [
+        {
+          "partId": "canis.bone.carpus.part.proximal_carpal_row",
+          "parentId": "canis.bone.carpus",
+          "parentName": "Carpal bones (Carpus — 7 bones)",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Proximal (antebrachial) carpal row (3 bones)",
+          "latinName": "Ossa carpi proximalia",
+          "category": "sub_bone",
+          "description": "Consists of the large medial intermedioradial carpal, lateral ulnar carpal, and palmarly projecting accessory carpal bone.",
+          "attachmentsOrContents": "Forms antebrachiocarpal joint proximally (~85% of carpal flexion/extension) and middle carpal joint distally.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.618,
+          "y": 0.172,
+          "px": 989,
+          "py": 189,
+          "zoomScale": 4.5,
+          "viewBox": "811 67 356 244"
+        },
+        {
+          "partId": "canis.bone.carpus.part.distal_carpal_row",
+          "parentId": "canis.bone.carpus",
+          "parentName": "Carpal bones (Carpus — 7 bones)",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Distal (metacarpal) carpal row (4 bones: C1–C4)",
+          "latinName": "Ossa carpi distalia",
+          "category": "sub_bone",
+          "description": "Consists from medial to lateral of the First (C1), Second (C2), Third (C3), and largest Fourth (C4) carpal bones.",
+          "attachmentsOrContents": "Articulates distally with Metacarpals I–V at the carpometacarpal joint.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.772,
+          "y": 0.216,
+          "px": 1235,
+          "py": 238,
+          "zoomScale": 4.5,
+          "viewBox": "1057 116 356 244"
+        },
+        {
+          "partId": "canis.bone.carpus.part.carpal_canal",
+          "parentId": "canis.bone.carpus",
+          "parentName": "Carpal bones (Carpus — 7 bones)",
+          "structureType": "bone_landmark",
+          "index": 3,
+          "name": "Carpal canal (Palmar fibro-osseous tunnel)",
+          "latinName": "Canalis carpi",
+          "category": "notch_groove",
+          "description": "Palmar passage bounded laterally by the accessory carpal bone, dorsally by the palmar carpal fibrocartilage, and palmarly by the flexor retinaculum.",
+          "attachmentsOrContents": "Transmits superficial and deep digital flexor tendons, median nerve, and radial/ulnar vessels.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.69,
+          "y": 0.42,
+          "px": 1104,
+          "py": 462,
+          "zoomScale": 4.5,
+          "viewBox": "926 340 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.325,
+          "y": 0.798,
+          "zoomScale": 2.4,
+          "viewBox": "187 642 667 458"
+        },
+        {
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.685,
+          "y": 0.275,
+          "zoomScale": 2.4,
+          "viewBox": "763 74 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Ossa carpi",
+      "laterality": "bilateral (7 bones per thoracic limb)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.radius",
+          "name": "Radius (trochlea)",
+          "relation": "Antebrachiocarpal joint proximally"
+        },
+        {
+          "structureId": "canis.bone.ulna",
+          "name": "Ulna (lateral styloid process)",
+          "relation": "Antebrachiocarpal joint proximolaterally"
+        },
+        {
+          "structureId": "canis.bone.metacarpals",
+          "name": "Metacarpal bones (MC I–V bases)",
+          "relation": "Carpometacarpal joints distally"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.intermedioradial_carpal",
+      "name": "Intermedioradial carpal bone",
+      "commonName": "Fused radial + intermediate carpal bone",
+      "group": "Thoracic limb — Carpus (proximal row)",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Short bone",
+      "bodyRegion": "Thoracic limb — Carpus",
+      "paired": true,
+      "shortDefinition": "Largest carpal bone in the dog, located medially in the proximal row and formed by the fusion of the radial and intermediate (lunate) carpal bones.",
+      "function": "Articulates proximally with the distal radius to transmit most forelimb weight across the carpus.",
+      "keyLandmarks": [
+        "Medial position in proximal row; articulates with radius proximally"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            30,
+            31,
+            32
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.forepaw.carpus.lateral.v1",
+          "diagramFile": "content/diagrams/canine-forepaw-carpus-bones-lateral.json",
+          "viewingAngle": "External (dorsolateral) view",
+          "side": "left (external/lateral)",
+          "x": 0.495,
+          "y": 0.26,
+          "historicalPlateRef": "4",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "2 (1 per thoracic limb — Fused radial + intermediate + central carpal elements)",
+      "primaryPlateId": "plate-b6-radius-ulna-manus",
+      "specificParts": [
+        {
+          "partId": "canis.bone.intermedioradial_carpal.part.proximal_radial_facet",
+          "parentId": "canis.bone.intermedioradial_carpal",
+          "parentName": "Intermedioradial carpal bone",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Proximal convex articular surface",
+          "latinName": "Facies articularis radialis",
+          "category": "articular_surface",
+          "description": "Broad convex proximal surface of the largest carpal bone (representing fused radial, intermediate, and central carpals).",
+          "attachmentsOrContents": "Articulates with the distal trochlea of the radius.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.558,
+          "y": 0.152,
+          "px": 893,
+          "py": 167,
+          "zoomScale": 4.5,
+          "viewBox": "715 45 356 244"
+        },
+        {
+          "partId": "canis.bone.intermedioradial_carpal.part.palmaromedial_process",
+          "parentId": "canis.bone.intermedioradial_carpal",
+          "parentName": "Intermedioradial carpal bone",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Palmaromedial projection & Distal facets",
+          "latinName": "Tuberculum palmare",
+          "category": "process",
+          "description": "Palmar projection and distal facets articulating with all four distal carpal bones (C1–C4).",
+          "attachmentsOrContents": "Insertion of flexor retinaculum and short radial collateral ligament.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.706,
+          "y": 0.331,
+          "px": 1130,
+          "py": 364,
+          "zoomScale": 4.5,
+          "viewBox": "952 242 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.318,
+          "y": 0.792,
+          "zoomScale": 2.4,
+          "viewBox": "175 642 667 458"
+        },
+        {
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.625,
+          "y": 0.255,
+          "zoomScale": 2.4,
+          "viewBox": "667 52 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Os carpi intermedioradiale",
+      "laterality": "bilateral (left and right)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.radius",
+          "name": "Radius (distal trochlea)",
+          "relation": "Antebrachiocarpal joint proximally"
+        },
+        {
+          "structureId": "canis.bone.ulnar_carpal",
+          "name": "Ulnar carpal bone",
+          "relation": "Intercarpal joint laterally"
+        },
+        {
+          "structureId": "canis.bone.carpal_1",
+          "name": "First carpal bone (C1)",
+          "relation": "Middle carpal joint distally"
+        },
+        {
+          "structureId": "canis.bone.carpal_2",
+          "name": "Second carpal bone (C2)",
+          "relation": "Middle carpal joint distally"
+        },
+        {
+          "structureId": "canis.bone.carpal_3",
+          "name": "Third carpal bone (C3)",
+          "relation": "Middle carpal joint distally"
+        },
+        {
+          "structureId": "canis.bone.carpal_4",
+          "name": "Fourth carpal bone (C4)",
+          "relation": "Middle carpal joint distolaterally"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.ulnar_carpal",
+      "name": "Ulnar carpal bone",
+      "commonName": "Lateral proximal carpal bone",
+      "group": "Thoracic limb — Carpus (proximal row)",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Short bone",
+      "bodyRegion": "Thoracic limb — Carpus",
+      "paired": true,
+      "shortDefinition": "Lateral bone of the proximal carpal row articulating proximally with the distal ulna (and distally with 4th carpal and metacarpal V).",
+      "function": "Stabilizes the lateral side of the proximal carpus.",
+      "keyLandmarks": [
+        "Lateral aspect of proximal carpal row"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            30,
+            31,
+            33
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.forepaw.carpus.lateral.v1",
+          "diagramFile": "content/diagrams/canine-forepaw-carpus-bones-lateral.json",
+          "viewingAngle": "External (dorsolateral) view",
+          "side": "left (external/lateral)",
+          "x": 0.35,
+          "y": 0.285,
+          "historicalPlateRef": "5",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "2 (1 per thoracic limb — Lateral bone of proximal carpal row)",
+      "primaryPlateId": "plate-b6-radius-ulna-manus",
+      "specificParts": [
+        {
+          "partId": "canis.bone.ulnar_carpal.part.ulnar_carpal_body",
+          "parentId": "canis.bone.ulnar_carpal",
+          "parentName": "Ulnar carpal bone",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Body & Proximal facets (for radius & ulna)",
+          "latinName": "Os carpi ulnare",
+          "category": "articular_surface",
+          "description": "Lateral proximal carpal bone articulating proximally with both radius and lateral styloid process of ulna, and palmarly with the accessory carpal.",
+          "attachmentsOrContents": "Articulates distally with the fourth carpal bone (C4) and Metacarpal V.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.668,
+          "y": 0.152,
+          "px": 1069,
+          "py": 167,
+          "zoomScale": 4.5,
+          "viewBox": "891 45 356 244"
+        },
+        {
+          "partId": "canis.bone.ulnar_carpal.part.palmarodistal_process_ulnar_carpal",
+          "parentId": "canis.bone.ulnar_carpal",
+          "parentName": "Ulnar carpal bone",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Palmarodistal process",
+          "latinName": "Processus palmaris",
+          "category": "process",
+          "description": "Distolateral prolonging projection on the palmar aspect resting against C4 and MC V.",
+          "attachmentsOrContents": "Attachment of intercarpal and carpometacarpal ligaments.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.816,
+          "y": 0.331,
+          "px": 1306,
+          "py": 364,
+          "zoomScale": 4.5,
+          "viewBox": "1128 242 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.332,
+          "y": 0.795,
+          "zoomScale": 2.4,
+          "viewBox": "198 642 667 458"
+        },
+        {
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.735,
+          "y": 0.255,
+          "zoomScale": 2.4,
+          "viewBox": "843 52 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Os carpi ulnare",
+      "laterality": "bilateral (left and right)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.ulna",
+          "name": "Ulna (lateral styloid process)",
+          "relation": "Antebrachiocarpal joint proximally"
+        },
+        {
+          "structureId": "canis.bone.radius",
+          "name": "Radius (distolateral facet)",
+          "relation": "Antebrachiocarpal joint proximomedially"
+        },
+        {
+          "structureId": "canis.bone.intermedioradial_carpal",
+          "name": "Intermedioradial carpal bone",
+          "relation": "Intercarpal joint medially"
+        },
+        {
+          "structureId": "canis.bone.accessory_carpal",
+          "name": "Accessory carpal bone",
+          "relation": "Palmar articulation"
+        },
+        {
+          "structureId": "canis.bone.carpal_4",
+          "name": "Fourth carpal bone (C4)",
+          "relation": "Middle carpal joint distally"
+        },
+        {
+          "structureId": "canis.bone.metacarpals",
+          "name": "Fifth metacarpal bone (MC V)",
+          "relation": "Distolateral articulation"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.accessory_carpal",
+      "name": "Accessory carpal bone",
+      "commonName": "Palmar-projecting wrist bone",
+      "group": "Thoracic limb — Carpus (proximal row)",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Short bone",
+      "bodyRegion": "Thoracic limb — Carpus (caudolateral)",
+      "paired": true,
+      "shortDefinition": "Distinctive carpal bone on the lateral edge of the proximal row that projects caudally (palmarly).",
+      "function": "Acts as a lever arm for carpal flexors (flexor carpi ulnaris, ulnaris lateralis) and forms the lateral wall of the carpal canal.",
+      "keyLandmarks": [
+        "Caudal/palmar projection on lateral carpus",
+        "Forms lateral wall of carpal canal"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            30,
+            31,
+            33,
+            53
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.forepaw.carpus.lateral.v1",
+          "diagramFile": "content/diagrams/canine-forepaw-carpus-bones-lateral.json",
+          "viewingAngle": "External (dorsolateral) view",
+          "side": "left (external/lateral)",
+          "x": 0.215,
+          "y": 0.25,
+          "historicalPlateRef": "6",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        },
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-full-skeleton-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.369,
+          "y": 0.793,
+          "historicalPlateRef": "11",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "2 (1 per thoracic limb — Palmar lever bone of proximal carpal row)",
+      "primaryPlateId": "plate-b6-radius-ulna-manus",
+      "specificParts": [
+        {
+          "partId": "canis.bone.accessory_carpal.part.base_articular_facets",
+          "parentId": "canis.bone.accessory_carpal",
+          "parentName": "Accessory carpal bone",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Dorsal base (Ulnar & Ulnar-carpal facets)",
+          "latinName": "Basis ossis carpi accessorii",
+          "category": "articular_surface",
+          "description": "Expanded dorsal base bearing two concave facets: a proximal facet for the styloid process of the ulna and a distal facet for the ulnar carpal bone.",
+          "attachmentsOrContents": "Forms lateral wall of the carpal canal.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.748,
+          "y": 0.142,
+          "px": 1197,
+          "py": 156,
+          "zoomScale": 4.5,
+          "viewBox": "1019 34 356 244"
+        },
+        {
+          "partId": "canis.bone.accessory_carpal.part.free_palmar_end",
+          "parentId": "canis.bone.accessory_carpal",
+          "parentName": "Accessory carpal bone",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Enlarged free palmar apex (Tuber)",
+          "latinName": "Apex / Tuber ossis carpi accessorii",
+          "category": "tuberosity",
+          "description": "Club-shaped palpable palmar projection behind the carpus supporting the carpal pad.",
+          "attachmentsOrContents": "Insertion of flexor carpi ulnaris and lateral slip of ulnaris lateralis; origin of abductor and flexor digiti V; attachment of accessorio-metacarpal ligaments (to MC IV & V).",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.896,
+          "y": 0.321,
+          "px": 1434,
+          "py": 353,
+          "zoomScale": 4.5,
+          "viewBox": "1244 231 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.346,
+          "y": 0.792,
+          "zoomScale": 2.4,
+          "viewBox": "220 642 667 458"
+        },
+        {
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.815,
+          "y": 0.245,
+          "zoomScale": 2.4,
+          "viewBox": "933 41 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Os carpi accessorium",
+      "laterality": "bilateral (left and right)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.ulna",
+          "name": "Ulna (lateral styloid process)",
+          "relation": "Proximodorsal facet"
+        },
+        {
+          "structureId": "canis.bone.ulnar_carpal",
+          "name": "Ulnar carpal bone",
+          "relation": "Distodorsal facet"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.carpal_1",
+      "name": "First carpal bone (C1)",
+      "commonName": "1st distal carpal bone",
+      "group": "Thoracic limb — Carpus (distal row)",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Short bone",
+      "bodyRegion": "Thoracic limb — Carpus",
+      "paired": true,
+      "shortDefinition": "Smallest carpal bone, situated most medially in the distal carpal row proximal to metacarpal I.",
+      "function": "Articulates with metacarpal I and adjacent carpal bones.",
+      "keyLandmarks": [
+        "Smallest carpal bone; medial-most in distal row"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            30,
+            31,
+            34
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [],
+      "markerStatus": "unmapped_not_visible_in_current_2d_views",
+      "millerBoneCount": "2 (1 per thoracic limb — Medialmost bone of distal carpal row)",
+      "primaryPlateId": "plate-b6-radius-ulna-manus",
+      "specificParts": [
+        {
+          "partId": "canis.bone.carpal_1.part.c1_body_facets",
+          "parentId": "canis.bone.carpal_1",
+          "parentName": "First carpal bone (C1)",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "First carpal body & Metacarpal I facet",
+          "latinName": "Os carpale primum (C1)",
+          "category": "sub_bone",
+          "description": "Smallest distal carpal bone located on the mediopalmar aspect between the intermedioradial carpal and Metacarpal I.",
+          "attachmentsOrContents": "Articulates distally with the base of Metacarpal I (dewclaw).",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.528,
+          "y": 0.232,
+          "px": 845,
+          "py": 255,
+          "zoomScale": 4.5,
+          "viewBox": "667 133 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.312,
+          "y": 0.808,
+          "zoomScale": 2.4,
+          "viewBox": "166 642 667 458"
+        },
+        {
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.595,
+          "y": 0.335,
+          "zoomScale": 2.4,
+          "viewBox": "619 140 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Os carpale I",
+      "laterality": "bilateral (left and right)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.intermedioradial_carpal",
+          "name": "Intermedioradial carpal bone",
+          "relation": "Middle carpal joint proximally"
+        },
+        {
+          "structureId": "canis.bone.carpal_2",
+          "name": "Second carpal bone (C2)",
+          "relation": "Intercarpal joint laterally"
+        },
+        {
+          "structureId": "canis.bone.metacarpals",
+          "name": "First metacarpal bone (MC I)",
+          "relation": "Carpometacarpal joint distally"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.carpal_2",
+      "name": "Second carpal bone (C2)",
+      "commonName": "2nd distal carpal bone",
+      "group": "Thoracic limb — Carpus (distal row)",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Short bone",
+      "bodyRegion": "Thoracic limb — Carpus",
+      "paired": true,
+      "shortDefinition": "Wedge-shaped bone of the distal carpal row articulating with metacarpal II.",
+      "function": "Transmits load between the intermedioradial carpal bone and metacarpal II.",
+      "keyLandmarks": [
+        "Wedge-shaped; between C1 and C3"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            30,
+            31,
+            34
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.forepaw.carpus.lateral.v1",
+          "diagramFile": "content/diagrams/canine-forepaw-carpus-bones-lateral.json",
+          "viewingAngle": "External (dorsolateral) view",
+          "side": "left (external/lateral)",
+          "x": 0.555,
+          "y": 0.295,
+          "historicalPlateRef": "7",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "2 (1 per thoracic limb — Second distal carpal bone)",
+      "primaryPlateId": "plate-b6-radius-ulna-manus",
+      "specificParts": [
+        {
+          "partId": "canis.bone.carpal_2.part.c2_wedge_body",
+          "parentId": "canis.bone.carpal_2",
+          "parentName": "Second carpal bone (C2)",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Second carpal wedge body & MC II facet",
+          "latinName": "Os carpale secundum (C2)",
+          "category": "sub_bone",
+          "description": "Wedge-shaped bone articulating proximally with the intermedioradial carpal and distally with Metacarpal II.",
+          "attachmentsOrContents": "Supports base of Metacarpal II.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.581,
+          "y": 0.232,
+          "px": 930,
+          "py": 255,
+          "zoomScale": 4.5,
+          "viewBox": "752 133 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.319,
+          "y": 0.808,
+          "zoomScale": 2.4,
+          "viewBox": "177 642 667 458"
+        },
+        {
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.648,
+          "y": 0.335,
+          "zoomScale": 2.4,
+          "viewBox": "703 140 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Os carpale II",
+      "laterality": "bilateral (left and right)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.intermedioradial_carpal",
+          "name": "Intermedioradial carpal bone",
+          "relation": "Middle carpal joint proximally"
+        },
+        {
+          "structureId": "canis.bone.carpal_1",
+          "name": "First carpal bone (C1)",
+          "relation": "Intercarpal joint medially"
+        },
+        {
+          "structureId": "canis.bone.carpal_3",
+          "name": "Third carpal bone (C3)",
+          "relation": "Intercarpal joint laterally"
+        },
+        {
+          "structureId": "canis.bone.metacarpals",
+          "name": "Second metacarpal bone (MC II)",
+          "relation": "Carpometacarpal joint distally"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.carpal_3",
+      "name": "Third carpal bone (C3)",
+      "commonName": "3rd distal carpal bone",
+      "group": "Thoracic limb — Carpus (distal row)",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Short bone",
+      "bodyRegion": "Thoracic limb — Carpus",
+      "paired": true,
+      "shortDefinition": "Distal-row carpal bone larger than the 2nd carpal bone, articulating distally with metacarpal III.",
+      "function": "Transmits load between the proximal carpus and main weight-bearing metacarpal III.",
+      "keyLandmarks": [
+        "Larger than 2nd carpal bone; proximal to MC III"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            30,
+            31,
+            34
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.forepaw.carpus.lateral.v1",
+          "diagramFile": "content/diagrams/canine-forepaw-carpus-bones-lateral.json",
+          "viewingAngle": "External (dorsolateral) view",
+          "side": "left (external/lateral)",
+          "x": 0.51,
+          "y": 0.315,
+          "historicalPlateRef": "8",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "2 (1 per thoracic limb — Third distal carpal bone)",
+      "primaryPlateId": "plate-b6-radius-ulna-manus",
+      "specificParts": [
+        {
+          "partId": "canis.bone.carpal_3.part.c3_body_palmar_projection",
+          "parentId": "canis.bone.carpal_3",
+          "parentName": "Third carpal bone (C3)",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Third carpal body & Palmar process",
+          "latinName": "Os carpale tertium (C3)",
+          "category": "sub_bone",
+          "description": "Articulates proximally with the intermedioradial carpal and distally with Metacarpal III, sending a prominent projection palmarly.",
+          "attachmentsOrContents": "Supports base of main weight-bearing Metacarpal III.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.635,
+          "y": 0.232,
+          "px": 1016,
+          "py": 255,
+          "zoomScale": 4.5,
+          "viewBox": "838 133 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.326,
+          "y": 0.808,
+          "zoomScale": 2.4,
+          "viewBox": "188 642 667 458"
+        },
+        {
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.702,
+          "y": 0.335,
+          "zoomScale": 2.4,
+          "viewBox": "790 140 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Os carpale III",
+      "laterality": "bilateral (left and right)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.intermedioradial_carpal",
+          "name": "Intermedioradial carpal bone",
+          "relation": "Middle carpal joint proximally"
+        },
+        {
+          "structureId": "canis.bone.carpal_2",
+          "name": "Second carpal bone (C2)",
+          "relation": "Intercarpal joint medially"
+        },
+        {
+          "structureId": "canis.bone.carpal_4",
+          "name": "Fourth carpal bone (C4)",
+          "relation": "Intercarpal joint laterally"
+        },
+        {
+          "structureId": "canis.bone.metacarpals",
+          "name": "Third metacarpal bone (MC III)",
+          "relation": "Carpometacarpal joint distally"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.carpal_4",
+      "name": "Fourth carpal bone (C4)",
+      "commonName": "4th distal carpal bone",
+      "group": "Thoracic limb — Carpus (distal row)",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Short bone",
+      "bodyRegion": "Thoracic limb — Carpus",
+      "paired": true,
+      "shortDefinition": "Most lateral and largest carpal bone of the distal row, articulating with metacarpals IV and V.",
+      "function": "Supports the lateral half of the carpometacarpal articulation.",
+      "keyLandmarks": [
+        "Most lateral and largest bone of the distal carpal row"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            30,
+            31,
+            34
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.forepaw.carpus.lateral.v1",
+          "diagramFile": "content/diagrams/canine-forepaw-carpus-bones-lateral.json",
+          "viewingAngle": "External (dorsolateral) view",
+          "side": "left (external/lateral)",
+          "x": 0.415,
+          "y": 0.305,
+          "historicalPlateRef": "9",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "2 (1 per thoracic limb — Largest bone of distal carpal row)",
+      "primaryPlateId": "plate-b6-radius-ulna-manus",
+      "specificParts": [
+        {
+          "partId": "canis.bone.carpal_4.part.c4_body_mc4_mc5_facets",
+          "parentId": "canis.bone.carpal_4",
+          "parentName": "Fourth carpal bone (C4)",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Fourth carpal body & Dual facets (for MC IV & MC V)",
+          "latinName": "Os carpale quartum (C4)",
+          "category": "sub_bone",
+          "description": "Largest bone of the distal row; articulates proximally with both intermedioradial and ulnar carpals, and distally supports both Metacarpals IV and V.",
+          "attachmentsOrContents": "Supports lateral weight-bearing columns (Metacarpals IV and V).",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.698,
+          "y": 0.232,
+          "px": 1117,
+          "py": 255,
+          "zoomScale": 4.5,
+          "viewBox": "939 133 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.334,
+          "y": 0.808,
+          "zoomScale": 2.4,
+          "viewBox": "201 642 667 458"
+        },
+        {
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.765,
+          "y": 0.335,
+          "zoomScale": 2.4,
+          "viewBox": "891 140 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Os carpale IV",
+      "laterality": "bilateral (left and right)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.intermedioradial_carpal",
+          "name": "Intermedioradial carpal bone",
+          "relation": "Middle carpal joint proximomedially"
+        },
+        {
+          "structureId": "canis.bone.ulnar_carpal",
+          "name": "Ulnar carpal bone",
+          "relation": "Middle carpal joint proximally"
+        },
+        {
+          "structureId": "canis.bone.carpal_3",
+          "name": "Third carpal bone (C3)",
+          "relation": "Intercarpal joint medially"
+        },
+        {
+          "structureId": "canis.bone.metacarpals",
+          "name": "Fourth and fifth metacarpal bones (MC IV & V)",
+          "relation": "Carpometacarpal joints distally"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.metacarpals",
+      "name": "Metacarpal bones (MC I–V)",
+      "commonName": "Forepaw long bones",
+      "group": "Thoracic limb — Forepaw (manus)",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Long bones",
+      "bodyRegion": "Thoracic limb — Metacarpus",
+      "paired": true,
+      "shortDefinition": "Five elongated bones (MC I–V) forming the metacarpus of the forepaw; MC I (medial/palmar dewclaw) is the shortest, while MC II–V are well-developed weight-bearing bones.",
+      "function": "Connects the carpus to the proximal phalanges of digits I–V and bears standing/running loads.",
+      "keyLandmarks": [
+        "Base (proximal extremity articulating with distal carpal row)",
+        "Body (shaft)",
+        "Head (distal extremity articulating with proximal phalanx and palmar proximal sesamoid bones)",
+        "Metacarpal I: shortest, positioned medially/palmarly"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            4,
+            5,
+            6,
+            31,
+            35,
+            36,
+            37
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986573_b88d74f5.pdf",
+          "deckTitle": "SKELETAL SYSTEM",
+          "pdfPages": [
+            6
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.forepaw.carpus.lateral.v1",
+          "diagramFile": "content/diagrams/canine-forepaw-carpus-bones-lateral.json",
+          "viewingAngle": "External (dorsolateral) view",
+          "side": "left (external/lateral)",
+          "x": 0.44,
+          "y": 0.48,
+          "historicalPlateRef": "10–14",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        },
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-full-skeleton-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.35,
+          "y": 0.85,
+          "historicalPlateRef": "12",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "10 total (5 per thoracic limb — Metacarpals I, II, III, IV, V)",
+      "primaryPlateId": "plate-b6-radius-ulna-manus",
+      "specificParts": [
+        {
+          "partId": "canis.bone.metacarpals.part.metacarpal_1_dewclaw",
+          "parentId": "canis.bone.metacarpals",
+          "parentName": "Metacarpal bones (MC I–V)",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "First metacarpal bone (MC I — Dewclaw)",
+          "latinName": "Os metacarpale I",
+          "category": "sub_bone",
+          "description": "Shortest, non-weight-bearing medialmost metacarpal (~1/3 the length of MC II).",
+          "attachmentsOrContents": "Insertion of abductor digiti I longus on its base; articulates with proximal phalanx of Digit I.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.628,
+          "y": 0.422,
+          "px": 1005,
+          "py": 464,
+          "zoomScale": 4.5,
+          "viewBox": "827 342 356 244"
+        },
+        {
+          "partId": "canis.bone.metacarpals.part.metacarpals_3_4_main",
+          "parentId": "canis.bone.metacarpals",
+          "parentName": "Metacarpal bones (MC I–V)",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Main weight-bearing metacarpals III & IV (and II & V)",
+          "latinName": "Ossa metacarpalia II–V",
+          "category": "sub_bone",
+          "description": "Four primary weight-bearing palm bones; MC III and MC IV are longest, flanked by slightly shorter MC II (medial) and MC V (lateral).",
+          "attachmentsOrContents": "Insertion of extensor carpi radialis (dorsal bases of MC II & MC III), flexor carpi radialis (palmar bases of MC II & MC III), and ulnaris lateralis (base of MC V).",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.782,
+          "y": 0.466,
+          "px": 1251,
+          "py": 513,
+          "zoomScale": 4.5,
+          "viewBox": "1073 391 356 244"
+        },
+        {
+          "partId": "canis.bone.metacarpals.part.metacarpal_base_body_head",
+          "parentId": "canis.bone.metacarpals",
+          "parentName": "Metacarpal bones (MC I–V)",
+          "structureType": "bone_landmark",
+          "index": 3,
+          "name": "Base (proximal), Body (shaft) & Head/Trochlea (distal sagittal ridge)",
+          "latinName": "Basis, Corpus & Caput (Crista sagittalis)",
+          "category": "articular_surface",
+          "description": "Each metacarpal has a proximal base for carpal articulation, a cylindrical shaft, and a distal condylar head with a prominent palmar sagittal ridge.",
+          "attachmentsOrContents": "Palmar aspect of bases gives origin to the 4 Interossei muscles; palmar sagittal ridge guides the pair of palmar proximal sesamoid bones.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.7,
+          "y": 0.67,
+          "px": 1120,
+          "py": 737,
+          "zoomScale": 4.5,
+          "viewBox": "942 615 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.318,
+          "y": 0.845,
+          "zoomScale": 2.4,
+          "viewBox": "175 642 667 458"
+        },
+        {
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.695,
+          "y": 0.525,
+          "zoomScale": 2.4,
+          "viewBox": "779 349 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Ossa metacarpalia I–V",
+      "laterality": "bilateral (5 per thoracic limb)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.carpus",
+          "name": "Distal carpal bones (C1–C4) & ulnar carpal",
+          "relation": "Carpometacarpal joints proximally"
+        },
+        {
+          "structureId": "canis.bone.phalanges_manus",
+          "name": "Proximal phalanges & palmar/dorsal MCP sesamoids",
+          "relation": "Metacarpophalangeal joints distally"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.phalanges_manus",
+      "name": "Phalanges & Sesamoids of the Forepaw (Manus)",
+      "commonName": "Forepaw toe bones (digits I–V)",
+      "group": "Thoracic limb — Forepaw (manus)",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Long bones (phalanges) + Sesamoid bones",
+      "bodyRegion": "Thoracic limb — Forepaw digits",
+      "paired": true,
+      "shortDefinition": "Bony segments of the five forepaw digits: digits II–V each have proximal (1st), middle (2nd), and distal (3rd) phalanges, while digit I (dewclaw) has only proximal and distal phalanges.",
+      "function": "Forms the flexible weight-bearing toes and supports the claws during digitigrade locomotion.",
+      "keyLandmarks": [
+        "Proximal (1st) phalanx: articulates with metacarpal head",
+        "Middle (2nd) phalanx: articulates between proximal and distal phalanges (absent in digit I)",
+        "Distal (3rd) phalanx: bears flexor tubercle (deep digital flexor tendon insertion), extensor process (common digital extensor insertion), ungual crest (crescent-shaped shelf), and ungual process (laterally compressed cone covered by horny claw)",
+        "Sesamoids: 1 dorsal sesamoid per weight-bearing digit and 2 palmar proximal sesamoid bones at each metacarpophalangeal joint"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            4,
+            5,
+            6,
+            31,
+            37,
+            38,
+            39,
+            40,
+            41
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [
+        "SLIDE ERROR FLAGGED: Slides p. 37 and p. 38 state the two palmar proximal sesamoid bones are at the 'proximal interphalangeal joint'. In dogs (and in Fig. 2-9 on the same slides), they lie on the palmar aspect of the metacarpophalangeal joints — verify in veterinary review.",
+        "TERMINOLOGY CORRECTION APPLIED: Removed non-NAV \"(Compital)\" suffix from Phalanx proximalis."
+      ],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.forepaw.carpus.lateral.v1",
+          "diagramFile": "content/diagrams/canine-forepaw-carpus-bones-lateral.json",
+          "viewingAngle": "External (dorsolateral) view",
+          "side": "left (external/lateral)",
+          "x": 0.43,
+          "y": 0.78,
+          "historicalPlateRef": "15, 16, 17",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        },
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-full-skeleton-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.326,
+          "y": 0.9,
+          "historicalPlateRef": "13",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "56 total across both forepaws (Per limb: 14 Phalanges + 14 Sesamoid bones = 28 bones × 2)",
+      "primaryPlateId": "plate-b6-radius-ulna-manus",
+      "specificParts": [
+        {
+          "partId": "canis.bone.phalanges_manus.part.proximal_phalanges_p1",
+          "parentId": "canis.bone.phalanges_manus",
+          "parentName": "Phalanges & Sesamoids of the Forepaw (Manus)",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Proximal phalanges (P1 — 5 per forepaw: Digits I–V)",
+          "latinName": "Phalanx proximalis",
+          "category": "sub_bone",
+          "description": "First segment of each digit (5 per manus); has a concave proximal base, arched shaft, and distal trochlea.",
+          "attachmentsOrContents": "Articulates proximally at MCP joint and distally at PIP joint (or DIP in Digit I).",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.652,
+          "y": 0.63,
+          "px": 1043,
+          "py": 693,
+          "zoomScale": 4.5,
+          "viewBox": "865 571 356 244"
+        },
+        {
+          "partId": "canis.bone.phalanges_manus.part.middle_phalanges_p2",
+          "parentId": "canis.bone.phalanges_manus",
+          "parentName": "Phalanges & Sesamoids of the Forepaw (Manus)",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Middle phalanges (P2 — 4 per forepaw: Digits II–V; absent in Digit I)",
+          "latinName": "Phalanx media",
+          "category": "sub_bone",
+          "description": "Second digital segment (~2/3 length of P1), present only in main weight-bearing Digits II, III, IV, and V (Digit I lacks a middle phalanx).",
+          "attachmentsOrContents": "Insertion of the perforated slips (manica flexoria) of superficial digital flexor on its proximal palmar border.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.79,
+          "y": 0.688,
+          "px": 1264,
+          "py": 757,
+          "zoomScale": 4.5,
+          "viewBox": "1086 635 356 244"
+        },
+        {
+          "partId": "canis.bone.phalanges_manus.part.distal_phalanges_p3_ungual",
+          "parentId": "canis.bone.phalanges_manus",
+          "parentName": "Phalanges & Sesamoids of the Forepaw (Manus)",
+          "structureType": "bone_landmark",
+          "index": 3,
+          "name": "Distal (Ungual) phalanges (P3 — 5 per forepaw: Ungual crest, Ungual process & Flexor tubercle)",
+          "latinName": "Phalanx distalis (Crista unguicularis, Processus unguicularis, Tuberculum flexorium)",
+          "category": "sub_bone",
+          "description": "Claw-bearing terminal bone of Digits I–V: features a curved cone (ungual process) encased by the horny claw, an overhanging collar (ungual crest & ungual sulcus), a dorsal extensor process, and a palmar flexor tubercle.",
+          "attachmentsOrContents": "Extensor process: insertion of common/lateral digital extensor tendons & dorsal elastic ligaments; Flexor tubercle: insertion of deep digital flexor tendon.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.666,
+          "y": 0.746,
+          "px": 1066,
+          "py": 821,
+          "zoomScale": 4.5,
+          "viewBox": "888 699 356 244"
+        },
+        {
+          "partId": "canis.bone.phalanges_manus.part.palmar_proximal_sesamoids_9",
+          "parentId": "canis.bone.phalanges_manus",
+          "parentName": "Phalanges & Sesamoids of the Forepaw (Manus)",
+          "structureType": "bone_landmark",
+          "index": 4,
+          "name": "Palmar proximal sesamoid bones (9 per forepaw: 1 on Digit I + 2 [axial & abaxial] each on Digits II–V)",
+          "latinName": "Ossa sesamoidea proximalia palmaria",
+          "category": "sub_bone",
+          "description": "Nine elongated palmar sesamoid bones per manus: two paired (axial & abaxial) gliding on the palmar aspect of each MCP joint II–V (numbered 1–8 from medial to lateral), plus one small solitary sesamoid on MCP I.",
+          "attachmentsOrContents": "Embedded in the tendons of insertion of the 4 Interossei muscles; form smooth floor for digital flexor tendons.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.689,
+          "y": 0.804,
+          "px": 1102,
+          "py": 884,
+          "zoomScale": 4.5,
+          "viewBox": "924 762 356 244"
+        },
+        {
+          "partId": "canis.bone.phalanges_manus.part.dorsal_mcp_sesamoids_4",
+          "parentId": "canis.bone.phalanges_manus",
+          "parentName": "Phalanges & Sesamoids of the Forepaw (Manus)",
+          "structureType": "bone_landmark",
+          "index": 5,
+          "name": "Dorsal metacarpophalangeal sesamoid bones (4 per forepaw: Digits II–V)",
+          "latinName": "Ossa sesamoidea dorsalia",
+          "category": "sub_bone",
+          "description": "Four small, rounded ossicles embedded in the dorsal capsule/extensor tendons over the dorsal aspect of MCP joints II, III, IV, and V.",
+          "attachmentsOrContents": "Protect common and lateral digital extensor tendons as they glide over the MCP knuckles.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.626,
+          "y": 0.862,
+          "px": 1002,
+          "py": 948,
+          "zoomScale": 4.5,
+          "viewBox": "824 826 356 244"
+        },
+        {
+          "partId": "canis.bone.phalanges_manus.part.abductor_digiti_1_sesamoid",
+          "parentId": "canis.bone.phalanges_manus",
+          "parentName": "Phalanges & Sesamoids of the Forepaw (Manus)",
+          "structureType": "bone_landmark",
+          "index": 6,
+          "name": "Sesamoid bone of Abductor digiti I longus (1 per forepaw)",
+          "latinName": "Os sesamoideum m. abductoris digiti I longi",
+          "category": "sub_bone",
+          "description": "Small pebble-like sesamoid bone embedded in the tendon of insertion of abductor digiti I longus at the medial aspect of the carpus.",
+          "attachmentsOrContents": "Protects the tendon where it crosses the medial collateral ligament to insert on MC I.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.779,
+          "y": 0.905,
+          "px": 1246,
+          "py": 996,
+          "zoomScale": 4.5,
+          "viewBox": "1068 856 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.298,
+          "y": 0.892,
+          "zoomScale": 2.4,
+          "viewBox": "143 642 667 458"
+        },
+        {
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.695,
+          "y": 0.775,
+          "zoomScale": 2.4,
+          "viewBox": "779 624 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Ossa digitorum manus (Phalanges & Ossa sesamoidea)",
+      "laterality": "bilateral (5 digits per thoracic limb)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.metacarpals",
+          "name": "Metacarpal bones (MC I–V heads)",
+          "relation": "Metacarpophalangeal joints proximally (with palmar and dorsal sesamoids)"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.os_coxae",
+      "name": "Os coxae (Hip bone / Pelvis)",
+      "commonName": "Hip bone",
+      "group": "Pelvic limb — Pelvic girdle",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Flat / irregular composite bone",
+      "bodyRegion": "Pelvic limb — Pelvis (hip)",
+      "paired": true,
+      "shortDefinition": "Paired hip bone formed by the fusion of the ilium, ischium, pubis, and early-fusing acetabular bone; right and left os coxae unite ventrally at the pelvic symphysis.",
+      "function": "Connects the hindlimb to the sacrum, forms the deep acetabulum for the hip joint, and encloses the pelvic cavity.",
+      "keyLandmarks": [
+        "Acetabulum (deep cotyloid socket articulating with femoral head; includes early-fusing acetabular bone)",
+        "Obturator foramen (large opening in floor of os coxae)",
+        "Pelvic symphysis (ventral midline union of right and left pubic and ischial bones)"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            4,
+            5,
+            6,
+            57,
+            58,
+            59,
+            60,
+            61
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986573_b88d74f5.pdf",
+          "deckTitle": "SKELETAL SYSTEM",
+          "pdfPages": [
+            19,
+            20,
+            23
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [
+        "Individual component bones (ilium, ischium, pubis) are pinned separately on the 2D lateral skeleton so students can distinguish each region of the pelvis."
+      ],
+      "diagramMarkers": [],
+      "markerStatus": "unmapped_not_visible_in_current_2d_views",
+      "millerBoneCount": "8 coalesced pelvic bones (4 per side: Ilium, Ischium, Pubis, Acetabular bone fused into 2 Os coxae)",
+      "primaryPlateId": "plate-b7-pelvis-femur",
+      "specificParts": [
+        {
+          "partId": "canis.bone.os_coxae.part.acetabulum_cotyloid",
+          "parentId": "canis.bone.os_coxae",
+          "parentName": "Os coxae (Hip bone / Pelvis)",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Acetabulum (Cotyloid cavity)",
+          "latinName": "Acetabulum",
+          "category": "articular_surface",
+          "description": "Deep hemispherical socket on the lateral pelvis formed by the fusion of the ilium (cranial), ischium (caudolateral), pubis (craniomedial), and the small embryonic acetabular bone.",
+          "attachmentsOrContents": "Receives the head of the femur to form the hip (coxofemoral) joint.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.222,
+          "y": 0.34,
+          "px": 355,
+          "py": 374,
+          "zoomScale": 4.5,
+          "viewBox": "177 252 356 244"
+        },
+        {
+          "partId": "canis.bone.os_coxae.part.acetabular_bone_os_acetabuli",
+          "parentId": "canis.bone.os_coxae",
+          "parentName": "Os coxae (Hip bone / Pelvis)",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Acetabular bone (Os acetabuli — 4th pelvic bone element)",
+          "latinName": "Os acetabuli",
+          "category": "sub_bone",
+          "description": "Small central pyramid-shaped embryonic bone within the ventral wall of the acetabulum that fuses with the ilium, ischium, and pubis around 3–4 months of age (counted as the 4th bone per os coxae in Miller's 96-bone pelvic limb table).",
+          "attachmentsOrContents": "Completes the central articular wall of the acetabulum.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.36,
+          "y": 0.398,
+          "px": 576,
+          "py": 438,
+          "zoomScale": 4.5,
+          "viewBox": "398 316 356 244"
+        },
+        {
+          "partId": "canis.bone.os_coxae.part.lunate_surface",
+          "parentId": "canis.bone.os_coxae",
+          "parentName": "Os coxae (Hip bone / Pelvis)",
+          "structureType": "bone_landmark",
+          "index": 3,
+          "name": "Lunate surface",
+          "latinName": "Facies lunata",
+          "category": "articular_surface",
+          "description": "Crescent-shaped smooth hyaline-cartilage articular rim lining the dorsal, cranial, and caudal walls of the acetabulum.",
+          "attachmentsOrContents": "Direct weight-bearing contact surface with the femoral head.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.236,
+          "y": 0.456,
+          "px": 378,
+          "py": 502,
+          "zoomScale": 4.5,
+          "viewBox": "200 380 356 244"
+        },
+        {
+          "partId": "canis.bone.os_coxae.part.acetabular_fossa_notch",
+          "parentId": "canis.bone.os_coxae",
+          "parentName": "Os coxae (Hip bone / Pelvis)",
+          "structureType": "bone_landmark",
+          "index": 4,
+          "name": "Acetabular fossa & Acetabular notch",
+          "latinName": "Fossa acetabuli & Incisura acetabuli",
+          "category": "fossa",
+          "description": "Deep non-articular central depression in the floor of the acetabulum opening ventromedially as the acetabular notch (bridged by the transverse acetabular ligament).",
+          "attachmentsOrContents": "Origin of the ligament of the head of the femur (round ligament).",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.259,
+          "y": 0.514,
+          "px": 414,
+          "py": 565,
+          "zoomScale": 4.5,
+          "viewBox": "236 443 356 244"
+        },
+        {
+          "partId": "canis.bone.os_coxae.part.obturator_foramen",
+          "parentId": "canis.bone.os_coxae",
+          "parentName": "Os coxae (Hip bone / Pelvis)",
+          "structureType": "bone_landmark",
+          "index": 5,
+          "name": "Obturator foramen",
+          "latinName": "Foramen obturatum",
+          "category": "foramen",
+          "description": "Large oval perforation in the floor of the pelvis bounded by the pubis cranially and the ischium caudally and laterally.",
+          "attachmentsOrContents": "Closed by obturator membrane; origin of internal and external obturator muscles; passage of obturator nerve and vessels.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.196,
+          "y": 0.572,
+          "px": 314,
+          "py": 629,
+          "zoomScale": 4.5,
+          "viewBox": "136 507 356 244"
+        },
+        {
+          "partId": "canis.bone.os_coxae.part.pelvic_symphysis_joint",
+          "parentId": "canis.bone.os_coxae",
+          "parentName": "Os coxae (Hip bone / Pelvis)",
+          "structureType": "bone_landmark",
+          "index": 6,
+          "name": "Pelvic symphysis (Pubic symphysis + Ischiatic symphysis)",
+          "latinName": "Symphysis pelvina (Symphysis pubica + Symphysis ischiadica)",
+          "category": "articular_surface",
+          "description": "Ventral midline cartilaginous (eventual bony) union joining the left and right pubic and ischiatic bones.",
+          "attachmentsOrContents": "Origin of gracilis (via symphyseal tendon), adductor, and external/internal obturator muscles.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.349,
+          "y": 0.63,
+          "px": 558,
+          "py": 693,
+          "zoomScale": 4.5,
+          "viewBox": "380 571 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.728,
+          "y": 0.365,
+          "zoomScale": 2.4,
+          "viewBox": "831 173 667 458"
+        },
+        {
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.265,
+          "y": 0.485,
+          "zoomScale": 2.4,
+          "viewBox": "91 305 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Os coxae",
+      "laterality": "bilateral (left and right united ventrally at pelvic symphysis)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.sacrum",
+          "name": "Sacrum (wings)",
+          "relation": "Sacroiliac joints dorsomedially"
+        },
+        {
+          "structureId": "canis.bone.femur",
+          "name": "Femur (head)",
+          "relation": "Coxofemoral (hip) joint at acetabulum"
+        },
+        {
+          "structureId": "canis.bone.os_coxae",
+          "name": "Contralateral os coxae",
+          "relation": "Pelvic symphysis ventrally"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.ilium",
+      "name": "Ilium",
+      "commonName": "Cranial hip bone",
+      "group": "Pelvic limb — Pelvic girdle (os coxae)",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Flat / irregular bone (part of os coxae)",
+      "bodyRegion": "Pelvic limb — Cranial pelvis / croup",
+      "paired": true,
+      "shortDefinition": "Largest and most cranial component of the os coxae; articulates medially with the sacrum and forms the cranial part of the acetabulum.",
+      "function": "Transfers hindlimb thrust to the sacrum and provides broad gluteal muscle attachment.",
+      "keyLandmarks": [
+        "Wing of ilium and iliac crest",
+        "Tuber sacrale (cranial & caudal dorsal iliac spines; medial process next to sacrum)",
+        "Tuber coxae (cranial ventral iliac spine; palpable lateral prominence)",
+        "Gluteal surface (lateral) and sacropelvic/auricular surface (medial)",
+        "Body (shaft) of ilium, arcuate line, and greater ischiatic notch"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            4,
+            5,
+            57,
+            58,
+            59,
+            60
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-full-skeleton-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.692,
+          "y": 0.32,
+          "historicalPlateRef": "15, 16",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "2 (1 per pelvic limb — Largest and most cranial bone of Os coxae)",
+      "primaryPlateId": "plate-b7-pelvis-femur",
+      "specificParts": [
+        {
+          "partId": "canis.bone.ilium.part.wing_of_ilium",
+          "parentId": "canis.bone.ilium",
+          "parentName": "Ilium",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Wing of ilium",
+          "latinName": "Ala ossis ilii",
+          "category": "surface",
+          "description": "Broad, sagittally oriented cranial expanded plate of the ilium presenting lateral (gluteal) and medial (sacropelvic) surfaces.",
+          "attachmentsOrContents": "Broad origin for middle and deep gluteal muscles laterally and iliacus / sacroiliac joint medially.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.132,
+          "y": 0.21,
+          "px": 211,
+          "py": 231,
+          "zoomScale": 4.5,
+          "viewBox": "33 109 356 244"
+        },
+        {
+          "partId": "canis.bone.ilium.part.body_of_ilium",
+          "parentId": "canis.bone.ilium",
+          "parentName": "Ilium",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Body (Shaft) of ilium",
+          "latinName": "Corpus ossis ilii",
+          "category": "surface",
+          "description": "Narrow, thick caudal column connecting the wing of the ilium to the cranial two-fifths of the acetabulum.",
+          "attachmentsOrContents": "Origin of deep gluteal (dorsolateral) and rectus femoris (cranial to acetabulum).",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.27,
+          "y": 0.242,
+          "px": 432,
+          "py": 266,
+          "zoomScale": 4.5,
+          "viewBox": "254 144 356 244"
+        },
+        {
+          "partId": "canis.bone.ilium.part.iliac_crest",
+          "parentId": "canis.bone.ilium",
+          "parentName": "Ilium",
+          "structureType": "bone_landmark",
+          "index": 3,
+          "name": "Iliac crest",
+          "latinName": "Crista iliaca",
+          "category": "spine_crest",
+          "description": "Convex cranial free margin of the wing of the ilium extending from the dorsal to the ventral iliac spines.",
+          "attachmentsOrContents": "Origin of sartorius (cranial & caudal parts) and attachment of thoracolumbar/gluteal fascia.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.146,
+          "y": 0.274,
+          "px": 234,
+          "py": 301,
+          "zoomScale": 4.5,
+          "viewBox": "56 179 356 244"
+        },
+        {
+          "partId": "canis.bone.ilium.part.tuber_coxae_ventral_spines",
+          "parentId": "canis.bone.ilium",
+          "parentName": "Ilium",
+          "structureType": "bone_landmark",
+          "index": 4,
+          "name": "Tuber coxae (Cranial ventral & Caudal ventral iliac spines)",
+          "latinName": "Tuber coxae (Spina iliaca ventralis cranialis et caudalis)",
+          "category": "tuberosity",
+          "description": "Ventral angle of the iliac wing ('point of the hip') bearing two ventral iliac spines.",
+          "attachmentsOrContents": "Origin of tensor fasciae latae, sartorius, and part of middle gluteal; insertion of external abdominal oblique.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.169,
+          "y": 0.307,
+          "px": 270,
+          "py": 338,
+          "zoomScale": 4.5,
+          "viewBox": "92 216 356 244"
+        },
+        {
+          "partId": "canis.bone.ilium.part.tuber_sacrale_dorsal_spines",
+          "parentId": "canis.bone.ilium",
+          "parentName": "Ilium",
+          "structureType": "bone_landmark",
+          "index": 5,
+          "name": "Tuber sacrale (Cranial dorsal & Caudal dorsal iliac spines)",
+          "latinName": "Tuber sacrale (Spina iliaca dorsalis cranialis et caudalis)",
+          "category": "tuberosity",
+          "description": "Dorsal angle of the iliac wing flanking the sacrum and divided by a shallow indentation into cranial and caudal dorsal iliac spines.",
+          "attachmentsOrContents": "Attachment of dorsal sacroiliac ligaments and origin of superficial/middle gluteal muscles.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.106,
+          "y": 0.339,
+          "px": 170,
+          "py": 373,
+          "zoomScale": 4.5,
+          "viewBox": "0 251 356 244"
+        },
+        {
+          "partId": "canis.bone.ilium.part.gluteal_surface_lines",
+          "parentId": "canis.bone.ilium",
+          "parentName": "Ilium",
+          "structureType": "bone_landmark",
+          "index": 6,
+          "name": "Gluteal surface & Gluteal lines",
+          "latinName": "Facies glutea & Lineae gluteae",
+          "category": "surface",
+          "description": "Concave lateral face of the iliac wing marked by faint curved ridges separating gluteal muscle origins.",
+          "attachmentsOrContents": "Fleshy origin of middle gluteal (Gluteus medius) and deep gluteal (Gluteus profundus).",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.259,
+          "y": 0.371,
+          "px": 414,
+          "py": 408,
+          "zoomScale": 4.5,
+          "viewBox": "236 286 356 244"
+        },
+        {
+          "partId": "canis.bone.ilium.part.auricular_surface_iliac_tuberosity",
+          "parentId": "canis.bone.ilium",
+          "parentName": "Ilium",
+          "structureType": "bone_landmark",
+          "index": 7,
+          "name": "Sacropelvic surface: Auricular surface & Iliac tuberosity",
+          "latinName": "Facies sacropelvina: Facies auricularis & Tuberositas iliaca",
+          "category": "articular_surface",
+          "description": "Rough C-shaped medial articular area (auricular surface) joined to the wing of the sacrum, bordered dorsally by the roughened iliac tuberosity.",
+          "attachmentsOrContents": "Forms the synovial-fibrocartilaginous sacroiliac joint; iliacus originates from the smooth pelvic area ventral to it.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.169,
+          "y": 0.403,
+          "px": 270,
+          "py": 443,
+          "zoomScale": 4.5,
+          "viewBox": "92 321 356 244"
+        },
+        {
+          "partId": "canis.bone.ilium.part.arcuate_line_psoas_minor_tubercle",
+          "parentId": "canis.bone.ilium",
+          "parentName": "Ilium",
+          "structureType": "bone_landmark",
+          "index": 8,
+          "name": "Arcuate line & Tubercle for psoas minor",
+          "latinName": "Linea arcuata & Tuberculum m. psoas minoris",
+          "category": "tubercle",
+          "description": "Smooth medial ridge dividing the iliac wing from the true pelvic cavity wall, bearing a distinct tubercle for psoas minor.",
+          "attachmentsOrContents": "Insertion of the tendon of psoas minor.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.185,
+          "y": 0.436,
+          "px": 296,
+          "py": 480,
+          "zoomScale": 4.5,
+          "viewBox": "118 358 356 244"
+        },
+        {
+          "partId": "canis.bone.ilium.part.greater_ischiatic_notch",
+          "parentId": "canis.bone.ilium",
+          "parentName": "Ilium",
+          "structureType": "bone_landmark",
+          "index": 9,
+          "name": "Greater ischiatic notch",
+          "latinName": "Incisura ischiadica major",
+          "category": "notch_groove",
+          "description": "Long concave dorsal margin of the body of the ilium cranial to the ischiatic spine.",
+          "attachmentsOrContents": "Course of the cranial gluteal nerve/vessels and ischiatic (sciatic) nerve over the dorsal hip.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.087,
+          "y": 0.468,
+          "px": 139,
+          "py": 515,
+          "zoomScale": 4.5,
+          "viewBox": "0 393 356 244"
+        },
+        {
+          "partId": "canis.bone.ilium.part.tubercles_for_rectus_femoris_articularis_coxae",
+          "parentId": "canis.bone.ilium",
+          "parentName": "Ilium",
+          "structureType": "bone_landmark",
+          "index": 10,
+          "name": "Supra-acetabular area (for Rectus femoris & Articularis coxae)",
+          "latinName": "Area m. recti femoris",
+          "category": "tubercle",
+          "description": "Distinct roughened area immediately cranial and dorsolateral to the rim of the acetabulum.",
+          "attachmentsOrContents": "Origin of rectus femoris (quadriceps) and articularis coxae.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.238,
+          "y": 0.5,
+          "px": 381,
+          "py": 550,
+          "zoomScale": 4.5,
+          "viewBox": "203 428 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.698,
+          "y": 0.342,
+          "zoomScale": 2.4,
+          "viewBox": "783 147 667 458"
+        },
+        {
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.175,
+          "y": 0.355,
+          "zoomScale": 2.4,
+          "viewBox": "0 162 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Os ilium",
+      "laterality": "bilateral (left and right)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.sacrum",
+          "name": "Sacrum (wings)",
+          "relation": "Sacroiliac joint medially via auricular surface"
+        },
+        {
+          "structureId": "canis.bone.ischium",
+          "name": "Ischium",
+          "relation": "Fused caudally within os coxae at acetabulum"
+        },
+        {
+          "structureId": "canis.bone.pubis",
+          "name": "Pubis",
+          "relation": "Fused ventromedially within os coxae at acetabulum"
+        },
+        {
+          "structureId": "canis.bone.femur",
+          "name": "Femur (head)",
+          "relation": "Contributes cranial sector of acetabulum (hip joint)"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.ischium",
+      "name": "Ischium",
+      "commonName": "Caudal hip bone / pinbone",
+      "group": "Pelvic limb — Pelvic girdle (os coxae)",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Flat / irregular bone (part of os coxae)",
+      "bodyRegion": "Pelvic limb — Caudal pelvis",
+      "paired": true,
+      "shortDefinition": "Caudal-most component of the os coxae forming the caudal floor of the pelvis and caudal part of the acetabulum.",
+      "function": "Anchors the powerful caudal thigh (hamstring) muscles and forms the caudal pelvic floor.",
+      "keyLandmarks": [
+        "Ischiatic tuberosity / pinbone (thick caudal prominence for caudal thigh muscle origin)",
+        "Ischiatic arch (caudal midline indentation between right and left ischiatic tuberosities)",
+        "Ischiatic spine and lesser ischiatic notch",
+        "Ischiatic table and symphysis ischii"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            4,
+            5,
+            57,
+            58,
+            59,
+            60,
+            61
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-full-skeleton-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.785,
+          "y": 0.376,
+          "historicalPlateRef": "17",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "2 (1 per pelvic limb — Caudal bone of Os coxae)",
+      "primaryPlateId": "plate-b7-pelvis-femur",
+      "specificParts": [
+        {
+          "partId": "canis.bone.ischium.part.body_of_ischium",
+          "parentId": "canis.bone.ischium",
+          "parentName": "Ischium",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Body of ischium",
+          "latinName": "Corpus ossis ischii",
+          "category": "surface",
+          "description": "Cranial column lateral to the obturator foramen forming the caudolateral two-fifths of the acetabulum.",
+          "attachmentsOrContents": "Origin of gemelli and deep gluteal insertion route.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.332,
+          "y": 0.42,
+          "px": 531,
+          "py": 462,
+          "zoomScale": 4.5,
+          "viewBox": "353 340 356 244"
+        },
+        {
+          "partId": "canis.bone.ischium.part.ischiatic_spine",
+          "parentId": "canis.bone.ischium",
+          "parentName": "Ischium",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Ischiatic spine",
+          "latinName": "Spina ischiadica",
+          "category": "spine_crest",
+          "description": "Low, rounded dorsal crest extending along the dorsal border of the body of the ischium and caudal ilium.",
+          "attachmentsOrContents": "Origin of deep gluteal, coccygeus, and attachment of sacrotuberous ligament.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.47,
+          "y": 0.478,
+          "px": 752,
+          "py": 526,
+          "zoomScale": 4.5,
+          "viewBox": "574 404 356 244"
+        },
+        {
+          "partId": "canis.bone.ischium.part.lesser_ischiatic_notch",
+          "parentId": "canis.bone.ischium",
+          "parentName": "Ischium",
+          "structureType": "bone_landmark",
+          "index": 3,
+          "name": "Lesser ischiatic notch",
+          "latinName": "Incisura ischiadica minor",
+          "category": "notch_groove",
+          "description": "Smooth, cartilage-covered dorsal concavity caudal to the ischiatic spine over which the internal obturator tendon glides.",
+          "attachmentsOrContents": "Acts as a pulley (with subtendinous bursa) for the tendon of obturatorius internus.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.346,
+          "y": 0.536,
+          "px": 554,
+          "py": 590,
+          "zoomScale": 4.5,
+          "viewBox": "376 468 356 244"
+        },
+        {
+          "partId": "canis.bone.ischium.part.ischiatic_tuberosity",
+          "parentId": "canis.bone.ischium",
+          "parentName": "Ischium",
+          "structureType": "bone_landmark",
+          "index": 4,
+          "name": "Ischiatic tuberosity (Pin bone)",
+          "latinName": "Tuber ischiadicum",
+          "category": "tuberosity",
+          "description": "Thick, laterally expanded caudolateral corner of the ischium easily palpable below the base of the tail.",
+          "attachmentsOrContents": "Attachment of sacrotuberous ligament; origin of the hamstring muscles (biceps femoris, semitendinosus, semimembranosus) and quadratus femoris.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.369,
+          "y": 0.594,
+          "px": 590,
+          "py": 653,
+          "zoomScale": 4.5,
+          "viewBox": "412 531 356 244"
+        },
+        {
+          "partId": "canis.bone.ischium.part.ischiatic_table_ramus",
+          "parentId": "canis.bone.ischium",
+          "parentName": "Ischium",
+          "structureType": "bone_landmark",
+          "index": 5,
+          "name": "Ischiatic table & Ramus of ischium",
+          "latinName": "Tabula ossis ischii & Ramus ossis ischii",
+          "category": "surface",
+          "description": "Broad flat caudal horizontal plate (table) and medial branch (ramus) meeting at the ischiatic symphysis.",
+          "attachmentsOrContents": "Dorsal surface: origin of internal obturator; Ventral surface: origin of external obturator, adductor, and quadratus femoris.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.306,
+          "y": 0.652,
+          "px": 490,
+          "py": 717,
+          "zoomScale": 4.5,
+          "viewBox": "312 595 356 244"
+        },
+        {
+          "partId": "canis.bone.ischium.part.ischiatic_arch",
+          "parentId": "canis.bone.ischium",
+          "parentName": "Ischium",
+          "structureType": "bone_landmark",
+          "index": 6,
+          "name": "Ischiatic arch",
+          "latinName": "Arcus ischiadicus",
+          "category": "notch_groove",
+          "description": "Deep caudoventral concavity formed by the caudal borders of the left and right ischia between the ischiatic tuberosities.",
+          "attachmentsOrContents": "Forms ventral floor of pelvic outlet; attachment of urogenital diaphragm and crura of penis/clitoris.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.459,
+          "y": 0.71,
+          "px": 734,
+          "py": 781,
+          "zoomScale": 4.5,
+          "viewBox": "556 659 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.768,
+          "y": 0.388,
+          "zoomScale": 2.4,
+          "viewBox": "895 198 667 458"
+        },
+        {
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.375,
+          "y": 0.565,
+          "zoomScale": 2.4,
+          "viewBox": "267 392 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Os ischii",
+      "laterality": "bilateral (left and right)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.ilium",
+          "name": "Ilium",
+          "relation": "Fused craniodorsally at acetabulum"
+        },
+        {
+          "structureId": "canis.bone.pubis",
+          "name": "Pubis",
+          "relation": "Fused cranioventrally at acetabulum and pelvic floor"
+        },
+        {
+          "structureId": "canis.bone.ischium",
+          "name": "Contralateral ischium",
+          "relation": "Ischiatic symphysis (caudal part of pelvic symphysis)"
+        },
+        {
+          "structureId": "canis.bone.femur",
+          "name": "Femur (head)",
+          "relation": "Contributes caudal sector of acetabulum (hip joint)"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.pubis",
+      "name": "Pubis",
+      "commonName": "Ventral cranial hip bone",
+      "group": "Pelvic limb — Pelvic girdle (os coxae)",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Irregular bone (part of os coxae)",
+      "bodyRegion": "Pelvic limb — Cranioventral pelvis",
+      "paired": true,
+      "shortDefinition": "Smallest component of the os coxae, consisting of a body plus cranial and caudal rami forming the cranial floor of the pelvic cavity.",
+      "function": "Completes the cranioventral pelvic floor and cranial rim of the obturator foramen, and anchors abdominal and medial thigh muscles.",
+      "keyLandmarks": [
+        "Body, cranial ramus, and caudal ramus",
+        "Pecten of pubic bone (sharp cranial border)",
+        "Iliopubic eminence and pubic tubercle",
+        "Symphysis pubis (cranial part of pelvic symphysis)"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            4,
+            5,
+            57,
+            58,
+            60,
+            61
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-full-skeleton-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.752,
+          "y": 0.386,
+          "historicalPlateRef": "19",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "2 (1 per pelvic limb — Cranioventral bone of Os coxae)",
+      "primaryPlateId": "plate-b7-pelvis-femur",
+      "specificParts": [
+        {
+          "partId": "canis.bone.pubis.part.body_cranial_caudal_rami_pubis",
+          "parentId": "canis.bone.pubis",
+          "parentName": "Pubis",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Body, Cranial ramus & Caudal ramus of pubis",
+          "latinName": "Corpus, Ramus cranialis & Ramus caudalis ossis pubis",
+          "category": "surface",
+          "description": "L-shaped cranioventral bone bounding the obturator foramen cranially and medially; its cranial ramus joins the ilium at the acetabulum, while its caudal ramus meets the ischium along the symphysis.",
+          "attachmentsOrContents": "Origin of gracilis, adductor, pectineus, external/internal obturator, and levator ani.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.188,
+          "y": 0.542,
+          "px": 301,
+          "py": 596,
+          "zoomScale": 4.5,
+          "viewBox": "123 474 356 244"
+        },
+        {
+          "partId": "canis.bone.pubis.part.pecten_ossis_pubis",
+          "parentId": "canis.bone.pubis",
+          "parentName": "Pubis",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Pecten of pubis (Cranial pubic brim)",
+          "latinName": "Pecten ossis pubis",
+          "category": "spine_crest",
+          "description": "Sharp cranial border of the left and right pubic bones forming the ventral rim of the pelvic inlet.",
+          "attachmentsOrContents": "Insertion of the prepubic tendon (rectus abdominis and abdominal obliques) and pectineus.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.314,
+          "y": 0.531,
+          "px": 502,
+          "py": 584,
+          "zoomScale": 4.5,
+          "viewBox": "324 462 356 244"
+        },
+        {
+          "partId": "canis.bone.pubis.part.iliopubic_eminence",
+          "parentId": "canis.bone.pubis",
+          "parentName": "Pubis",
+          "structureType": "bone_landmark",
+          "index": 3,
+          "name": "Iliopubic eminence",
+          "latinName": "Eminentia iliopubica",
+          "category": "tuberosity",
+          "description": "Rough projection on the cranial border of the cranial pubic ramus near its junction with the ilium.",
+          "attachmentsOrContents": "Origin of pectineus muscle and attachment of prepubic tendon.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.336,
+          "y": 0.721,
+          "px": 538,
+          "py": 793,
+          "zoomScale": 4.5,
+          "viewBox": "360 671 356 244"
+        },
+        {
+          "partId": "canis.bone.pubis.part.ventral_pubic_tubercle",
+          "parentId": "canis.bone.pubis",
+          "parentName": "Pubis",
+          "structureType": "bone_landmark",
+          "index": 4,
+          "name": "Ventral pubic tubercle",
+          "latinName": "Tuberculum pubicum ventrale",
+          "category": "tubercle",
+          "description": "Midline roughened projection on the cranioventral surface of the pubic symphysis.",
+          "attachmentsOrContents": "Attachment of prepubic tendon and symphyseal tendon (gracilis & adductor).",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.215,
+          "y": 0.777,
+          "px": 344,
+          "py": 855,
+          "zoomScale": 4.5,
+          "viewBox": "166 733 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.728,
+          "y": 0.412,
+          "zoomScale": 2.4,
+          "viewBox": "831 224 667 458"
+        },
+        {
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.255,
+          "y": 0.645,
+          "zoomScale": 2.4,
+          "viewBox": "75 481 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Os pubis",
+      "laterality": "bilateral (left and right)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.ilium",
+          "name": "Ilium",
+          "relation": "Fused dorsolaterally at acetabulum"
+        },
+        {
+          "structureId": "canis.bone.ischium",
+          "name": "Ischium",
+          "relation": "Fused caudally along caudal ramus and acetabulum"
+        },
+        {
+          "structureId": "canis.bone.pubis",
+          "name": "Contralateral pubis",
+          "relation": "Pubic symphysis (cranial part of pelvic symphysis)"
+        },
+        {
+          "structureId": "canis.bone.femur",
+          "name": "Femur (head)",
+          "relation": "Contributes cranioventral sector of acetabulum (hip joint)"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.patella",
+      "name": "Patella",
+      "commonName": "Kneecap",
+      "group": "Pelvic limb — Stifle (sesamoid)",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Sesamoid bone",
+      "bodyRegion": "Pelvic limb — Stifle (cranial thigh/knee)",
+      "paired": true,
+      "shortDefinition": "Largest sesamoid bone in the dog, embedded within the tendon of insertion of the quadriceps femoris muscle and gliding within the femoral trochlea.",
+      "function": "Increases mechanical leverage of the quadriceps femoris to extend the stifle and protects the tendon gliding over the distal femur.",
+      "keyLandmarks": [
+        "Articulates with femoral trochlea (femoropatellar joint)",
+        "Continues distally to tibial tuberosity via the patellar ligament",
+        "Clinical significance: Patellar luxation (medial or lateral displacement out of femoral trochlea)"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            4,
+            6,
+            64,
+            74,
+            76,
+            77
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986573_b88d74f5.pdf",
+          "deckTitle": "SKELETAL SYSTEM",
+          "pdfPages": [
+            7
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-full-skeleton-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.728,
+          "y": 0.558,
+          "historicalPlateRef": "20",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "2 (1 per pelvic limb — Largest sesamoid bone in the body)",
+      "primaryPlateId": "plate-b7-pelvis-femur",
+      "specificParts": [
+        {
+          "partId": "canis.bone.patella.part.base_of_patella",
+          "parentId": "canis.bone.patella",
+          "parentName": "Patella",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Base of patella (proximal)",
+          "latinName": "Basis patellae",
+          "category": "surface",
+          "description": "Blunt, proximally directed upper end of the ovate patella.",
+          "attachmentsOrContents": "Receives main insertion of the four heads of quadriceps femoris.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.508,
+          "y": 0.632,
+          "px": 813,
+          "py": 695,
+          "zoomScale": 4.5,
+          "viewBox": "635 573 356 244"
+        },
+        {
+          "partId": "canis.bone.patella.part.apex_of_patella",
+          "parentId": "canis.bone.patella",
+          "parentName": "Patella",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Apex of patella (distal)",
+          "latinName": "Apex patellae",
+          "category": "surface",
+          "description": "Pointed distal extremity directed toward the tibial tuberosity.",
+          "attachmentsOrContents": "Origin of the patellar ligament (continuation of quadriceps tendon to tibial tuberosity).",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.662,
+          "y": 0.676,
+          "px": 1059,
+          "py": 744,
+          "zoomScale": 4.5,
+          "viewBox": "881 622 356 244"
+        },
+        {
+          "partId": "canis.bone.patella.part.articular_surface_parapatellar",
+          "parentId": "canis.bone.patella",
+          "parentName": "Patella",
+          "structureType": "bone_landmark",
+          "index": 3,
+          "name": "Articular surface & Medial/Lateral parapatellar fibrocartilages",
+          "latinName": "Facies articularis & Fibrocartilagines parapatellares",
+          "category": "articular_surface",
+          "description": "Smooth, mildly convex caudal surface flanked in life by medial and lateral parapatellar fibrocartilages that ride the trochlear ridges.",
+          "attachmentsOrContents": "Glides inside the femoral trochlea; anchored by medial and lateral femoropatellar ligaments to the fabellae.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.58,
+          "y": 0.88,
+          "px": 928,
+          "py": 968,
+          "zoomScale": 4.5,
+          "viewBox": "750 846 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.706,
+          "y": 0.585,
+          "zoomScale": 2.4,
+          "viewBox": "796 415 667 458"
+        },
+        {
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.575,
+          "y": 0.735,
+          "zoomScale": 2.4,
+          "viewBox": "586 580 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Patella",
+      "laterality": "bilateral (left and right)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.femur",
+          "name": "Femur (femoral trochlea)",
+          "relation": "Femoropatellar gliding joint within stifle"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.fabellae",
+      "name": "Fabellae (Gastrocnemius sesamoid bones)",
+      "commonName": "Caudal stifle sesamoids",
+      "group": "Pelvic limb — Stifle (sesamoids)",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Sesamoid bones",
+      "bodyRegion": "Pelvic limb — Caudal stifle",
+      "paired": true,
+      "shortDefinition": "Two small sesamoid bones embedded in the medial and lateral heads of origin of the gastrocnemius muscle caudal to the femoral condyles.",
+      "function": "Protects and redirects the gastrocnemius tendons of origin across the caudal distal femur.",
+      "keyLandmarks": [
+        "Medial and lateral fabellae (caudal to femoral condyles)",
+        "Related radiographic note (p. 65): the sesamoid bone in the popliteus tendon (popliteal sesamoid) must not be mistaken for a chip fracture on stifle radiographs"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            65,
+            66,
+            76
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986570_4cff52c3.pdf",
+          "deckTitle": "ARTICULAR SYSTEM",
+          "pdfPages": [
+            15,
+            16
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [],
+      "markerStatus": "unmapped_not_visible_in_current_2d_views",
+      "millerBoneCount": "4 total (2 per pelvic limb — Lateral and Medial gastrocnemius fabellae)",
+      "primaryPlateId": "plate-b7-pelvis-femur",
+      "specificParts": [
+        {
+          "partId": "canis.bone.fabellae.part.lateral_fabella",
+          "parentId": "canis.bone.fabellae",
+          "parentName": "Fabellae (Gastrocnemius sesamoid bones)",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Lateral fabella (Lateral gastrocnemius sesamoid)",
+          "latinName": "Os sesamoideum m. gastrocnemii laterale",
+          "category": "sub_bone",
+          "description": "Larger, globular sesamoid bone embedded in the tendon of origin of the lateral head of gastrocnemius; articulates with a dorsal facet on the lateral femoral condyle.",
+          "attachmentsOrContents": "Embedded in lateral head of gastrocnemius; receives lateral femoropatellar ligament.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.798,
+          "y": 0.612,
+          "px": 1277,
+          "py": 673,
+          "zoomScale": 4.5,
+          "viewBox": "1099 551 356 244"
+        },
+        {
+          "partId": "canis.bone.fabellae.part.medial_fabella",
+          "parentId": "canis.bone.fabellae",
+          "parentName": "Fabellae (Gastrocnemius sesamoid bones)",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Medial fabella (Medial gastrocnemius sesamoid)",
+          "latinName": "Os sesamoideum m. gastrocnemii mediale",
+          "category": "sub_bone",
+          "description": "Slightly smaller, slightly more distal and angular sesamoid bone embedded in the tendon of origin of the medial head of gastrocnemius.",
+          "attachmentsOrContents": "Embedded in medial head of gastrocnemius; articulates with dorsal facet on medial femoral condyle.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.945,
+          "y": 0.656,
+          "px": 1512,
+          "py": 722,
+          "zoomScale": 4.5,
+          "viewBox": "1244 600 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.748,
+          "y": 0.578,
+          "zoomScale": 2.4,
+          "viewBox": "863 407 667 458"
+        },
+        {
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.865,
+          "y": 0.715,
+          "zoomScale": 2.4,
+          "viewBox": "933 558 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Ossa sesamoidea m. gastrocnemii",
+      "laterality": "bilateral (2 fabellae per pelvic limb: lateral and medial)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.femur",
+          "name": "Femur (caudodorsal condylar facets)",
+          "relation": "Lateral and medial fabellae articulate with femoral condyles"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.popliteal_sesamoid",
+      "name": "Popliteal sesamoid bone",
+      "latinName": "Os sesamoideum m. poplitei",
+      "commonName": "Sesamoid bone of popliteus muscle",
+      "group": "Pelvic limb — Stifle sesamoids",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Sesamoid bone",
+      "bodyRegion": "Pelvic limb — Caudolateral stifle joint",
+      "paired": true,
+      "laterality": "bilateral (left and right)",
+      "shortDefinition": "Small sesamoid bone embedded in the tendon of origin of the popliteus muscle where it glides across the caudolateral condyle of the tibia and lateral meniscus.",
+      "function": "Protects the popliteus tendon as it changes direction around the caudolateral stifle joint (important radiographic landmark not to confuse with an avulsion chip fracture).",
+      "keyLandmarks": [
+        "Embedded in popliteus tendon of origin; articulates with caudolateral tibial condyle"
+      ],
+      "articulations": [
+        {
+          "structureId": "canis.bone.tibia",
+          "name": "Tibia (caudolateral aspect of lateral condyle)",
+          "relation": "Glides against lateral tibial condyle & lateral meniscus"
+        }
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            65,
+            66,
+            76
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986570_4cff52c3.pdf",
+          "deckTitle": "ARTICULAR SYSTEM",
+          "pdfPages": [
+            15,
+            16
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [],
+      "markerStatus": "unmapped_not_visible_in_current_2d_views",
+      "millerBoneCount": "2 total (1 per pelvic limb — counted in Miller pelvic limb bone table)",
+      "primaryPlateId": "plate-b7-pelvis-femur",
+      "specificParts": [
+        {
+          "partId": "canis.bone.popliteal_sesamoid.part.popliteal_sesamoid_body",
+          "parentId": "canis.bone.popliteal_sesamoid",
+          "parentName": "Popliteal sesamoid bone",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Popliteal sesamoid bone (in Popliteus tendon — 1 per limb)",
+          "latinName": "Os sesamoideum m. poplitei",
+          "category": "sub_bone",
+          "description": "Small ossicle embedded in the tendon of origin of the popliteus muscle where it glides over the lateral tibial condyle and lateral meniscus (counted in Miller's 96-bone pelvic limb table).",
+          "attachmentsOrContents": "Articulates with the lateral tibial condyle; must not be mistaken for an avulsion chip fracture on stifle radiographs!",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.87,
+          "y": 0.86,
+          "px": 1392,
+          "py": 946,
+          "zoomScale": 4.5,
+          "viewBox": "1214 824 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.758,
+          "y": 0.594,
+          "zoomScale": 2.4,
+          "viewBox": "879 424 667 458"
+        },
+        {
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.87,
+          "y": 0.8,
+          "zoomScale": 2.4,
+          "viewBox": "933 642 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas"
+    },
+    {
+      "id": "canis.bone.fibula",
+      "name": "Fibula",
+      "commonName": "Calf bone",
+      "group": "Pelvic limb — Leg (crus)",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Long bone",
+      "bodyRegion": "Pelvic limb — Leg (crus, lateral)",
+      "paired": true,
+      "shortDefinition": "Long, thin, laterally compressed bone lying along the lateral side of the tibia.",
+      "function": "Bears minimal direct weight but provides muscle attachment sites and stabilizes the lateral side of the tarsocrural (hock) joint via the lateral malleolus.",
+      "keyLandmarks": [
+        "Head of fibula (articulates with lateral condyle of tibia)",
+        "Slender shaft separated from tibia by interosseous space",
+        "Lateral malleolus (distal extremity stabilizing lateral hock)"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            4,
+            5,
+            6,
+            66,
+            78
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-full-skeleton-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.788,
+          "y": 0.618,
+          "historicalPlateRef": "23",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        },
+        {
+          "diagramId": "canis.diagram.hindpaw.tarsus.lateral.v1",
+          "diagramFile": "content/diagrams/canine-hindpaw-tarsus-bones-lateral.json",
+          "viewingAngle": "External (dorsolateral) view",
+          "side": "left (external/lateral)",
+          "x": 0.255,
+          "y": 0.14,
+          "historicalPlateRef": null,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "2 (1 per pelvic limb — Slender lateral bone of the crus)",
+      "primaryPlateId": "plate-b8-tibia-fibula-pes",
+      "specificParts": [
+        {
+          "partId": "canis.bone.fibula.part.head_neck_of_fibula",
+          "parentId": "canis.bone.fibula",
+          "parentName": "Fibula",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Head & Neck of fibula (+ Articular facet)",
+          "latinName": "Caput & Collum fibulae",
+          "category": "articular_surface",
+          "description": "Expanded, flattened proximal head with a medial articular facet that forms a tight synovial proximal tibiofibular joint with the caudolateral aspect of the lateral tibial condyle.",
+          "attachmentsOrContents": "Attachment of the lateral collateral ligament of the stifle; origin of fibularis (peroneus) longus and lateral digital extensor.",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.318,
+          "y": 0.392,
+          "px": 509,
+          "py": 431,
+          "zoomScale": 4.5,
+          "viewBox": "331 309 356 244"
+        },
+        {
+          "partId": "canis.bone.fibula.part.body_of_fibula_interosseous",
+          "parentId": "canis.bone.fibula",
+          "parentName": "Fibula",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Body (Shaft) & Interosseous space of crus",
+          "latinName": "Corpus fibulae",
+          "category": "surface",
+          "description": "Long, slender shaft separated from the tibia proximally by a distinct interosseous space and closely appressed to the lateral tibia along its distal half.",
+          "attachmentsOrContents": "Origin of lateral head of deep digital flexor (flexor hallucis longus), extensor digiti I longus, and fibularis brevis.",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.472,
+          "y": 0.436,
+          "px": 755,
+          "py": 480,
+          "zoomScale": 4.5,
+          "viewBox": "577 358 356 244"
+        },
+        {
+          "partId": "canis.bone.fibula.part.lateral_malleolus",
+          "parentId": "canis.bone.fibula",
+          "parentName": "Fibula",
+          "structureType": "bone_landmark",
+          "index": 3,
+          "name": "Lateral malleolus & Lateral tendon grooves",
+          "latinName": "Malleolus lateralis",
+          "category": "process",
+          "description": "Distal extremity of the fibula flanking the lateral side of the talocrural joint; bears two distinct grooves on its lateral and caudal borders.",
+          "attachmentsOrContents": "Attachment of long & short lateral collateral ligaments of the tarsus; Cranial groove: tendon of fibularis longus; Caudal groove: tendons of fibularis brevis and lateral digital extensor.",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.39,
+          "y": 0.64,
+          "px": 624,
+          "py": 704,
+          "zoomScale": 4.5,
+          "viewBox": "446 582 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.796,
+          "y": 0.662,
+          "zoomScale": 2.4,
+          "viewBox": "933 499 667 458"
+        },
+        {
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.385,
+          "y": 0.495,
+          "zoomScale": 2.4,
+          "viewBox": "283 316 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Fibula",
+      "laterality": "bilateral (left and right)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.tibia",
+          "name": "Tibia (lateral condyle proximally; fibular notch distally)",
+          "relation": "Proximal and distal tibiofibular joints + interosseous membrane"
+        },
+        {
+          "structureId": "canis.bone.talus",
+          "name": "Talus (lateral aspect)",
+          "relation": "Lateral stability of tarsocrural joint via lateral malleolus"
+        },
+        {
+          "structureId": "canis.bone.calcaneus",
+          "name": "Calcaneus (dorsolateral facet)",
+          "relation": "Tarsocrural articulation with lateral malleolus"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.tarsus",
+      "name": "Tarsal bones (Tarsus / Hock — 7 bones)",
+      "commonName": "Hock / ankle bones",
+      "group": "Pelvic limb — Hindpaw (pes)",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Short bones",
+      "bodyRegion": "Pelvic limb — Tarsus (hock)",
+      "paired": true,
+      "shortDefinition": "Seven short bones between the crus and metatarsus arranged across a proximal row (talus, calcaneus), a middle/central tarsal bone, and a distal row (tarsals I, II, III, IV).",
+      "function": "Forms the compound hock joint transmitting propulsion from the tibia and gastrocnemius to the hindpaw.",
+      "keyLandmarks": [
+        "Proximal row: talus (tibial tarsal) and calcaneus (fibular tarsal)",
+        "Central tarsal bone (middle row between proximal and distal rows)",
+        "Distal row: 1st, 2nd, 3rd, and 4th tarsal bones"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            4,
+            5,
+            6,
+            68,
+            69,
+            78,
+            80
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986573_b88d74f5.pdf",
+          "deckTitle": "SKELETAL SYSTEM",
+          "pdfPages": [
+            6
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [
+        "ROW CLASSIFICATION NOTE: Slide p. 68 places the central tarsal bone inside the 'distal row', whereas slide p. 69 states it lies 'between the proximal and distal rows' (middle row)."
+      ],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-full-skeleton-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.848,
+          "y": 0.798,
+          "historicalPlateRef": "22",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "14 total (7 per pelvic limb — Talus, Calcaneus, Central tarsal, Tarsals I–IV)",
+      "primaryPlateId": "plate-b8-tibia-fibula-pes",
+      "specificParts": [
+        {
+          "partId": "canis.bone.tarsus.part.proximal_tarsal_row",
+          "parentId": "canis.bone.tarsus",
+          "parentName": "Tarsal bones (Tarsus / Hock — 7 bones)",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Proximal (crural) tarsal row (2 bones: Talus & Calcaneus)",
+          "latinName": "Talus & Calcaneus",
+          "category": "sub_bone",
+          "description": "Medial talus (forming the main hinge with the tibial cochlea) and lateral/plantar calcaneus (forming the heel lever).",
+          "attachmentsOrContents": "Forms talocrural joint (~90% of hock flexion/extension) and proximal intertarsal joint.",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.638,
+          "y": 0.182,
+          "px": 1021,
+          "py": 200,
+          "zoomScale": 4.5,
+          "viewBox": "843 78 356 244"
+        },
+        {
+          "partId": "canis.bone.tarsus.part.middle_central_row",
+          "parentId": "canis.bone.tarsus",
+          "parentName": "Tarsal bones (Tarsus / Hock — 7 bones)",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Middle row (Central tarsal bone, Tc — medial)",
+          "latinName": "Os tarsi centrale",
+          "category": "sub_bone",
+          "description": "Single central tarsal bone interpolated on the medial side between the talus proximally and Tarsals I–III distally.",
+          "attachmentsOrContents": "Transmits axial weight down the medial tarsal column.",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.792,
+          "y": 0.226,
+          "px": 1267,
+          "py": 249,
+          "zoomScale": 4.5,
+          "viewBox": "1089 127 356 244"
+        },
+        {
+          "partId": "canis.bone.tarsus.part.distal_tarsal_row",
+          "parentId": "canis.bone.tarsus",
+          "parentName": "Tarsal bones (Tarsus / Hock — 7 bones)",
+          "structureType": "bone_landmark",
+          "index": 3,
+          "name": "Distal (metatarsal) row (4 bones: T1, T2, T3, T4)",
+          "latinName": "Ossa tarsalia I–IV",
+          "category": "sub_bone",
+          "description": "Tarsals I, II, and III sit distal to the central tarsal; the tall Fourth tarsal (T4) spans both the middle and distal rows laterally.",
+          "attachmentsOrContents": "Articulates distally with Metatarsals I–V at the tarsometatarsal joint.",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.71,
+          "y": 0.43,
+          "px": 1136,
+          "py": 473,
+          "zoomScale": 4.5,
+          "viewBox": "958 351 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.826,
+          "y": 0.778,
+          "zoomScale": 2.4,
+          "viewBox": "933 627 667 458"
+        },
+        {
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.705,
+          "y": 0.285,
+          "zoomScale": 2.4,
+          "viewBox": "795 85 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Ossa tarsi",
+      "laterality": "bilateral (7 bones per pelvic limb)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.tibia",
+          "name": "Tibia (cochlea & medial malleolus)",
+          "relation": "Tarsocrural (hock) joint proximally"
+        },
+        {
+          "structureId": "canis.bone.fibula",
+          "name": "Fibula (lateral malleolus)",
+          "relation": "Tarsocrural joint proximolaterally"
+        },
+        {
+          "structureId": "canis.bone.metatarsals",
+          "name": "Metatarsal bones (MT I–V bases)",
+          "relation": "Tarsometatarsal joints distally"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.talus",
+      "name": "Talus (Tibial tarsal bone)",
+      "commonName": "Ankle hinge bone",
+      "group": "Pelvic limb — Tarsus (proximal row)",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Short bone",
+      "bodyRegion": "Pelvic limb — Tarsus (dorsomedial)",
+      "paired": true,
+      "shortDefinition": "Dorsomedial bone of the proximal tarsal row bearing a pulley-like trochlea that articulates tightly with the cochlea of the distal tibia.",
+      "function": "Forms the primary hinge surface of the tibiotarsal (tarsocrural) joint.",
+      "keyLandmarks": [
+        "Trochlea of talus (articulates with tibial cochlea)"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            67,
+            68,
+            69
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [
+        "SLIDE CLAIM FLAGGED: Slide p. 68 calls talus the 'largest bone of the tarsus'; in dogs, the calcaneus is the longest/largest tarsal bone — verify in veterinary review."
+      ],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-full-skeleton-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.843,
+          "y": 0.768,
+          "historicalPlateRef": null,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        },
+        {
+          "diagramId": "canis.diagram.hindpaw.tarsus.lateral.v1",
+          "diagramFile": "content/diagrams/canine-hindpaw-tarsus-bones-lateral.json",
+          "viewingAngle": "External (dorsolateral) view",
+          "side": "left (external/lateral)",
+          "x": 0.315,
+          "y": 0.295,
+          "historicalPlateRef": "6",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "2 (1 per pelvic limb — Tibial tarsal bone)",
+      "primaryPlateId": "plate-b8-tibia-fibula-pes",
+      "specificParts": [
+        {
+          "partId": "canis.bone.talus.part.trochlea_tali",
+          "parentId": "canis.bone.talus",
+          "parentName": "Talus (Tibial tarsal bone)",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Trochlea of talus (Proximal body)",
+          "latinName": "Trochlea tali",
+          "category": "articular_surface",
+          "description": "Proximal pulley bearing two high, slightly oblique sagittal ridges separated by a deep groove.",
+          "attachmentsOrContents": "Interlocks with the tibial cochlea and medial/lateral malleoli at the talocrural joint.",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.578,
+          "y": 0.142,
+          "px": 925,
+          "py": 156,
+          "zoomScale": 4.5,
+          "viewBox": "747 34 356 244"
+        },
+        {
+          "partId": "canis.bone.talus.part.neck_head_of_talus",
+          "parentId": "canis.bone.talus",
+          "parentName": "Talus (Tibial tarsal bone)",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Neck & Head of talus",
+          "latinName": "Collum & Caput tali",
+          "category": "articular_surface",
+          "description": "Distally directed constricted neck ending in a convex rounded head.",
+          "attachmentsOrContents": "Head articulates distally with the proximal concave surface of the central tarsal bone; plantar facets articulate with the calcaneus.",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.726,
+          "y": 0.321,
+          "px": 1162,
+          "py": 353,
+          "zoomScale": 4.5,
+          "viewBox": "984 231 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.818,
+          "y": 0.765,
+          "zoomScale": 2.4,
+          "viewBox": "933 613 667 458"
+        },
+        {
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.645,
+          "y": 0.245,
+          "zoomScale": 2.4,
+          "viewBox": "699 41 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Talus",
+      "laterality": "bilateral (left and right)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.tibia",
+          "name": "Tibia (cochlea)",
+          "relation": "Tarsocrural hinge joint via trochlea of talus"
+        },
+        {
+          "structureId": "canis.bone.fibula",
+          "name": "Fibula (lateral malleolus)",
+          "relation": "Lateral tarsocrural articulation"
+        },
+        {
+          "structureId": "canis.bone.calcaneus",
+          "name": "Calcaneus",
+          "relation": "Talocalcaneal intertarsal articulations plantarolaterally"
+        },
+        {
+          "structureId": "canis.bone.central_tarsal",
+          "name": "Central tarsal bone",
+          "relation": "Talocalcaneocentral joint distally via head of talus"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.calcaneus",
+      "name": "Calcaneus (Fibular tarsal bone)",
+      "commonName": "Heel bone / point of hock",
+      "group": "Pelvic limb — Tarsus (proximal row)",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Short bone",
+      "bodyRegion": "Pelvic limb — Tarsus (plantarolateral)",
+      "paired": true,
+      "shortDefinition": "Lateral proximal tarsal bone projecting proximally and plantarly to form the point of the hock.",
+      "function": "Provides a long lever arm (calcanean tuberosity) for the common calcanean tendon to extend the hock.",
+      "keyLandmarks": [
+        "Calcanean tuberosity (tuber calcanei / point of hock — insertion of common calcanean tendon)",
+        "Sustentaculum tali (medial bony shelf supporting deep digital flexor tendon)",
+        "Long plantar ligament attachment"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            6,
+            68,
+            69,
+            81
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-full-skeleton-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.854,
+          "y": 0.742,
+          "historicalPlateRef": "24",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        },
+        {
+          "diagramId": "canis.diagram.hindpaw.tarsus.lateral.v1",
+          "diagramFile": "content/diagrams/canine-hindpaw-tarsus-bones-lateral.json",
+          "viewingAngle": "External (dorsolateral) view",
+          "side": "left (external/lateral)",
+          "x": 0.175,
+          "y": 0.265,
+          "historicalPlateRef": "7",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "2 (1 per pelvic limb — Fibular tarsal bone, largest and longest tarsal bone)",
+      "primaryPlateId": "plate-b8-tibia-fibula-pes",
+      "specificParts": [
+        {
+          "partId": "canis.bone.calcaneus.part.tuber_calcanei",
+          "parentId": "canis.bone.calcaneus",
+          "parentName": "Calcaneus (Fibular tarsal bone)",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Tuber calcanei (Point of the hock)",
+          "latinName": "Tuber calcanei",
+          "category": "tuberosity",
+          "description": "Free proximal lever projection of the heel bearing a sagittal groove flanked by medial and lateral processes.",
+          "attachmentsOrContents": "Insertion of the common calcaneal (Achilles) tendon (gastrocnemius, biceps femoris, semitendinosus, gracilis); the superficial digital flexor tendon caps and glides over its grooved summit.",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.708,
+          "y": 0.125,
+          "px": 1133,
+          "py": 138,
+          "zoomScale": 4.5,
+          "viewBox": "955 16 356 244"
+        },
+        {
+          "partId": "canis.bone.calcaneus.part.sustentaculum_tali",
+          "parentId": "canis.bone.calcaneus",
+          "parentName": "Calcaneus (Fibular tarsal bone)",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Sustentaculum tali & Deep flexor groove",
+          "latinName": "Sustentaculum tali",
+          "category": "process",
+          "description": "Thick shelf-like medial process supporting the talus dorsally and grooved on its plantar aspect.",
+          "attachmentsOrContents": "Plantar groove forms a smooth gliding channel for the tendon of the lateral digital flexor (deep digital flexor).",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.862,
+          "y": 0.156,
+          "px": 1379,
+          "py": 172,
+          "zoomScale": 4.5,
+          "viewBox": "1201 50 356 244"
+        },
+        {
+          "partId": "canis.bone.calcaneus.part.coracoid_process_calcaneus",
+          "parentId": "canis.bone.calcaneus",
+          "parentName": "Calcaneus (Fibular tarsal bone)",
+          "structureType": "bone_landmark",
+          "index": 3,
+          "name": "Coracoid process & Distal 4th tarsal (cuboid) facet",
+          "latinName": "Processus coracoideus",
+          "category": "process",
+          "description": "Dorsal projection and distal articular base meeting the fourth tarsal bone (T4).",
+          "attachmentsOrContents": "Origin of extensor digitorum brevis and attachment of the long plantar ligament.",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.78,
+          "y": 0.36,
+          "px": 1248,
+          "py": 396,
+          "zoomScale": 4.5,
+          "viewBox": "1070 274 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.846,
+          "y": 0.745,
+          "zoomScale": 2.4,
+          "viewBox": "933 591 667 458"
+        },
+        {
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.775,
+          "y": 0.215,
+          "zoomScale": 2.4,
+          "viewBox": "907 8 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Calcaneus",
+      "laterality": "bilateral (left and right)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.talus",
+          "name": "Talus",
+          "relation": "Talocalcaneal joints dorsomedially"
+        },
+        {
+          "structureId": "canis.bone.fibula",
+          "name": "Fibula (lateral malleolus)",
+          "relation": "Proximal lateral contact"
+        },
+        {
+          "structureId": "canis.bone.tarsal_4",
+          "name": "Fourth tarsal bone (T4)",
+          "relation": "Calcaneoquartal joint distally"
+        },
+        {
+          "structureId": "canis.bone.central_tarsal",
+          "name": "Central tarsal bone",
+          "relation": "Mediodistal intertarsal contact"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.central_tarsal",
+      "name": "Central tarsal bone",
+      "commonName": "Middle-row tarsal bone",
+      "group": "Pelvic limb — Tarsus (middle row)",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Short bone",
+      "bodyRegion": "Pelvic limb — Tarsus (medial/middle)",
+      "paired": true,
+      "shortDefinition": "Tarsal bone situated on the medial side between the proximal row (talus) and distal tarsal bones I–III.",
+      "function": "Distributes weight from the talus to the medial distal tarsals.",
+      "keyLandmarks": [
+        "Interposed between talus and tarsals I, II, III"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            68,
+            69,
+            78
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.hindpaw.tarsus.lateral.v1",
+          "diagramFile": "content/diagrams/canine-hindpaw-tarsus-bones-lateral.json",
+          "viewingAngle": "External (dorsolateral) view",
+          "side": "left (external/lateral)",
+          "x": 0.32,
+          "y": 0.352,
+          "historicalPlateRef": "8",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "2 (1 per pelvic limb — Central tarsal bone, Tc)",
+      "primaryPlateId": "plate-b8-tibia-fibula-pes",
+      "specificParts": [
+        {
+          "partId": "canis.bone.central_tarsal.part.central_tarsal_body_plantar_tubercle",
+          "parentId": "canis.bone.central_tarsal",
+          "parentName": "Central tarsal bone",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Proximal talar concavity, Distal facets (for T1–T3) & Plantar tubercles",
+          "latinName": "Os tarsi centrale",
+          "category": "sub_bone",
+          "description": "Medial tarsal bone cupped proximally to receive the head of the talus, articulating laterally with T4 and distally with T1, T2, and T3.",
+          "attachmentsOrContents": "High-compression stress bone (classic fracture site in racing Greyhounds).",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.578,
+          "y": 0.232,
+          "px": 925,
+          "py": 255,
+          "zoomScale": 4.5,
+          "viewBox": "747 133 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.822,
+          "y": 0.782,
+          "zoomScale": 2.4,
+          "viewBox": "933 631 667 458"
+        },
+        {
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.645,
+          "y": 0.335,
+          "zoomScale": 2.4,
+          "viewBox": "699 140 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Os tarsi centrale",
+      "laterality": "bilateral (left and right)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.talus",
+          "name": "Talus (head)",
+          "relation": "Proximal intertarsal joint proximally"
+        },
+        {
+          "structureId": "canis.bone.calcaneus",
+          "name": "Calcaneus",
+          "relation": "Lateral intertarsal contact"
+        },
+        {
+          "structureId": "canis.bone.tarsal_1",
+          "name": "First tarsal bone (T1)",
+          "relation": "Centrodistal joint distally and laterally"
+        },
+        {
+          "structureId": "canis.bone.tarsal_2",
+          "name": "Second tarsal bone (T2)",
+          "relation": "Centrodistal joint distally and laterally"
+        },
+        {
+          "structureId": "canis.bone.tarsal_3",
+          "name": "Third tarsal bone (T3)",
+          "relation": "Centrodistal joint distally and laterally"
+        },
+        {
+          "structureId": "canis.bone.tarsal_4",
+          "name": "Fourth tarsal bone (T4)",
+          "relation": "Centrodistal joint distally and laterally"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.tarsal_1",
+      "name": "First tarsal bone (T1)",
+      "latinName": "Os tarsale I",
+      "commonName": "1st distal tarsal bone (medial cuneiform)",
+      "group": "Pelvic limb — Tarsus (distal row)",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Short bone",
+      "bodyRegion": "Pelvic limb — Distal tarsus (medial)",
+      "paired": true,
+      "laterality": "bilateral (left and right)",
+      "shortDefinition": "Medialmost flattened short bone of the distal tarsal row, articulating proximally with the central tarsal bone and distally with metatarsal I (sometimes fused with a rudimentary MT I).",
+      "function": "Supports the medial aspect of the tarsometatarsal joint and receives part of the insertion of tibialis cranialis.",
+      "keyLandmarks": [
+        "Medialmost distal tarsal; articulates with central tarsal, T2, and metatarsal I"
+      ],
+      "articulations": [
+        {
+          "structureId": "canis.bone.central_tarsal",
+          "name": "Central tarsal bone",
+          "relation": "Centrodistal joint proximally"
+        },
+        {
+          "structureId": "canis.bone.tarsal_2",
+          "name": "Second tarsal bone (T2)",
+          "relation": "Intertarsal joint laterally"
+        },
+        {
+          "structureId": "canis.bone.metatarsals",
+          "name": "First metatarsal bone (MT I / rudiment)",
+          "relation": "Tarsometatarsal joint distally"
+        }
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            68,
+            69,
+            78,
+            80
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [],
+      "markerStatus": "unmapped_not_visible_in_current_2d_views",
+      "millerBoneCount": "2 (1 per pelvic limb — medialmost distal tarsal)",
+      "primaryPlateId": "plate-b8-tibia-fibula-pes",
+      "specificParts": [
+        {
+          "partId": "canis.bone.tarsal_1.part.t1_body_mt1_facet",
+          "parentId": "canis.bone.tarsal_1",
+          "parentName": "First tarsal bone (T1)",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "First tarsal bone (T1 — medial)",
+          "latinName": "Os tarsale primum (T1)",
+          "category": "sub_bone",
+          "description": "Medialmost flattened bone articulating proximally with Tc and distally with Metatarsal I (sometimes fused with MT I).",
+          "attachmentsOrContents": "Insertion of part of tibialis cranialis.",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.648,
+          "y": 0.292,
+          "px": 1037,
+          "py": 321,
+          "zoomScale": 4.5,
+          "viewBox": "859 199 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.816,
+          "y": 0.794,
+          "zoomScale": 2.4,
+          "viewBox": "933 642 667 458"
+        },
+        {
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.648,
+          "y": 0.34,
+          "zoomScale": 2.4,
+          "viewBox": "703 145 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas"
+    },
+    {
+      "id": "canis.bone.tarsal_2",
+      "name": "Second tarsal bone (T2)",
+      "latinName": "Os tarsale II",
+      "commonName": "2nd distal tarsal bone (intermediate cuneiform)",
+      "group": "Pelvic limb — Tarsus (distal row)",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Short bone",
+      "bodyRegion": "Pelvic limb — Distal tarsus",
+      "paired": true,
+      "laterality": "bilateral (left and right)",
+      "shortDefinition": "Smallest wedge-shaped short bone of the distal tarsal row, recessed between the first and third tarsal bones.",
+      "function": "Transmits weight between the central tarsal bone and the base of metatarsal II.",
+      "keyLandmarks": [
+        "Smallest bone of the distal tarsal row, wedged between T1 and T3"
+      ],
+      "articulations": [
+        {
+          "structureId": "canis.bone.central_tarsal",
+          "name": "Central tarsal bone",
+          "relation": "Centrodistal joint proximally"
+        },
+        {
+          "structureId": "canis.bone.tarsal_1",
+          "name": "First tarsal bone (T1)",
+          "relation": "Intertarsal joint medially"
+        },
+        {
+          "structureId": "canis.bone.tarsal_3",
+          "name": "Third tarsal bone (T3)",
+          "relation": "Intertarsal joint laterally"
+        },
+        {
+          "structureId": "canis.bone.metatarsals",
+          "name": "Second metatarsal bone (MT II)",
+          "relation": "Tarsometatarsal joint distally"
+        }
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            68,
+            69,
+            78,
+            80
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.hindpaw.tarsus.lateral.v1",
+          "diagramFile": "content/diagrams/canine-hindpaw-tarsus-bones-lateral.json",
+          "viewingAngle": "External (dorsolateral) view",
+          "side": "left (external/lateral)",
+          "x": 0.39,
+          "y": 0.39,
+          "historicalPlateRef": "9",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "2 (1 per pelvic limb — smallest distal tarsal)",
+      "primaryPlateId": "plate-b8-tibia-fibula-pes",
+      "specificParts": [
+        {
+          "partId": "canis.bone.tarsal_2.part.t2_body_mt2_facet",
+          "parentId": "canis.bone.tarsal_2",
+          "parentName": "Second tarsal bone (T2)",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Second tarsal bone (T2 — smallest distal tarsal)",
+          "latinName": "Os tarsale secundum (T2)",
+          "category": "sub_bone",
+          "description": "Smallest wedge-shaped bone of the distal row, recessed between T1 and T3.",
+          "attachmentsOrContents": "Articulates distally with the base of Metatarsal II.",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.774,
+          "y": 0.281,
+          "px": 1238,
+          "py": 309,
+          "zoomScale": 4.5,
+          "viewBox": "1060 187 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.824,
+          "y": 0.795,
+          "zoomScale": 2.4,
+          "viewBox": "933 642 667 458"
+        },
+        {
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.774,
+          "y": 0.34,
+          "zoomScale": 2.4,
+          "viewBox": "905 145 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas"
+    },
+    {
+      "id": "canis.bone.tarsal_3",
+      "name": "Third tarsal bone (T3)",
+      "latinName": "Os tarsale III",
+      "commonName": "3rd distal tarsal bone (lateral cuneiform)",
+      "group": "Pelvic limb — Tarsus (distal row)",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Short bone",
+      "bodyRegion": "Pelvic limb — Distal tarsus",
+      "paired": true,
+      "laterality": "bilateral (left and right)",
+      "shortDefinition": "Wedge-shaped short bone roughly three times the size of T2, situated between the second and fourth tarsal bones.",
+      "function": "Supports the major medial weight-bearing column of metatarsal III beneath the central tarsal bone.",
+      "keyLandmarks": [
+        "Wedge-shaped distal tarsal supporting metatarsal III"
+      ],
+      "articulations": [
+        {
+          "structureId": "canis.bone.central_tarsal",
+          "name": "Central tarsal bone",
+          "relation": "Centrodistal joint proximally"
+        },
+        {
+          "structureId": "canis.bone.tarsal_2",
+          "name": "Second tarsal bone (T2)",
+          "relation": "Intertarsal joint medially"
+        },
+        {
+          "structureId": "canis.bone.tarsal_4",
+          "name": "Fourth tarsal bone (T4)",
+          "relation": "Intertarsal joint laterally"
+        },
+        {
+          "structureId": "canis.bone.metatarsals",
+          "name": "Third metatarsal bone (MT III)",
+          "relation": "Tarsometatarsal joint distally"
+        }
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            68,
+            69,
+            78,
+            80
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.hindpaw.tarsus.lateral.v1",
+          "diagramFile": "content/diagrams/canine-hindpaw-tarsus-bones-lateral.json",
+          "viewingAngle": "External (dorsolateral) view",
+          "side": "left (external/lateral)",
+          "x": 0.335,
+          "y": 0.405,
+          "historicalPlateRef": "10",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "2 (1 per pelvic limb)",
+      "primaryPlateId": "plate-b8-tibia-fibula-pes",
+      "specificParts": [
+        {
+          "partId": "canis.bone.tarsal_3.part.t3_body_mt3_facet",
+          "parentId": "canis.bone.tarsal_3",
+          "parentName": "Third tarsal bone (T3)",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Third tarsal bone (T3)",
+          "latinName": "Os tarsale tertium (T3)",
+          "category": "sub_bone",
+          "description": "Larger wedge-shaped bone three times the size of T2, articulating proximally with Tc and distally with Metatarsal III.",
+          "attachmentsOrContents": "Supports main medial weight-bearing Metatarsal III.",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.796,
+          "y": 0.471,
+          "px": 1274,
+          "py": 518,
+          "zoomScale": 4.5,
+          "viewBox": "1096 396 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.831,
+          "y": 0.797,
+          "zoomScale": 2.4,
+          "viewBox": "933 642 667 458"
+        },
+        {
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.796,
+          "y": 0.425,
+          "zoomScale": 2.4,
+          "viewBox": "933 239 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas"
+    },
+    {
+      "id": "canis.bone.tarsal_4",
+      "name": "Fourth tarsal bone (T4 — Cuboid)",
+      "latinName": "Os tarsale IV",
+      "commonName": "4th distal tarsal bone (cuboid)",
+      "group": "Pelvic limb — Tarsus (lateral middle & distal row)",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Short bone",
+      "bodyRegion": "Pelvic limb — Lateral tarsus",
+      "paired": true,
+      "laterality": "bilateral (left and right)",
+      "shortDefinition": "Tall, blocky lateral tarsal bone equal in height to the central and third tarsals combined; spans both the middle and distal tarsal rows laterally.",
+      "function": "Transfers load directly from the calcaneus to metatarsals IV and V and guides the fibularis longus tendon through its distolateral groove.",
+      "keyLandmarks": [
+        "Spans full height of middle + distal tarsal rows laterally",
+        "Groove for tendon of fibularis longus (Sulcus tendinis m. fibularis longi) on lateral/plantar aspect"
+      ],
+      "articulations": [
+        {
+          "structureId": "canis.bone.calcaneus",
+          "name": "Calcaneus",
+          "relation": "Calcaneoquartal joint proximally"
+        },
+        {
+          "structureId": "canis.bone.central_tarsal",
+          "name": "Central tarsal bone",
+          "relation": "Intertarsal joint proximomedially"
+        },
+        {
+          "structureId": "canis.bone.tarsal_3",
+          "name": "Third tarsal bone (T3)",
+          "relation": "Intertarsal joint distomedially"
+        },
+        {
+          "structureId": "canis.bone.metatarsals",
+          "name": "Fourth and fifth metatarsal bones (MT IV & V)",
+          "relation": "Tarsometatarsal joints distally"
+        }
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            68,
+            69,
+            78,
+            80
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.hindpaw.tarsus.lateral.v1",
+          "diagramFile": "content/diagrams/canine-hindpaw-tarsus-bones-lateral.json",
+          "viewingAngle": "External (dorsolateral) view",
+          "side": "left (external/lateral)",
+          "x": 0.265,
+          "y": 0.415,
+          "historicalPlateRef": "11",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "2 (1 per pelvic limb — largest distal/lateral tarsal)",
+      "primaryPlateId": "plate-b8-tibia-fibula-pes",
+      "specificParts": [
+        {
+          "partId": "canis.bone.tarsal_4.part.t4_body_fibularis_longus_groove",
+          "parentId": "canis.bone.tarsal_4",
+          "parentName": "Fourth tarsal bone (T4 — Cuboid)",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Fourth tarsal bone (T4 — cuboid) & Groove for fibularis longus tendon",
+          "latinName": "Os tarsale quartum (T4) & Sulcus tendinis m. fibularis longi",
+          "category": "sub_bone",
+          "description": "Tall lateral column equal in height to Tc + T3 combined; articulates proximally with calcaneus, medially with Tc and T3, and distally with both Metatarsals IV and V; grooved distolaterally.",
+          "attachmentsOrContents": "Distolateral groove guides the tendon of fibularis (peroneus) longus across the plantar aspect of the tarsus.",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.675,
+          "y": 0.527,
+          "px": 1080,
+          "py": 580,
+          "zoomScale": 4.5,
+          "viewBox": "902 458 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.839,
+          "y": 0.799,
+          "zoomScale": 2.4,
+          "viewBox": "933 642 667 458"
+        },
+        {
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.675,
+          "y": 0.455,
+          "zoomScale": 2.4,
+          "viewBox": "747 272 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas"
+    },
+    {
+      "id": "canis.bone.metatarsals",
+      "name": "Metatarsal bones (MT I–V)",
+      "commonName": "Hindpaw long bones",
+      "group": "Pelvic limb — Hindpaw (pes)",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Long bones",
+      "bodyRegion": "Pelvic limb — Metatarsus",
+      "paired": true,
+      "shortDefinition": "Elongated bones of the hindpaw resembling metacarpals (each with base, body, and head), except metatarsal I which may be divided, rudimentary, or absent in dogs.",
+      "function": "Links the distal tarsal bones to the proximal phalanges of the hindpaw digits.",
+      "keyLandmarks": [
+        "Base (proximal), body (shaft), head (distal)",
+        "Metatarsal I: frequently rudimentary, divided, or absent"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            4,
+            5,
+            6,
+            68,
+            70
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986573_b88d74f5.pdf",
+          "deckTitle": "SKELETAL SYSTEM",
+          "pdfPages": [
+            6
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-full-skeleton-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.848,
+          "y": 0.845,
+          "historicalPlateRef": "25",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        },
+        {
+          "diagramId": "canis.diagram.hindpaw.tarsus.lateral.v1",
+          "diagramFile": "content/diagrams/canine-hindpaw-tarsus-bones-lateral.json",
+          "viewingAngle": "External (dorsolateral) view",
+          "side": "left (external/lateral)",
+          "x": 0.42,
+          "y": 0.595,
+          "historicalPlateRef": "12",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "10 total (5 per pelvic limb — Metatarsals I [reduced/variable], II, III, IV, V)",
+      "primaryPlateId": "plate-b8-tibia-fibula-pes",
+      "specificParts": [
+        {
+          "partId": "canis.bone.metatarsals.part.metatarsal_1_rudimentary",
+          "parentId": "canis.bone.metatarsals",
+          "parentName": "Metatarsal bones (MT I–V)",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "First metatarsal bone (MT I — rudimentary or fused with T1)",
+          "latinName": "Os metatarsale I",
+          "category": "sub_bone",
+          "description": "Small, blunt conical rudiment on the medioproximal metapodium (occasionally developed into a longer bone when a complete hind dewclaw/hallux is present).",
+          "attachmentsOrContents": "Insertion of tibialis cranialis and fibularis longus.",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.638,
+          "y": 0.462,
+          "px": 1021,
+          "py": 508,
+          "zoomScale": 4.5,
+          "viewBox": "843 386 356 244"
+        },
+        {
+          "partId": "canis.bone.metatarsals.part.metatarsals_2_to_5",
+          "parentId": "canis.bone.metatarsals",
+          "parentName": "Metatarsal bones (MT I–V)",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Main weight-bearing metatarsals II, III, IV & V (Base, Body & Head/Trochlea)",
+          "latinName": "Ossa metatarsalia II–V",
+          "category": "sub_bone",
+          "description": "Longer and more compressed transversely than the corresponding metacarpals; MT III and MT IV are longest.",
+          "attachmentsOrContents": "Origin of the 4 plantar Interossei muscles; insertion of fibularis brevis on the lateral tuberosity at the base of MT V.",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.786,
+          "y": 0.641,
+          "px": 1258,
+          "py": 705,
+          "zoomScale": 4.5,
+          "viewBox": "1080 583 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.812,
+          "y": 0.845,
+          "zoomScale": 2.4,
+          "viewBox": "933 642 667 458"
+        },
+        {
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.705,
+          "y": 0.565,
+          "zoomScale": 2.4,
+          "viewBox": "795 392 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Ossa metatarsalia I–V",
+      "laterality": "bilateral (4–5 per pelvic limb; MT I frequently rudimentary or absent)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.tarsal_1",
+          "name": "First tarsal bone (T1)",
+          "relation": "Tarsometatarsal joints proximally"
+        },
+        {
+          "structureId": "canis.bone.tarsal_2",
+          "name": "Second tarsal bone (T2)",
+          "relation": "Tarsometatarsal joints proximally"
+        },
+        {
+          "structureId": "canis.bone.tarsal_3",
+          "name": "Third tarsal bone (T3)",
+          "relation": "Tarsometatarsal joints proximally"
+        },
+        {
+          "structureId": "canis.bone.tarsal_4",
+          "name": "Fourth tarsal bone (T4)",
+          "relation": "Tarsometatarsal joints proximally"
+        },
+        {
+          "structureId": "canis.bone.phalanges_pes",
+          "name": "Proximal phalanges & plantar/dorsal MTP sesamoids",
+          "relation": "Metatarsophalangeal joints distally"
+        }
+      ]
+    },
+    {
+      "id": "canis.bone.phalanges_pes",
+      "name": "Phalanges & Sesamoids of the Hindpaw (Pes)",
+      "commonName": "Hindpaw toe bones",
+      "group": "Pelvic limb — Hindpaw (pes)",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Long bones (phalanges) + Sesamoid bones",
+      "bodyRegion": "Pelvic limb — Hindpaw digits",
+      "paired": true,
+      "shortDefinition": "Bony skeleton of the hindpaw digits (proximal, middle, and distal phalanges plus sesamoid bones on digits II–V; the 1st digit / hallux / rear dewclaw is frequently absent).",
+      "function": "Provides ground contact, traction, and propulsion in the hindpaw.",
+      "keyLandmarks": [
+        "Proximal, middle, and distal phalanges on digits II–V",
+        "Hallux / hind dewclaw (1st digit): frequently absent in dogs"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            4,
+            5,
+            6,
+            70
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [
+        "WORDING CLARIFICATION: Slide p. 70 defines 'Hallux' as '1st phalanx / frequently absent' and misspells 'Dewlcaw'; hallux refers to the entire 1st hind digit (dewclaw), not only the 1st phalanx."
+      ],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-full-skeleton-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.835,
+          "y": 0.9,
+          "historicalPlateRef": "26",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        },
+        {
+          "diagramId": "canis.diagram.hindpaw.tarsus.lateral.v1",
+          "diagramFile": "content/diagrams/canine-hindpaw-tarsus-bones-lateral.json",
+          "viewingAngle": "External (dorsolateral) view",
+          "side": "left (external/lateral)",
+          "x": 0.66,
+          "y": 0.775,
+          "historicalPlateRef": "13",
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "millerBoneCount": "54 total in Miller's 96-bone pelvic limb table (Per limb: 14 Phalanges + 13 Sesamoids = 27 × 2 when Hallux complete)",
+      "primaryPlateId": "plate-b8-tibia-fibula-pes",
+      "specificParts": [
+        {
+          "partId": "canis.bone.phalanges_pes.part.pes_digits_2_to_5_phalanges",
+          "parentId": "canis.bone.phalanges_pes",
+          "parentName": "Phalanges & Sesamoids of the Hindpaw (Pes)",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Phalanges of Digits II–V (Proximal P1, Middle P2, Distal/Ungual P3 = 12 per pes)",
+          "latinName": "Phalanges pedis II–V",
+          "category": "sub_bone",
+          "description": "Four main hindpaw digits, each comprising Proximal (P1), Middle (P2), and claw-bearing Distal (P3: ungual crest, ungual process, extensor process, flexor tubercle) phalanges.",
+          "attachmentsOrContents": "Insertions of long digital extensor, lateral digital extensor, short digital extensor, superficial digital flexor (P2), and deep digital flexor (P3).",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.638,
+          "y": 0.692,
+          "px": 1021,
+          "py": 761,
+          "zoomScale": 4.5,
+          "viewBox": "843 639 356 244"
+        },
+        {
+          "partId": "canis.bone.phalanges_pes.part.pes_digit_1_hallux",
+          "parentId": "canis.bone.phalanges_pes",
+          "parentName": "Phalanges & Sesamoids of the Hindpaw (Pes)",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "First hind digit (Digit I / Hallux / Hind dewclaw — 2 phalanges when complete)",
+          "latinName": "Digitus I (Hallux)",
+          "category": "sub_bone",
+          "description": "Usually absent in most domestic dogs; when present (single or double hind dewclaw), consists of 1 or 2 phalanges (P1 and claw-bearing P3) Often lacking bony joint with the tarsus.",
+          "attachmentsOrContents": "Counted as 2 phalanges per limb in Miller's complete 96-bone pelvic limb table.",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.792,
+          "y": 0.736,
+          "px": 1267,
+          "py": 810,
+          "zoomScale": 4.5,
+          "viewBox": "1089 688 356 244"
+        },
+        {
+          "partId": "canis.bone.phalanges_pes.part.pes_sesamoids_dorsal_plantar",
+          "parentId": "canis.bone.phalanges_pes",
+          "parentName": "Phalanges & Sesamoids of the Hindpaw (Pes)",
+          "structureType": "bone_landmark",
+          "index": 3,
+          "name": "Dorsal (4) & Plantar proximal (8–9) MTP sesamoid bones",
+          "latinName": "Ossa sesamoidea dorsalia et plantaria",
+          "category": "sub_bone",
+          "description": "Four small dorsal sesamoids over MTP joints II–V and eight paired (axial & abaxial) plantar proximal sesamoids beneath MTP joints II–V (plus 1 at Digit I when complete = 13 per limb).",
+          "attachmentsOrContents": "Embedded in the extensor tendons (dorsal) and interossei insertions (plantar).",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.71,
+          "y": 0.905,
+          "px": 1136,
+          "py": 996,
+          "zoomScale": 4.5,
+          "viewBox": "958 856 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.792,
+          "y": 0.895,
+          "zoomScale": 2.4,
+          "viewBox": "933 642 667 458"
+        },
+        {
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.705,
+          "y": 0.795,
+          "zoomScale": 2.4,
+          "viewBox": "795 642 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Ossa digitorum pedis (Phalanges & Ossa sesamoidea)",
+      "laterality": "bilateral (4 functional digits II–V per pelvic limb; Digit I / hallux variably present)",
+      "articulations": [
+        {
+          "structureId": "canis.bone.metatarsals",
+          "name": "Metatarsal bones (MT II–V; MT I if present)",
+          "relation": "Metatarsophalangeal joints proximally (with plantar and dorsal sesamoids)"
+        }
+      ]
+    }
+  ],
+  "nonCanineExclusionsFromSlides": [
+    {
+      "topic": "Feline clavicle & cat radiograph",
+      "pdfFilename": "media_1795150986568_74058b50.pdf",
+      "pdfPages": [
+        8,
+        9
+      ],
+      "reason": "Dog-only scope rule."
+    },
+    {
+      "topic": "Cat scapula suprahamate process (Fig. II-110)",
+      "pdfFilename": "media_1795150986568_74058b50.pdf",
+      "pdfPages": [
+        16
+      ],
+      "reason": "Dog-only scope rule."
+    },
+    {
+      "topic": "Equine carpitis ('popped knees') & comparative carpal/tarsal/pelvis figures (Ox Fig. III-33, Ox Fig. IV-43, Horse Fig. III-49)",
+      "pdfFilename": "media_1795150986568_74058b50.pdf",
+      "pdfPages": [
+        54,
+        72,
+        79
+      ],
+      "reason": "Dog-only scope rule."
+    }
+  ],
+  "millerReferenceSummary": {
+    "reference": "Miller's Anatomy of the Dog (Evans & de Lahunta, 4th ed., Table 4-1)",
+    "totalAverageMaleDog": 321,
+    "totalAverageFemaleDog": 320,
+    "typicalRange": "Variable (~319–321 average in reference tables; varies by sex, age/ossification, caudal vertebrae Cd 6–24, rear Digit I/dewclaw, clavicle, and sesamoids)",
+    "divisions": [
+      {
+        "divisionId": "skull_and_hyoid",
+        "name": "Skull and Hyoid Apparatus",
+        "totalBones": 50,
+        "breakdown": "Cranium (11 bones incl. interparietal + 6 middle-ear auditory ossicles [2 malleus, 2 incus, 2 stapes]) + Facial bones & Mandible (24 bones) + Hyoid apparatus (9 bones) = 50 bones",
+        "dentitionNote": "Plus 42 permanent teeth (2 × [I 3/3, C 1/1, P 4/4, M 2/3]) and 28 deciduous teeth (2 × [Di 3/3, Dc 1/1, Dp 3/3])"
+      },
+      {
+        "divisionId": "vertebral_column",
+        "name": "Vertebral Column",
+        "totalBones": 50,
+        "formula": "C7, T13, L7, S3 (fused into 1 sacrum), Cd20 (20–23)",
+        "breakdown": "Cervical (7: Atlas C1, Axis C2, C3–C7) + Thoracic (13: T1–T13, T11 anticlinal) + Lumbar (7: L1–L7) + Sacral (3: S1–S3 fused) + Caudal/Coccygeal (20 average) = 50 bones"
+      },
+      {
+        "divisionId": "ribs_and_sternum",
+        "name": "Ribs and Sternum",
+        "totalBones": 34,
+        "breakdown": "Ribs (26 = 13 pairs: 9 pairs sternal/true [18], 3 pairs asternal/false [6], 1 pair floating [2]) + Sternum (8 sternebrae: manubrium [1], body [6], xiphoid [1]) = 34 bones"
+      },
+      {
+        "divisionId": "thoracic_limbs",
+        "name": "Thoracic Limbs (Forelimbs)",
+        "totalBones": 90,
+        "perLimb": 45,
+        "breakdown": "Per limb (45 × 2 = 90): Scapula (1) + Vestigial Clavicle (1) + Humerus (1) + Radius (1) + Ulna (1) + Carpus (7) + Metacarpals I–V (5) + Phalanges (14: Digit I has 2 [P1, P3]; Digits II–V have 3 each [4×3=12]) + Sesamoids (14: 1 in Abductor digiti I longus + 4 dorsal MCP + 9 palmar proximal MCP [1 on Digit I + 2 each on Digits II–V])"
+      },
+      {
+        "divisionId": "pelvic_limbs",
+        "name": "Pelvic Limbs (Hindlimbs)",
+        "totalBones": 96,
+        "perLimb": 48,
+        "breakdown": "Per limb (48 × 2 = 96 when Digit I/hallux is complete): Os coxae (4 coalesced bones: Ilium [1], Ischium [1], Pubis [1], Acetabular bone [1]) + Femur (1) + Stifle/Popliteal Sesamoids (4: Patella [1], Lateral & Medial Fabellae [2], Popliteal sesamoid [1]) + Tibia (1) + Fibula (1) + Tarsus (7) + Metatarsals I–V (5) + Phalanges (14 when Digit I complete: Digit I has 2; Digits II–V have 12) + Pes Sesamoids (13: 4 dorsal MTP + 9 plantar proximal MTP)"
+      },
+      {
+        "divisionId": "splanchnic_visceral",
+        "name": "Visceral / Splanchnic Skeleton",
+        "totalBones": 1,
+        "breakdown": "Os penis / Baculum (1 in male dog; 0 in female dog)"
+      }
+    ],
+    "variationNote": "Canine bone counts are NOT fixed. Miller's Anatomy of the Dog (Table 4-1) cites 321 (male) / 320 (female) as reference averages, but actual counts vary significantly by sex (os penis present only in males), age/ossification (cranial sutures, interparietal-occipital, presphenoid-basisphenoid, pelvic os acetabuli, and sacral fusion), breed and caudal vertebra number (typically Cd 20–23, range 6–24), presence or absence of pelvic limb Digit I (hind dewclaw) and its sesamoids, and variable ossification of the vestigial clavicle and small sesamoids."
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.1.0",
+  "diagramId": "canis.diagram.muscles.forelimb.frontal-right.v1",
+  "title": "Canine Right Forelimb Distal Forearm & Forepaw Muscles — Dorsal/Frontal View (Vector SVG)",
+  "species": "Canis lupus familiaris",
+  "layer": "muscles",
+  "region": "thoracic_limb",
+  "reviewStatus": "draft_pending_veterinary_review",
+  "asset": {
+    "localPath": "assets/diagrams/canine-right-forelimb-muscles-frontal.svg",
+    "unmodifiedMasterPath": "assets/diagrams/canine-right-forelimb-muscles-frontal.svg",
+    "markerPreviewPath": "assets/diagrams/canine-right-forelimb-muscles-frontal-preview.jpg",
+    "mimeType": "image/svg+xml",
+    "widthPx": 1366,
+    "heightPx": 1024
+  },
+  "viewingAngle": {
+    "primary": "Dorsal / frontal view (right distal forelimb)",
+    "orientation": "Isolated canine right distal forearm, carpus, and dorsal forepaw (digits I–V from left to right). Listed in Canine-Atlas-Project-Plan.md as a supplemental muscle diagram."
+  },
+  "attributionAndRights": {
+    "creators": {
+      "author": "DataBase Center for Life Science (DBCLS) — TogoTV / TogoPic"
+    },
+    "originalWork": "202410 Muscles of canine right forelimb frontal (TogoTV / DBCLS, DOI: 10.7875/togopic.2024.228, October 2024)",
+    "sourceLinks": {
+      "canonicalWikimediaUrl": "https://commons.wikimedia.org/wiki/File:202410_Muscles_of_canine_right_forelimb_frontal.svg",
+      "directFileUrl": "https://upload.wikimedia.org/wikipedia/commons/8/88/202410_Muscles_of_canine_right_forelimb_frontal.svg",
+      "doi": "https://doi.org/10.7875/togopic.2024.228"
+    },
+    "reuseTerms": {
+      "status": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionLegallyRequired": true,
+      "commercialUseAllowed": true,
+      "modificationsAllowed": true,
+      "requiredCreditText": "Muscles of canine right forelimb (frontal view) by DataBase Center for Life Science (DBCLS), DOI: 10.7875/togopic.2024.228, via Wikimedia Commons, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)."
+    },
+    "changesMade": "Original SVG saved unmodified (no edits to SVG artwork). Three conservative draft dorsal forearm/manus extensor markers are stored separately as normalized coordinates in this JSON file; stylized ambiguous bands remain intentionally unpinned pending veterinary review.",
+    "knownVisualGapsForApp": [
+      "Clean modern vector SVG with zero baked-in text (quiz-ready), but DBCLS published this illustration without an official anatomical key. All 3 markers below are conservative draft placements pending veterinary anatomist verification.",
+      "The stylized oblique red band crossing distolaterally across the dorsal carpus/metacarpus toward digit V (x≈0.48–0.52, y≈0.40–0.54) and distal red phalangeal accents do NOT match a standard superficial canine dorsal muscle and are intentionally left unpinned pending veterinary confirmation."
+    ]
+  },
+  "coordinateSystem": {
+    "origin": "top-left (0.0, 0.0) to bottom-right (1.0, 1.0)",
+    "units": "normalized_ratio"
+  },
+  "markers": [
+    {
+      "structureId": "canis.muscle.extensor_carpi_radialis",
+      "label": "Extensor carpi radialis",
+      "side": "right (dorsal/cranial)",
+      "x": 0.44,
+      "y": 0.2,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Medial-most cranial forearm extensor belly on dorsal/frontal view; vet reviewer should confirm stylized DBCLS belly-to-tendon continuity against extensor digitorum communis."
+    },
+    {
+      "structureId": "canis.muscle.extensor_digitorum_communis",
+      "label": "Common digital extensor (dorsal digital tendons)",
+      "side": "right (dorsal/frontal)",
+      "x": 0.452,
+      "y": 0.455,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Four-branch dorsal digital extensor tendon fan descending across dorsal metacarpus to digits II–V."
+    },
+    {
+      "structureId": "canis.muscle.extensor_digitorum_lateralis",
+      "label": "Lateral digital extensor",
+      "side": "right (dorsal/lateral)",
+      "x": 0.504,
+      "y": 0.2,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Lateral dorsal forearm extensor belly; vet reviewer should confirm boundary against ulnaris lateralis in this stylized DBCLS graphic."
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "schemaVersion": "1.1.0",
+  "diagramId": "canis.diagram.hindpaw.tarsus.lateral.v1",
+  "title": "Canine Distal Pelvic Limb & Tarsal Bones — External (Dorsolateral) View (Historical Engraving)",
+  "species": "Canis lupus familiaris",
+  "layer": "skeleton",
+  "region": "pelvic_limb",
+  "reviewStatus": "draft_pending_veterinary_review",
+  "asset": {
+    "localPath": "assets/diagrams/dog-hindpaw-tarsus-bones-lateral.jpg",
+    "unmodifiedMasterPath": "assets/diagrams/dog-hindpaw-tarsus-sisson-p167-original.jpg",
+    "markerPreviewPath": "assets/diagrams/dog-hindpaw-tarsus-bones-lateral-preview.jpg",
+    "mimeType": "image/jpeg",
+    "widthPx": 862,
+    "heightPx": 1367
+  },
+  "viewingAngle": {
+    "primary": "External (dorsolateral) view",
+    "orientation": "Skeleton of distal canine pelvic limb (distal tibia/fibula, tarsus, metatarsus, phalanges); plantar/calcaneus to viewer left, dorsal/digits to viewer right (Sisson Fig. 137)."
+  },
+  "attributionAndRights": {
+    "creators": {
+      "author": "Septimus Sisson (1865–1924)",
+      "originalPlateAttribution": "After Leisering's Atlas (printed in Fig. 137 caption)"
+    },
+    "originalWork": "A Text-Book of Veterinary Anatomy, p. 167, Fig. 137: Skeleton of Distal Part of Pelvic Limb of Dog, External View (W. B. Saunders Company, Philadelphia and London, 1910; Biodiversity Heritage Library scan BHL18587291)",
+    "sourceLinks": {
+      "canonicalWikimediaUrl": "https://commons.wikimedia.org/wiki/File:A_text-book_of_veterinary_anatomy_(Page_167)_BHL18587291.jpg",
+      "bhlPageUrl": "https://www.biodiversitylibrary.org/page/18587291"
+    },
+    "reuseTerms": {
+      "status": "Public domain",
+      "attributionLegallyRequired": false,
+      "commercialUseAllowed": true,
+      "modificationsAllowed": true,
+      "recommendedCredit": "Septimus Sisson (A Text-Book of Veterinary Anatomy, 1910, p. 167, Fig. 137: Skeleton of Distal Part of Pelvic Limb of Dog, External View; After Leisering's Atlas (printed in Fig. 137 caption)), Biodiversity Heritage Library via Wikimedia Commons (Public Domain)."
+    },
+    "changesMade": "Cropped Fig. 137 cleanly from the unmodified Public Domain textbook page scan (assets/diagrams/dog-hindpaw-tarsus-sisson-p167-original.jpg, normalized crop x=0.568, y=0.230, w=0.358, h=0.348) to remove surrounding textbook prose and printed caption. Original figure keys (6–13) remain on the engraving.",
+    "knownVisualGapsForApp": [
+      "Unlocks central tarsal bone (8) and distal tarsal bones T2 (9), T3 (10), and T4 (11) not separable on the full-body lateral skeleton.",
+      "As noted in Sisson Fig. 137 caption, the first tarsal bone (T1) sits plantaromedially and is not visible in this external view.",
+      "Original plate numbers (6–13) remain baked into this engraving; a retouched quiz-clean derivative can be produced before quiz mode."
+    ]
+  },
+  "coordinateSystem": {
+    "origin": "top-left (0.0, 0.0) to bottom-right (1.0, 1.0)",
+    "units": "normalized_ratio"
+  },
+  "markers": [
+    {
+      "structureId": "canis.bone.fibula",
+      "label": "Fibula (distal shaft & lateral malleolus)",
+      "side": "left (external/lateral)",
+      "x": 0.255,
+      "y": 0.14,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Slender distal fibula along caudolateral border of tibia."
+    },
+    {
+      "structureId": "canis.bone.tibia",
+      "label": "Tibia (distal shaft)",
+      "side": "left (external/lateral)",
+      "x": 0.345,
+      "y": 0.155,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Broad distal tibia articulating with trochlea of talus."
+    },
+    {
+      "structureId": "canis.bone.calcaneus",
+      "label": "Calcaneus (Fibular tarsal bone)",
+      "side": "left (external/lateral)",
+      "x": 0.175,
+      "y": 0.265,
+      "historicalPlateRef": "7",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 137 key 7: Calcaneus / fibular tarsal bone forming point of hock."
+    },
+    {
+      "structureId": "canis.bone.talus",
+      "label": "Talus (Tibial tarsal bone)",
+      "side": "left (external/lateral)",
+      "x": 0.315,
+      "y": 0.295,
+      "historicalPlateRef": "6",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 137 key 6: Talus / tibial tarsal bone articulating with distal tibia."
+    },
+    {
+      "structureId": "canis.bone.central_tarsal",
+      "label": "Central tarsal bone (Tc)",
+      "side": "left (external/lateral)",
+      "x": 0.32,
+      "y": 0.352,
+      "historicalPlateRef": "8",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 137 key 8: Central tarsal bone interposed between talus and distal tarsals I–III."
+    },
+    {
+      "structureId": "canis.bone.tarsal_4",
+      "label": "Fourth tarsal bone (T4 — Cuboid)",
+      "side": "left (external/lateral)",
+      "x": 0.265,
+      "y": 0.415,
+      "historicalPlateRef": "11",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 137 key 11: Large lateral fourth tarsal spanning central and distal rows."
+    },
+    {
+      "structureId": "canis.bone.tarsal_3",
+      "label": "Third tarsal bone (T3)",
+      "side": "left (external/lateral)",
+      "x": 0.335,
+      "y": 0.405,
+      "historicalPlateRef": "10",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 137 key 10: Third tarsal bone supporting metatarsal III."
+    },
+    {
+      "structureId": "canis.bone.tarsal_2",
+      "label": "Second tarsal bone (T2)",
+      "side": "left (external/lateral)",
+      "x": 0.39,
+      "y": 0.39,
+      "historicalPlateRef": "9",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 137 key 9: Small dorsal/medial edge of second tarsal bone visible externally."
+    },
+    {
+      "structureId": "canis.bone.metatarsals",
+      "label": "Metatarsal bones (MT II–V)",
+      "side": "left (external/lateral)",
+      "x": 0.42,
+      "y": 0.595,
+      "historicalPlateRef": "12",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 137 key 12: Metatarsal shafts descending from distal tarsal row."
+    },
+    {
+      "structureId": "canis.bone.phalanges_pes",
+      "label": "Hindpaw phalanges (Pes)",
+      "side": "left (external/lateral)",
+      "x": 0.66,
+      "y": 0.775,
+      "historicalPlateRef": "13",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 137 key 13: Proximal, middle, and distal hindpaw phalanges."
+    }
+  ]
+}

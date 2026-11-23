@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "1.0.0",
+  "diagramId": "canis.diagram.skeleton.lateral-left.v1",
+  "title": "Canine Skeleton — Left Lateral View (Historical Engraving)",
+  "species": "Canis lupus familiaris",
+  "layer": "skeleton",
+  "reviewStatus": "draft_pending_veterinary_review",
+  "asset": {
+    "localPath": "assets/diagrams/dog-anatomy-lateral-skeleton-view.jpg",
+    "markerPreviewPath": "assets/diagrams/dog-skeleton-milestone1-preview.jpg",
+    "mimeType": "image/jpeg",
+    "widthPx": 3451,
+    "heightPx": 2850,
+    "fileSizeBytes": 1507997,
+    "quizCleanPath": "assets/diagrams/dog-anatomy-lateral-skeleton-view-quiz-clean.jpg"
+  },
+  "viewingAngle": {
+    "primary": "Left lateral view",
+    "orientation": "Standing male dog facing left; the viewer sees the dog's left side in the foreground.",
+    "limbArrangementNote": "Both near-side (left) and far-side (right) limbs are drawn. On both forelimbs and hindlimbs, the near-side left limb is positioned caudally (to the right of the far-side right limb) and carries the original plate reference numbers. All five Milestone 1 markers are placed on the near-side left limbs."
+  },
+  "attributionAndRights": {
+    "creators": {
+      "authors": [
+        "Wilhelm Ellenberger (1848–1929)",
+        "Hermann Baum (1864–1932)"
+      ],
+      "illustrator": "Hermann Dittrich (1868–1946)",
+      "additionalPlateCredit": "Hermann Münch (printed on plate footer: 'Ellenberger, Baum, Dittrich & Münch, Anatomie des Hundes. 1. Auflage.')"
+    },
+    "originalWork": "Handbuch der Anatomie der Tiere für Künstler (plate title: 'Der Hund, Tafel 3.'; footer: 'Anatomie des Hundes. 1. Auflage.', Dieterich'sche Verlagsbuchhandlung, Theodor Weicher, Leipzig)",
+    "publicationDate": "1889 and 1911–1925",
+    "sourceLinks": {
+      "planReferenceUrl": "https://commons.wikimedia.org/wiki/File:Dog_anatomy_lateral_skeleton_view.jpg",
+      "canonicalWikimediaUrl": "https://commons.wikimedia.org/wiki/File:Dog_anatomy_lateral_skeleton_view_(full).jpg",
+      "directFileUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Dog_anatomy_lateral_skeleton_view_%28full%29.jpg",
+      "upstreamDigitalCollectionUrl": "https://search.library.wisc.edu/digital/AHFYCAGUWKQA5Y83"
+    },
+    "reuseTerms": {
+      "status": "Public domain",
+      "wikimediaTemplates": [
+        "PD-Art",
+        "PD-old-auto-expired (deathyear=1946)",
+        "PD-old-75-expired",
+        "CC-PD-Mark"
+      ],
+      "attributionLegallyRequired": false,
+      "commercialUseAllowed": true,
+      "modificationsAllowed": true,
+      "recommendedCredit": "Wilhelm Ellenberger, Hermann Baum, Hermann Dittrich & Hermann Münch (Handbuch der Anatomie der Tiere für Künstler, Tafel 3), via University of Wisconsin Digital Collections and Wikimedia Commons (Public Domain)."
+    },
+    "changesMade": "None. The downloaded file in assets/diagrams/dog-anatomy-lateral-skeleton-view.jpg is the unmodified original scan. A separate labeled preview copy was generated at assets/diagrams/dog-skeleton-milestone1-preview.jpg for review only. A clean quiz-mode derivative (assets/diagrams/dog-anatomy-lateral-skeleton-view-quiz-clean.jpg, exact 3451x2850 px) was generated from the unmodified Public Domain master by retouching out the German plate title, publisher footer, and baked-in reference numbers/abbreviations while preserving all skeletal linework and pixel coordinates.",
+    "knownVisualGapsForApp": [
+      "The original historical engraving contains baked-in German reference numbers and abbreviations (e.g., 1–26, 1H., 12R., 13.R., 1L., 7.L., K., 1S.) as well as top/bottom print margins ('Der Hund, Tafel 3.', 'Fig. 3.', and publisher credits).",
+      "Original historical plate numbers/letters remain on localPath for textbook reference; a retouched clean quiz-mode copy (assets/diagrams/dog-anatomy-lateral-skeleton-view-quiz-clean.jpg) with identical dimensions is provided in asset.quizCleanPath for Hide Labels / quiz mode."
+    ]
+  },
+  "coordinateSystem": {
+    "origin": "top-left (0.0, 0.0) to bottom-right (1.0, 1.0)",
+    "units": "normalized_ratio"
+  },
+  "markers": [
+    {
+      "structureId": "canis.bone.scapula",
+      "label": "Scapula",
+      "side": "left",
+      "x": 0.315,
+      "y": 0.36,
+      "pixelX": 1087,
+      "pixelY": 1026,
+      "historicalPlateRef": "1 (blade), 2 (spine), 3 (acromion)",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Centered on the broad near-side (left) scapular blade near the spine of the scapula. Large, unobstructed target."
+    },
+    {
+      "structureId": "canis.bone.humerus",
+      "label": "Humerus",
+      "side": "left",
+      "x": 0.318,
+      "y": 0.552,
+      "pixelX": 1097,
+      "pixelY": 1573,
+      "historicalPlateRef": "4 (shaft), 5 (greater tubercle), 6 (deltoid tuberosity), 4' (distal condyle)",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Placed on the distal half of the near-side (left) humeral shaft in open space ventral to the ribcage, clearly separated from the far-side (right) humerus to the left."
+    },
+    {
+      "structureId": "canis.bone.ulna",
+      "label": "Ulna",
+      "side": "left",
+      "x": 0.357,
+      "y": 0.635,
+      "pixelX": 1232,
+      "pixelY": 1810,
+      "historicalPlateRef": "7 (shaft), 8 (olecranon)",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Placed on the proximal-to-mid caudal shaft of the near-side (left) ulna just distal to the prominent olecranon (8). Caution: the radius (9) sits immediately cranial to the ulna, so zoomed-out phone taps should be paired with zoom controls and a searchable structure list."
+    },
+    {
+      "structureId": "canis.bone.femur",
+      "label": "Femur",
+      "side": "left",
+      "x": 0.73,
+      "y": 0.465,
+      "pixelX": 2519,
+      "pixelY": 1325,
+      "historicalPlateRef": "18 (shaft)",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Centered on the mid-shaft of the near-side (left) femur, clearly separated from the far-side (right) femur positioned cranially to the left."
+    },
+    {
+      "structureId": "canis.bone.tibia",
+      "label": "Tibia",
+      "side": "left",
+      "x": 0.79,
+      "y": 0.655,
+      "pixelX": 2726,
+      "pixelY": 1867,
+      "historicalPlateRef": "21 (shaft)",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Centered on the broad proximal-to-mid shaft of the near-side (left) tibia, kept cranial to the slender fibula (23) running along its caudal border."
+    }
+  ]
+}

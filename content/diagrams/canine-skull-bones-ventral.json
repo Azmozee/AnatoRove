@@ -1,0 +1,161 @@
+{
+  "schemaVersion": "1.1.0",
+  "diagramId": "canis.diagram.skull.ventral.v1",
+  "title": "Canine Skull Base (without Mandible) — Ventral View (Historical Engraving)",
+  "species": "Canis lupus familiaris",
+  "layer": "skeleton",
+  "region": "head",
+  "reviewStatus": "draft_pending_veterinary_review",
+  "asset": {
+    "localPath": "assets/diagrams/dog-skull-bones-ventral.jpg",
+    "unmodifiedMasterPath": "assets/diagrams/dog-skull-ventral-sisson-p154-original.jpg",
+    "markerPreviewPath": "assets/diagrams/dog-skull-bones-ventral-preview.jpg",
+    "mimeType": "image/jpeg",
+    "widthPx": 1216,
+    "heightPx": 2101
+  },
+  "viewingAngle": {
+    "primary": "Ventral view (skull base)",
+    "orientation": "Canine skull without mandible viewed from below (occipital caudal at top, incisive/premaxilla rostral at bottom; Sisson Fig. 122)."
+  },
+  "attributionAndRights": {
+    "creators": {
+      "author": "Septimus Sisson (1865–1924)",
+      "originalPlateAttribution": "After Ellenberger-Baum, Anatomie des Hundes (printed in Fig. 122 caption)"
+    },
+    "originalWork": "A Text-Book of Veterinary Anatomy, p. 154, Fig. 122: Base of Skull of Dog, without Mandible (W. B. Saunders Company, Philadelphia and London, 1910; Biodiversity Heritage Library scan BHL18587278)",
+    "sourceLinks": {
+      "canonicalWikimediaUrl": "https://commons.wikimedia.org/wiki/File:A_text-book_of_veterinary_anatomy_(Page_154)_BHL18587278.jpg",
+      "bhlPageUrl": "https://www.biodiversitylibrary.org/page/18587278"
+    },
+    "reuseTerms": {
+      "status": "Public domain",
+      "attributionLegallyRequired": false,
+      "commercialUseAllowed": true,
+      "modificationsAllowed": true,
+      "recommendedCredit": "Septimus Sisson (A Text-Book of Veterinary Anatomy, 1910, p. 154, Fig. 122: Base of Skull of Dog, without Mandible; After Ellenberger-Baum, Anatomie des Hundes (printed in Fig. 122 caption)), Biodiversity Heritage Library via Wikimedia Commons (Public Domain)."
+    },
+    "changesMade": "Cropped Fig. 122 cleanly from the unmodified Public Domain textbook page scan (assets/diagrams/dog-skull-ventral-sisson-p154-original.jpg, normalized crop x=0.255, y=0.145, w=0.505, h=0.535) to remove surrounding textbook prose and printed caption. Original Roman/Arabic figure keys remain on the engraving.",
+    "knownVisualGapsForApp": [
+      "Unlocks ventral skull bones hidden in lateral view: basisphenoid (III, 25), presphenoid (26), pterygoid (IV), palatine (V), and vomer (VI).",
+      "Internal nasal cavity bones (ethmoid, dorsal/ventral nasal conchae) and the 5 hyoid bones remain unexposed in intact ventral skull view and require a sagittal/sectioned diagram.",
+      "Original Roman/Arabic plate keys (I–XII, 1–45) remain baked into this engraving; a retouched quiz-clean derivative can be produced before quiz mode."
+    ]
+  },
+  "coordinateSystem": {
+    "origin": "top-left (0.0, 0.0) to bottom-right (1.0, 1.0)",
+    "units": "normalized_ratio"
+  },
+  "markers": [
+    {
+      "structureId": "canis.bone.occipital",
+      "label": "Occipital bone",
+      "side": "midline",
+      "x": 0.5,
+      "y": 0.14,
+      "historicalPlateRef": "I, 3, 6",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 122 key I: Basilar occipital between occipital condyles (3) and hypoglossal foramina (6)."
+    },
+    {
+      "structureId": "canis.bone.temporal",
+      "label": "Temporal bone (tympanic bulla & squamous part)",
+      "side": "right (viewer right)",
+      "x": 0.665,
+      "y": 0.175,
+      "historicalPlateRef": "II, IIa, IIb, 12",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 122 key II: Prominent tympanic bulla (II, 12) and squamous/mastoid temporal (IIa, IIb)."
+    },
+    {
+      "structureId": "canis.bone.basisphenoid",
+      "label": "Basisphenoid bone",
+      "side": "midline",
+      "x": 0.5,
+      "y": 0.268,
+      "historicalPlateRef": "III, 25",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 122 keys III, 25: Body of basisphenoid (postsphenoid) along caudal skull base midline."
+    },
+    {
+      "structureId": "canis.bone.presphenoid",
+      "label": "Presphenoid bone",
+      "side": "midline",
+      "x": 0.5,
+      "y": 0.342,
+      "historicalPlateRef": "26",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 122 key 26: Body of presphenoid rostral to basisphenoid between pterygoids."
+    },
+    {
+      "structureId": "canis.bone.pterygoid",
+      "label": "Pterygoid bone",
+      "side": "right (viewer right)",
+      "x": 0.555,
+      "y": 0.305,
+      "historicalPlateRef": "IV, 30",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 122 key IV: Pterygoid bone and hamulus (30) bordering the choanae."
+    },
+    {
+      "structureId": "canis.bone.vomer",
+      "label": "Vomer",
+      "side": "midline",
+      "x": 0.5,
+      "y": 0.425,
+      "historicalPlateRef": "VI",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 122 key VI: Unpaired midline vomer visible in roof/septum of choanae."
+    },
+    {
+      "structureId": "canis.bone.frontal",
+      "label": "Frontal bone (orbital wall & zygomatic process)",
+      "side": "right (viewer right)",
+      "x": 0.65,
+      "y": 0.43,
+      "historicalPlateRef": "IX, 45",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 122 key 45: Ventral aspect of supraorbital/zygomatic process of frontal bone along medial orbital wall (IX)."
+    },
+    {
+      "structureId": "canis.bone.zygomatic",
+      "label": "Zygomatic bone",
+      "side": "right (viewer right)",
+      "x": 0.84,
+      "y": 0.45,
+      "historicalPlateRef": "VII, VIII",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 122 key VII: Malar/zygomatic bone forming ventral zygomatic arch (VIII)."
+    },
+    {
+      "structureId": "canis.bone.palatine",
+      "label": "Palatine bone",
+      "side": "midline/paired",
+      "x": 0.5,
+      "y": 0.53,
+      "historicalPlateRef": "V, 31, 32",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 122 key V: Horizontal plate of palatine bone (31) forming caudal hard palate."
+    },
+    {
+      "structureId": "canis.bone.maxilla",
+      "label": "Maxilla (palatine process)",
+      "side": "right (viewer right)",
+      "x": 0.555,
+      "y": 0.675,
+      "historicalPlateRef": "X, 38, 39",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 122 key X: Palatine process of maxilla (39) forming rostral hard palate."
+    },
+    {
+      "structureId": "canis.bone.incisive",
+      "label": "Incisive bone (Premaxilla)",
+      "side": "right (viewer right)",
+      "x": 0.545,
+      "y": 0.875,
+      "historicalPlateRef": "XI, 41, 42, 43",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 122 key XI: Body and palatine process of incisive/premaxilla bone bearing upper incisors."
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "schemaVersion": "1.1.0",
+  "diagramId": "canis.diagram.skull.dorsal.v1",
+  "title": "Canine Skull — Dorsal View (Historical Engraving)",
+  "species": "Canis lupus familiaris",
+  "layer": "skeleton",
+  "region": "head",
+  "reviewStatus": "draft_pending_veterinary_review",
+  "asset": {
+    "localPath": "assets/diagrams/dog-skull-bones-dorsal.jpg",
+    "unmodifiedMasterPath": "assets/diagrams/dog-skull-dorsal-sisson-p155-original.jpg",
+    "markerPreviewPath": "assets/diagrams/dog-skull-bones-dorsal-preview.jpg",
+    "mimeType": "image/jpeg",
+    "widthPx": 1096,
+    "heightPx": 1944
+  },
+  "viewingAngle": {
+    "primary": "Dorsal view",
+    "orientation": "Canine skull viewed from above (occipital caudal at top, nasal/incisive rostral at bottom; Sisson Fig. 123)."
+  },
+  "attributionAndRights": {
+    "creators": {
+      "author": "Septimus Sisson (1865–1924)",
+      "originalPlateAttribution": "After Ellenberger-Baum, Anatomie des Hundes (printed in Fig. 123 caption)"
+    },
+    "originalWork": "A Text-Book of Veterinary Anatomy, p. 155, Fig. 123: Skull of Dog, Dorsal View (W. B. Saunders Company, Philadelphia and London, 1910; Biodiversity Heritage Library scan BHL18587279)",
+    "sourceLinks": {
+      "canonicalWikimediaUrl": "https://commons.wikimedia.org/wiki/File:A_text-book_of_veterinary_anatomy_(Page_155)_BHL18587279.jpg",
+      "bhlPageUrl": "https://www.biodiversitylibrary.org/page/18587279"
+    },
+    "reuseTerms": {
+      "status": "Public domain",
+      "attributionLegallyRequired": false,
+      "commercialUseAllowed": true,
+      "modificationsAllowed": true,
+      "recommendedCredit": "Septimus Sisson (A Text-Book of Veterinary Anatomy, 1910, p. 155, Fig. 123: Skull of Dog, Dorsal View; After Ellenberger-Baum, Anatomie des Hundes (printed in Fig. 123 caption)), Biodiversity Heritage Library via Wikimedia Commons (Public Domain)."
+    },
+    "changesMade": "Cropped Fig. 123 cleanly from the unmodified Public Domain textbook page scan (assets/diagrams/dog-skull-dorsal-sisson-p155-original.jpg, normalized crop x=0.440, y=0.125, w=0.455, h=0.495) to remove surrounding textbook prose and printed caption. Original Roman/Arabic figure keys remain on the engraving.",
+    "knownVisualGapsForApp": [
+      "Unlocks the interparietal bone (key 2) clearly wedged between the parietals at the caudal sagittal crest, and provides full dorsal suture orientation for the cranial vault and facial bones.",
+      "Original Roman/Arabic plate keys (I–IX, 1–35) remain baked into this engraving; a retouched quiz-clean derivative can be produced before quiz mode."
+    ]
+  },
+  "coordinateSystem": {
+    "origin": "top-left (0.0, 0.0) to bottom-right (1.0, 1.0)",
+    "units": "normalized_ratio"
+  },
+  "markers": [
+    {
+      "structureId": "canis.bone.occipital",
+      "label": "Occipital bone (supraoccipital & nuchal crest)",
+      "side": "midline",
+      "x": 0.5,
+      "y": 0.03,
+      "historicalPlateRef": "I, 1, 4",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 123 key I: Supraoccipital (1) and occipital/nuchal crest (4) at caudal apex."
+    },
+    {
+      "structureId": "canis.bone.interparietal",
+      "label": "Interparietal bone",
+      "side": "midline",
+      "x": 0.492,
+      "y": 0.068,
+      "historicalPlateRef": "2",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 123 key 2: Interparietal bone wedged between left and right parietals along caudal sagittal crest."
+    },
+    {
+      "structureId": "canis.bone.parietal",
+      "label": "Parietal bone",
+      "side": "right (viewer right)",
+      "x": 0.59,
+      "y": 0.19,
+      "historicalPlateRef": "II, 5, 8",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 123 key II: Parietal bone forming dorsal roof of cranial cavity beside external sagittal crest (5)."
+    },
+    {
+      "structureId": "canis.bone.temporal",
+      "label": "Temporal bone (squamous & zygomatic process)",
+      "side": "right (viewer right)",
+      "x": 0.79,
+      "y": 0.275,
+      "historicalPlateRef": "VI, 24",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 123 key VI: Squamous temporal bone (VI) and its zygomatic process (24)."
+    },
+    {
+      "structureId": "canis.bone.frontal",
+      "label": "Frontal bone",
+      "side": "right (viewer right)",
+      "x": 0.57,
+      "y": 0.45,
+      "historicalPlateRef": "III, 12, 13, 15",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 123 key III: Frontal bone including frontal fossa (13) and zygomatic/supraorbital process (12)."
+    },
+    {
+      "structureId": "canis.bone.zygomatic",
+      "label": "Zygomatic bone",
+      "side": "right (viewer right)",
+      "x": 0.87,
+      "y": 0.505,
+      "historicalPlateRef": "V, 21, 23",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 123 key V: Malar/zygomatic bone forming caudolateral zygomatic arch."
+    },
+    {
+      "structureId": "canis.bone.lacrimal",
+      "label": "Lacrimal bone",
+      "side": "right (viewer right)",
+      "x": 0.708,
+      "y": 0.592,
+      "historicalPlateRef": "IV, 18, 20",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 123 key IV: Small lacrimal bone at rostral rim of orbit."
+    },
+    {
+      "structureId": "canis.bone.maxilla",
+      "label": "Maxilla",
+      "side": "right (viewer right)",
+      "x": 0.62,
+      "y": 0.665,
+      "historicalPlateRef": "VIII, 27, 30",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 123 key VIII: Facial maxilla lateral to nasal bone."
+    },
+    {
+      "structureId": "canis.bone.nasal",
+      "label": "Nasal bone",
+      "side": "right (viewer right)",
+      "x": 0.508,
+      "y": 0.705,
+      "historicalPlateRef": "VII, 24', 25, 26",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 123 key VII: Paired nasal bones along dorsal bridge of muzzle."
+    },
+    {
+      "structureId": "canis.bone.incisive",
+      "label": "Incisive bone (Premaxilla)",
+      "side": "right (viewer right)",
+      "x": 0.535,
+      "y": 0.935,
+      "historicalPlateRef": "IX, 31, 32, 33",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 123 key IX: Premaxilla / incisive bone at rostral tip of skull."
+    }
+  ]
+}

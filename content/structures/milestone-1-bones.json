@@ -1,0 +1,2462 @@
+{
+  "schemaVersion": "1.2.0",
+  "packId": "canis.pack.milestone1.skeleton-5-bones",
+  "species": "Canis lupus familiaris",
+  "reviewStatus": "draft_pending_veterinary_review",
+  "reviewNotice": "ALL ENTRIES ARE DRAFTS. Do not publish as reviewed veterinary educational content until a qualified veterinarian or veterinary anatomist verifies both the text (classification, region, definition, function, muscle attachments) and each 2D marker location on assets/diagrams/dog-anatomy-lateral-skeleton-view.jpg (left lateral view).",
+  "markerScopeRule": "All diagramReferences and coordinates in content/diagrams/canine-lateral-skeleton.json apply ONLY to diagramId 'canis.diagram.skeleton.lateral-left.v1' (assets/diagrams/dog-anatomy-lateral-skeleton-view.jpg, left lateral view, 3451x2850 px).",
+  "sourceVerificationNotes": {
+    "planReferenceOsuPressbooks": "Checked in browser on 2026-11-20 (scripted curl returned HTTP 403 from CloudFront, but browser access succeeded with HTTP 200). Copyright is 'All Rights Reserved' by OSU College of Veterinary Medicine. In 'Complete Skeleton of Male Dog' (alternate H5P slides), Scapula (Slide 13), Humerus (Slide 14), Ulna (Slide 16), Femur (Slide 21), and Tibia (Slide 23) confirm Topographic Classification (Appendicular Skeleton) and Specific Region (Thoracic Limb or Pelvic Limb), but explicitly display '(No Definition Provided)' with no bone shape classification or function text. 'Pelvic Limb Osteology' contains only Os Coxae and muscle H5P activities (no femur or tibia).",
+    "planReferenceUcalgary": "Checked via HTTP 200 on 2026-11-20. Confirms axial vs. appendicular skeleton divisions, that the pectoral girdle has no bony linkage to the axial skeleton (muscular attachment only), and that the pelvic girdle links to the axial skeleton via the pelvis and femur. Does not provide individual bone definitions, bone shape classifications, or per-bone functional descriptions.",
+    "supplementalDirectVeterinarySources": "Each record cites verified sections on WikiVet (en.wikivet.net, HTTP 200 on 2026-11-20) supporting definitions, classifications, and functions.",
+    "uploadedLecturePdfs": "Added muscle-attachment and osteological landmark cross-references from uploaded lecture PDFs media_1795145838926_5117b06a.pdf ('CANINE MUSCULAR SYSTEM', JM Jarcia, 87 pages) and media_1795145838924_b79c0dc4.pdf ('Muscles of the neck, back, and abdomen', JM Jarcia, 86 pages). Note: chat attachment ingestion stored the files under system-assigned media_*.pdf filenames rather than the user's original local filenames."
+  },
+  "structures": [
+    {
+      "id": "canis.bone.scapula",
+      "name": "Scapula",
+      "commonName": "Shoulder blade",
+      "reviewStatus": "draft_pending_veterinary_review",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Flat bone",
+      "bodyRegion": "Thoracic limb — Shoulder (pectoral girdle)",
+      "shortDefinition": "A broad, roughly triangular flat bone forming the basis of the dog's shoulder region on the lateral chest wall. Its outer surface is divided by a palpable ridge (the spine of the scapula, ending in the acromion), and its distal glenoid cavity meets the humerus to form the shoulder joint.",
+      "function": "Provides broad surface area for extrinsic and intrinsic forelimb muscles that suspend the thoracic limb against the trunk (a muscular synsarcosis, with no direct bony joint to the ribcage), absorb impact, stabilize the shoulder, and move the foreleg.",
+      "diagramReferences": [
+        {
+          "diagramId": "canis.diagram.skeleton.lateral-left.v1",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "historicalPlateRef": "1, 2, 3"
+        },
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "historicalPlateRef": "1, 2, 3"
+        }
+      ],
+      "threeDMapping": {
+        "candidateAssetId": "sketchfab:65a6c5db1c4c477aba475af5d86d59a5",
+        "presentInCandidate": true,
+        "sideInCandidate": "left",
+        "meshNodeName": null,
+        "selectionVerified": false,
+        "note": "Visually present and annotated (#1 Scapula) in the Massey University Sketchfab partial skeleton, but exact mesh node name could not be verified without logging in to download the file."
+      },
+      "pdfAddedFacts": [
+        {
+          "fact": "Scapular muscles are cited as a classic example of fleshy muscle attachments to bone.",
+          "pdfFilename": "media_1795145838926_5117b06a.pdf",
+          "deckTitle": "CANINE MUSCULAR SYSTEM",
+          "pdfPage": 16
+        },
+        {
+          "fact": "Extrinsic insertions on scapula: omotransversarius inserts on the acromion and adjacent scapula; trapezius inserts on the scapular spine; rhomboideus inserts on the dorsal border and scapular cartilage.",
+          "pdfFilename": "media_1795145838926_5117b06a.pdf",
+          "deckTitle": "CANINE MUSCULAR SYSTEM",
+          "pdfPage": 26
+        },
+        {
+          "fact": "Serratus ventralis inserts on the medial surface (serrated face) of the scapula to support the trunk.",
+          "pdfFilename": "media_1795145838926_5117b06a.pdf",
+          "deckTitle": "CANINE MUSCULAR SYSTEM",
+          "pdfPage": 27,
+          "alsoIn": {
+            "pdfFilename": "media_1795145838924_b79c0dc4.pdf",
+            "deckTitle": "Muscles of the neck, back, and abdomen",
+            "pdfPage": 44
+          }
+        },
+        {
+          "fact": "Lateral intrinsic origins on scapula: deltoideus from the scapular spine; infraspinatus from the infraspinous fossa; supraspinatus from the supraspinous fossa.",
+          "pdfFilename": "media_1795145838926_5117b06a.pdf",
+          "deckTitle": "CANINE MUSCULAR SYSTEM",
+          "pdfPage": 33
+        },
+        {
+          "fact": "Medial intrinsic origins on scapula: subscapularis from the subscapular fossa; teres major from the caudal border of the scapula.",
+          "pdfFilename": "media_1795145838926_5117b06a.pdf",
+          "deckTitle": "CANINE MUSCULAR SYSTEM",
+          "pdfPage": 36
+        },
+        {
+          "fact": "Supraglenoid tubercle gives origin to biceps brachii; medial aspect of supraglenoid tubercle gives origin to coracobrachialis.",
+          "pdfFilename": "media_1795145838926_5117b06a.pdf",
+          "deckTitle": "CANINE MUSCULAR SYSTEM",
+          "pdfPage": 40
+        },
+        {
+          "fact": "Osteology landmarks: two surfaces, three borders (cranial, dorsal, caudal), three angles (cranial, caudal, ventral); spine ending in acromion; supraspinous, infraspinous, and subscapular fossae; serrated face (proximal medial); glenoid cavity; supraglenoid tubercle (biceps brachii), infraglenoid tubercle (teres minor & long head of triceps), coracoid process (medial, coracobrachialis), and scapular notch (neck where suprascapular nerve passes).",
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        }
+      ],
+      "sourceDisagreements": [],
+      "sources": [
+        {
+          "title": "WikiVet — Forelimb - Anatomy & Physiology (Scapula section)",
+          "url": "https://en.wikivet.net/Forelimb_-_Anatomy_%26_Physiology#Scapula",
+          "supports": [
+            "shortDefinition",
+            "function",
+            "bodyRegion"
+          ],
+          "accessVerified": "HTTP 200 (2026-11-20)"
+        },
+        {
+          "title": "WikiVet — Bones - Anatomy & Physiology (Types of Bone: Flat Bone)",
+          "url": "https://en.wikivet.net/Bones_-_Anatomy_%26_Physiology#Types_of_Bone",
+          "supports": [
+            "classification",
+            "function"
+          ],
+          "accessVerified": "HTTP 200 (2026-11-20)"
+        },
+        {
+          "title": "University of Calgary Faculty of Veterinary Medicine — Anatomy: Dogs & Cats",
+          "url": "https://vet.ucalgary.ca/community/learning-animal-health/anatomy/dogs-cats",
+          "supports": [
+            "skeletonDivision",
+            "function (no bony linkage of pectoral girdle to trunk)"
+          ],
+          "accessVerified": "HTTP 200 (2026-11-20)"
+        },
+        {
+          "title": "Ohio State University CVM Pressbooks — Complete Skeleton of Male Dog (Slide 13: Scapula) & Canine Thoracic Limb – Osteology",
+          "url": "https://ohiostate.pressbooks.pub/osucvmh5p/chapter/gross-anatomy-i_complete-skeleton-of-male-dog/",
+          "supports": [
+            "skeletonDivision",
+            "bodyRegion"
+          ],
+          "accessVerified": "Browser HTTP 200 (2026-11-20); All Rights Reserved; slide lists '(No Definition Provided)'"
+        }
+      ],
+      "gapsPendingReview": [
+        "Confirm student-level wording, muscle-attachment summary, and marker pin placement (x=0.315, y=0.360 on left lateral view) with a veterinary reviewer."
+      ],
+      "millerBoneCount": "2 (1 per thoracic limb — Left & Right Scapula)",
+      "primaryPlateId": "plate-b5-scapula-humerus",
+      "specificParts": [
+        {
+          "partId": "canis.bone.scapula.part.spine_of_scapula",
+          "parentId": "canis.bone.scapula",
+          "parentName": "Scapula",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Spine of scapula",
+          "latinName": "Spina scapulae",
+          "category": "spine_crest",
+          "description": "Prominent vertical lateral ridge dividing the lateral surface into nearly equal supraspinous and infraspinous fossae; diminishes proximally and expands distally into the acromion.",
+          "attachmentsOrContents": "Insertion of trapezius and omotransversarius (distally); origin of scapular part of deltoideus.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.19,
+          "y": 0.23,
+          "px": 304,
+          "py": 253,
+          "zoomScale": 4.5,
+          "viewBox": "126 131 356 244"
+        },
+        {
+          "partId": "canis.bone.scapula.part.acromion_hamate",
+          "parentId": "canis.bone.scapula",
+          "parentName": "Scapula",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Acromion (Hamate process)",
+          "latinName": "Acromion / Processus hamatus",
+          "category": "process",
+          "description": "Blunt, prominent distal free end of the scapular spine overhanging the glenoid cavity laterally.",
+          "attachmentsOrContents": "Origin of acromial part of deltoideus; insertion of omotransversarius.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.399,
+          "y": 0.26,
+          "px": 638,
+          "py": 286,
+          "zoomScale": 4.5,
+          "viewBox": "460 164 356 244"
+        },
+        {
+          "partId": "canis.bone.scapula.part.suprahamate_process",
+          "parentId": "canis.bone.scapula",
+          "parentName": "Scapula",
+          "structureType": "bone_landmark",
+          "index": 3,
+          "name": "Tuberosity of scapular spine (suprahamate process absent in dogs)",
+          "latinName": "Tuberositas spinae scapulae",
+          "category": "process",
+          "description": "Slight caudal thickening (tuberosity) on the scapular spine proximal to the acromion. Note: Unlike cats, domestic dogs lack a true suprahamate process (processus suprahamatus) and possess only the distal hamate process (acromion).",
+          "attachmentsOrContents": "Attachment of trapezius and scapular fascia / deltoideus.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.21,
+          "y": 0.29,
+          "px": 336,
+          "py": 319,
+          "zoomScale": 4.5,
+          "viewBox": "158 197 356 244"
+        },
+        {
+          "partId": "canis.bone.scapula.part.supraspinous_fossa",
+          "parentId": "canis.bone.scapula",
+          "parentName": "Scapula",
+          "structureType": "bone_landmark",
+          "index": 4,
+          "name": "Supraspinous fossa",
+          "latinName": "Fossa supraspinata",
+          "category": "fossa",
+          "description": "Broad smooth concavity on the lateral surface cranial to the spine of the scapula.",
+          "attachmentsOrContents": "Origin of supraspinatus muscle.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.246,
+          "y": 0.32,
+          "px": 394,
+          "py": 352,
+          "zoomScale": 4.5,
+          "viewBox": "216 230 356 244"
+        },
+        {
+          "partId": "canis.bone.scapula.part.infraspinous_fossa",
+          "parentId": "canis.bone.scapula",
+          "parentName": "Scapula",
+          "structureType": "bone_landmark",
+          "index": 5,
+          "name": "Infraspinous fossa",
+          "latinName": "Fossa infraspinata",
+          "category": "fossa",
+          "description": "Triangular lateral concavity caudal to the spine of the scapula.",
+          "attachmentsOrContents": "Origin of infraspinatus muscle.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.15,
+          "y": 0.35,
+          "px": 240,
+          "py": 385,
+          "zoomScale": 4.5,
+          "viewBox": "62 263 356 244"
+        },
+        {
+          "partId": "canis.bone.scapula.part.subscapular_fossa",
+          "parentId": "canis.bone.scapula",
+          "parentName": "Scapula",
+          "structureType": "bone_landmark",
+          "index": 6,
+          "name": "Subscapular fossa",
+          "latinName": "Fossa subscapularis",
+          "category": "fossa",
+          "description": "Shallow ventral/central concavity on the medial (costal) surface of the scapula bearing low muscular ridges.",
+          "attachmentsOrContents": "Origin of subscapularis muscle.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.384,
+          "y": 0.38,
+          "px": 614,
+          "py": 418,
+          "zoomScale": 4.5,
+          "viewBox": "436 296 356 244"
+        },
+        {
+          "partId": "canis.bone.scapula.part.serrated_face",
+          "parentId": "canis.bone.scapula",
+          "parentName": "Scapula",
+          "structureType": "bone_landmark",
+          "index": 7,
+          "name": "Serrated face (Facies serrata)",
+          "latinName": "Facies serrata",
+          "category": "surface",
+          "description": "Roughened dorsomedial area on the costal surface divided into cranial quadrilateral and caudal narrow triangular areas.",
+          "attachmentsOrContents": "Insertion of serratus ventralis cervicis et thoracis (muscular synsarcosis sling supporting the trunk).",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.246,
+          "y": 0.41,
+          "px": 394,
+          "py": 451,
+          "zoomScale": 4.5,
+          "viewBox": "216 329 356 244"
+        },
+        {
+          "partId": "canis.bone.scapula.part.dorsal_border_cartilage",
+          "parentId": "canis.bone.scapula",
+          "parentName": "Scapula",
+          "structureType": "bone_landmark",
+          "index": 8,
+          "name": "Dorsal (vertebral) border & Scapular cartilage",
+          "latinName": "Margo dorsalis & Cartilago scapulae",
+          "category": "border",
+          "description": "Proximal convex border topped in life by a narrow strip of hyaline scapular cartilage.",
+          "attachmentsOrContents": "Insertion of rhomboideus capitis, cervicis, et thoracis.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.271,
+          "y": 0.44,
+          "px": 434,
+          "py": 484,
+          "zoomScale": 4.5,
+          "viewBox": "256 362 356 244"
+        },
+        {
+          "partId": "canis.bone.scapula.part.cranial_border",
+          "parentId": "canis.bone.scapula",
+          "parentName": "Scapula",
+          "structureType": "bone_landmark",
+          "index": 9,
+          "name": "Cranial border",
+          "latinName": "Margo cranialis",
+          "category": "border",
+          "description": "Thin, sinuously curved cranial margin extending from the cranial angle to the scapular notch.",
+          "attachmentsOrContents": "Deep cervical and shoulder fascia.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.121,
+          "y": 0.47,
+          "px": 194,
+          "py": 517,
+          "zoomScale": 4.5,
+          "viewBox": "16 395 356 244"
+        },
+        {
+          "partId": "canis.bone.scapula.part.scapular_notch",
+          "parentId": "canis.bone.scapula",
+          "parentName": "Scapula",
+          "structureType": "bone_landmark",
+          "index": 10,
+          "name": "Scapular notch",
+          "latinName": "Incisura scapulae",
+          "category": "notch_groove",
+          "description": "Conspicuous distal indentation on the cranial border at the neck of the scapula.",
+          "attachmentsOrContents": "Passage of the suprascapular nerve (vulnerable to trauma here).",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.352,
+          "y": 0.5,
+          "px": 563,
+          "py": 550,
+          "zoomScale": 4.5,
+          "viewBox": "385 428 356 244"
+        },
+        {
+          "partId": "canis.bone.scapula.part.caudal_border",
+          "parentId": "canis.bone.scapula",
+          "parentName": "Scapula",
+          "structureType": "bone_landmark",
+          "index": 11,
+          "name": "Caudal (axillary) border",
+          "latinName": "Margo caudalis",
+          "category": "border",
+          "description": "Thick, straight, roughened caudal margin running from the caudal angle to the infraglenoid tubercle.",
+          "attachmentsOrContents": "Origin of long head of triceps brachii (distal two-thirds), teres major (proximal), and teres minor (distal).",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.266,
+          "y": 0.53,
+          "px": 426,
+          "py": 583,
+          "zoomScale": 4.5,
+          "viewBox": "248 461 356 244"
+        },
+        {
+          "partId": "canis.bone.scapula.part.cranial_angle",
+          "parentId": "canis.bone.scapula",
+          "parentName": "Scapula",
+          "structureType": "bone_landmark",
+          "index": 12,
+          "name": "Cranial angle",
+          "latinName": "Angulus cranialis",
+          "category": "border",
+          "description": "Rounded junction of the cranial and dorsal borders of the scapula.",
+          "attachmentsOrContents": "Insertion of rhomboideus cervicis.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.308,
+          "y": 0.56,
+          "px": 493,
+          "py": 616,
+          "zoomScale": 4.5,
+          "viewBox": "315 494 356 244"
+        },
+        {
+          "partId": "canis.bone.scapula.part.caudal_angle",
+          "parentId": "canis.bone.scapula",
+          "parentName": "Scapula",
+          "structureType": "bone_landmark",
+          "index": 13,
+          "name": "Caudal angle",
+          "latinName": "Angulus caudalis",
+          "category": "border",
+          "description": "Thickened rough junction of the dorsal and caudal borders.",
+          "attachmentsOrContents": "Origin of teres major; insertion of rhomboideus thoracis.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.11,
+          "y": 0.59,
+          "px": 176,
+          "py": 649,
+          "zoomScale": 4.5,
+          "viewBox": "0 527 356 244"
+        },
+        {
+          "partId": "canis.bone.scapula.part.ventral_angle_neck",
+          "parentId": "canis.bone.scapula",
+          "parentName": "Scapula",
+          "structureType": "bone_landmark",
+          "index": 14,
+          "name": "Ventral angle & Neck of scapula",
+          "latinName": "Angulus ventralis & Collum scapulae",
+          "category": "surface",
+          "description": "Constricted distal segment (neck) supporting the expanded articular glenoid end (ventral angle).",
+          "attachmentsOrContents": "Glenohumeral joint capsule.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.312,
+          "y": 0.62,
+          "px": 499,
+          "py": 682,
+          "zoomScale": 4.5,
+          "viewBox": "321 560 356 244"
+        },
+        {
+          "partId": "canis.bone.scapula.part.glenoid_cavity",
+          "parentId": "canis.bone.scapula",
+          "parentName": "Scapula",
+          "structureType": "bone_landmark",
+          "index": 15,
+          "name": "Glenoid cavity & Glenoid notch",
+          "latinName": "Cavitas glenoidalis",
+          "category": "articular_surface",
+          "description": "Shallow oval articular socket facing ventrally to receive the head of the humerus; deepened by a small glenoid lip (labrum).",
+          "attachmentsOrContents": "Articulates with head of humerus to form shoulder (scapulohumeral) joint.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.267,
+          "y": 0.65,
+          "px": 427,
+          "py": 715,
+          "zoomScale": 4.5,
+          "viewBox": "249 593 356 244"
+        },
+        {
+          "partId": "canis.bone.scapula.part.supraglenoid_tubercle",
+          "parentId": "canis.bone.scapula",
+          "parentName": "Scapula",
+          "structureType": "bone_landmark",
+          "index": 16,
+          "name": "Supraglenoid tubercle",
+          "latinName": "Tuberculum supraglenoidale",
+          "category": "tubercle",
+          "description": "Stout cranial projection just proximal to the cranial rim of the glenoid cavity.",
+          "attachmentsOrContents": "Origin of the tendon of biceps brachii.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.349,
+          "y": 0.68,
+          "px": 558,
+          "py": 748,
+          "zoomScale": 4.5,
+          "viewBox": "380 626 356 244"
+        },
+        {
+          "partId": "canis.bone.scapula.part.coracoid_process",
+          "parentId": "canis.bone.scapula",
+          "parentName": "Scapula",
+          "structureType": "bone_landmark",
+          "index": 17,
+          "name": "Coracoid process",
+          "latinName": "Processus coracoideus",
+          "category": "process",
+          "description": "Small medial crest-like projection on the medial aspect of the supraglenoid tubercle.",
+          "attachmentsOrContents": "Origin of coracobrachialis muscle.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.12,
+          "y": 0.71,
+          "px": 192,
+          "py": 781,
+          "zoomScale": 4.5,
+          "viewBox": "14 659 356 244"
+        },
+        {
+          "partId": "canis.bone.scapula.part.infraglenoid_tubercle",
+          "parentId": "canis.bone.scapula",
+          "parentName": "Scapula",
+          "structureType": "bone_landmark",
+          "index": 18,
+          "name": "Infraglenoid tubercle",
+          "latinName": "Tuberculum infraglenoidale",
+          "category": "tubercle",
+          "description": "Roughened triangular area on the distal caudal border immediately above the glenoid cavity.",
+          "attachmentsOrContents": "Origin of teres minor and accessory fibres of long head of triceps brachii.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.274,
+          "y": 0.74,
+          "px": 438,
+          "py": 814,
+          "zoomScale": 4.5,
+          "viewBox": "260 692 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.318,
+          "y": 0.375,
+          "zoomScale": 2.4,
+          "viewBox": "175 184 667 458"
+        },
+        {
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.255,
+          "y": 0.485,
+          "zoomScale": 2.4,
+          "viewBox": "75 305 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Scapula",
+      "group": "Thoracic limb — Pectoral girdle",
+      "paired": true,
+      "laterality": "bilateral (left and right)",
+      "keyLandmarks": [
+        "Spine of scapula dividing lateral surface into supraspinous and infraspinous fossae",
+        "Acromion (hamate process; note: feline suprahamate process is absent in dogs)",
+        "Supraspinous fossa, infraspinous fossa, and medial subscapular fossa",
+        "Serrated face (facies serrata) on dorsomedial surface for serratus ventralis",
+        "Glenoid cavity, supraglenoid tubercle, coracoid process, and infraglenoid tubercle",
+        "Cranial, dorsal (with scapular cartilage), and caudal borders; scapular notch"
+      ],
+      "articulations": [
+        {
+          "structureId": "canis.bone.humerus",
+          "name": "Humerus (head)",
+          "relation": "Shoulder (scapulohumeral) synovial joint via glenoid cavity"
+        }
+      ],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.315,
+          "y": 0.36,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        },
+        {
+          "diagramId": "canis.diagram.skeleton.lateral-left.v1",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.315,
+          "y": 0.36,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "reviewFlags": [
+        "ANATOMICAL CORRECTION APPLIED: Replaced feline \"Suprahamate process (Processus suprahamatus)\" label with canine \"Tuberosity of scapular spine (Tuberositas spinae scapulae)\" (preserving permanent partId for 2D stability) and corrected omotransversarius on scapular spine from origin to insertion."
+      ]
+    },
+    {
+      "id": "canis.bone.humerus",
+      "name": "Humerus",
+      "commonName": "Upper arm bone",
+      "reviewStatus": "draft_pending_veterinary_review",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Long bone",
+      "bodyRegion": "Thoracic limb — Arm (brachium)",
+      "shortDefinition": "The sturdy long bone of the dog's upper forelimb (brachium), angling downward and backward along the lower chest. It articulates proximally with the scapula's glenoid cavity to form the shoulder joint and distally via its condyle (trochlea and capitulum) with the ulna and radius to form the elbow joint.",
+      "function": "Acts as a primary weight-bearing lever for the forelimb during standing and locomotion, transmitting force between the shoulder and elbow while anchoring major shoulder, arm, and forearm muscles.",
+      "diagramReferences": [
+        {
+          "diagramId": "canis.diagram.skeleton.lateral-left.v1",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "historicalPlateRef": "4, 4', 5, 6"
+        },
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "historicalPlateRef": "4, 4', 5, 6"
+        }
+      ],
+      "threeDMapping": {
+        "candidateAssetId": "sketchfab:65a6c5db1c4c477aba475af5d86d59a5",
+        "presentInCandidate": true,
+        "sideInCandidate": "left",
+        "meshNodeName": null,
+        "selectionVerified": false,
+        "note": "Visually present and annotated (#2 Humerus) in the Massey University Sketchfab partial skeleton, but exact mesh node name could not be verified without logging in to download the file."
+      },
+      "pdfAddedFacts": [
+        {
+          "fact": "Pectoral insertions on humerus: superficial pectoral inserts on the cranial surface; deep pectoral inserts on the greater and lesser tubercles.",
+          "pdfFilename": "media_1795145838926_5117b06a.pdf",
+          "deckTitle": "CANINE MUSCULAR SYSTEM",
+          "pdfPage": 25
+        },
+        {
+          "fact": "Latissimus dorsi (p. 26) and teres major (p. 36) insert together on the medial humerus at the teres major tuberosity; subscapularis inserts on the lesser tubercle (p. 36).",
+          "pdfFilename": "media_1795145838926_5117b06a.pdf",
+          "deckTitle": "CANINE MUSCULAR SYSTEM",
+          "pdfPages": [
+            26,
+            36
+          ]
+        },
+        {
+          "fact": "Deltoideus inserts on the deltoid tuberosity; infraspinatus inserts on the greater tubercle.",
+          "pdfFilename": "media_1795145838926_5117b06a.pdf",
+          "deckTitle": "CANINE MUSCULAR SYSTEM",
+          "pdfPage": 33
+        },
+        {
+          "fact": "Anconeus arises from the distal part of the humerus.",
+          "pdfFilename": "media_1795145838926_5117b06a.pdf",
+          "deckTitle": "CANINE MUSCULAR SYSTEM",
+          "pdfPage": 37
+        },
+        {
+          "fact": "Biceps brachii passes through the intertubercular groove; brachialis arises proximocaudally and winds laterally in the brachialis groove; coracobrachialis inserts on the proximal shaft.",
+          "pdfFilename": "media_1795145838926_5117b06a.pdf",
+          "deckTitle": "CANINE MUSCULAR SYSTEM",
+          "pdfPage": 40
+        },
+        {
+          "fact": "Lateral epicondyle gives origin to supinator (p. 44) and brachioradialis (p. 45); medial epicondyle gives origin to pronator teres, superficial digital flexor, and humeral head of deep digital flexor (p. 46).",
+          "pdfFilename": "media_1795145838926_5117b06a.pdf",
+          "deckTitle": "CANINE MUSCULAR SYSTEM",
+          "pdfPages": [
+            44,
+            45,
+            46
+          ]
+        },
+        {
+          "fact": "Osteology landmarks: humeral head, greater tubercle (craniolateral), lesser tubercle (medial), intertubercular/bicipital groove (biceps brachii tendon), body/shaft with deltoid tuberosity, tricipital line, brachialis (musculo-spiral) groove, lateral epicondyle (forearm extensors), medial epicondyle (forearm flexors), condyle (trochlea & capitulum), radial fossa, olecranon fossa, and canine-characteristic supratrochlear foramen (absent in cats, which have a supracondylar foramen instead). Clinical significance: spiral shaft fracture may injure the radial nerve, causing radial nerve paralysis (dropped elbow and paw knuckling).",
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "alsoIn": {
+            "pdfFilename": "media_1795150986573_b88d74f5.pdf",
+            "deckTitle": "SKELETAL SYSTEM",
+            "pdfPages": [
+              14,
+              18
+            ]
+          }
+        }
+      ],
+      "sourceDisagreements": [
+        {
+          "topic": "Humerus anatomical region wording on WikiVet",
+          "details": "WikiVet's 'Canine Forelimb' page contains a minor typo calling the humerus the 'long bone of the forearm', whereas WikiVet's primary 'Forelimb' page and OSU CVM Pressbooks correctly place it in the arm (brachium)."
+        },
+        {
+          "topic": "Lateral digital extensor origin",
+          "details": "media_1795145838926_5117b06a.pdf p. 42 states lateral digital extensor originates from the proximal end of the radius, contradicting its own humerus muscle map (p. 49 Fig. 5) and standard canine anatomy (lateral epicondyle of humerus)."
+        }
+      ],
+      "sources": [
+        {
+          "title": "WikiVet — Forelimb - Anatomy & Physiology (Humerus section)",
+          "url": "https://en.wikivet.net/Forelimb_-_Anatomy_%26_Physiology#Humerus",
+          "supports": [
+            "classification",
+            "bodyRegion",
+            "shortDefinition",
+            "function"
+          ],
+          "accessVerified": "HTTP 200 (2026-11-20)"
+        },
+        {
+          "title": "WikiVet — Bones - Anatomy & Physiology (Types of Bone: Long Bone)",
+          "url": "https://en.wikivet.net/Bones_-_Anatomy_%26_Physiology#Types_of_Bone",
+          "supports": [
+            "classification",
+            "function"
+          ],
+          "accessVerified": "HTTP 200 (2026-11-20)"
+        },
+        {
+          "title": "Ohio State University CVM Pressbooks — Complete Skeleton of Male Dog (Slide 14: Humerus) & Canine Thoracic Limb – Osteology",
+          "url": "https://ohiostate.pressbooks.pub/osucvmh5p/chapter/gross-anatomy-i_complete-skeleton-of-male-dog/",
+          "supports": [
+            "skeletonDivision",
+            "bodyRegion"
+          ],
+          "accessVerified": "Browser HTTP 200 (2026-11-20); All Rights Reserved; slide lists '(No Definition Provided)'"
+        }
+      ],
+      "gapsPendingReview": [
+        "Confirm student-level wording, muscle-attachment summary, and marker pin placement (x=0.318, y=0.552 on left lateral view) with a veterinary reviewer."
+      ],
+      "millerBoneCount": "2 (1 per thoracic limb — Left & Right Humerus)",
+      "primaryPlateId": "plate-b5-scapula-humerus",
+      "specificParts": [
+        {
+          "partId": "canis.bone.humerus.part.head_of_humerus",
+          "parentId": "canis.bone.humerus",
+          "parentName": "Humerus",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Head of humerus",
+          "latinName": "Caput humeri",
+          "category": "articular_surface",
+          "description": "Large, strongly convex, caudodorsally directed hemispherical articular surface at the proximal extremity (twice the area of the glenoid cavity).",
+          "attachmentsOrContents": "Articulates with the glenoid cavity of the scapula.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.67,
+          "y": 0.24,
+          "px": 1072,
+          "py": 264,
+          "zoomScale": 4.5,
+          "viewBox": "894 142 356 244"
+        },
+        {
+          "partId": "canis.bone.humerus.part.neck_of_humerus",
+          "parentId": "canis.bone.humerus",
+          "parentName": "Humerus",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Neck of humerus",
+          "latinName": "Collum humeri",
+          "category": "surface",
+          "description": "Distinct constriction caudal and lateral to the head separating the articular surface from the tubercles and shaft.",
+          "attachmentsOrContents": "Origin of accessory head of triceps brachii (caudal aspect); attachment of joint capsule.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.879,
+          "y": 0.27,
+          "px": 1406,
+          "py": 297,
+          "zoomScale": 4.5,
+          "viewBox": "1228 175 356 244"
+        },
+        {
+          "partId": "canis.bone.humerus.part.greater_tubercle",
+          "parentId": "canis.bone.humerus",
+          "parentName": "Humerus",
+          "structureType": "bone_landmark",
+          "index": 3,
+          "name": "Greater tubercle (Cranial & Caudal parts)",
+          "latinName": "Tuberculum majus",
+          "category": "tubercle",
+          "description": "Large craniolateral prominence extending slightly higher than the humeral head; divided by a shallow impression into a higher cranial summit and a rounded caudal part.",
+          "attachmentsOrContents": "Insertion of supraspinatus (cranial summit), infraspinatus (smooth lateral facet), and deep pectoral.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.69,
+          "y": 0.3,
+          "px": 1104,
+          "py": 330,
+          "zoomScale": 4.5,
+          "viewBox": "926 208 356 244"
+        },
+        {
+          "partId": "canis.bone.humerus.part.crest_of_greater_tubercle",
+          "parentId": "canis.bone.humerus",
+          "parentName": "Humerus",
+          "structureType": "bone_landmark",
+          "index": 4,
+          "name": "Crest of greater tubercle",
+          "latinName": "Crista tuberculi majoris",
+          "category": "spine_crest",
+          "description": "Cranial ridge descending distally from the cranial part of the greater tubercle onto the cranial surface of the shaft.",
+          "attachmentsOrContents": "Insertion of superficial pectoral, cleidobrachialis, and part of deep pectoral.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.726,
+          "y": 0.33,
+          "px": 1162,
+          "py": 363,
+          "zoomScale": 4.5,
+          "viewBox": "984 241 356 244"
+        },
+        {
+          "partId": "canis.bone.humerus.part.lesser_tubercle",
+          "parentId": "canis.bone.humerus",
+          "parentName": "Humerus",
+          "structureType": "bone_landmark",
+          "index": 5,
+          "name": "Lesser tubercle & Crest",
+          "latinName": "Tuberculum minus & Crista tuberculi minoris",
+          "category": "tubercle",
+          "description": "Smaller, blunt craniomedial prominence medial to the intertubercular groove, continuing distally as the crest of the lesser tubercle.",
+          "attachmentsOrContents": "Insertion of subscapularis (tubercle) and teres major / latissimus dorsi (crest/tuberosity).",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.63,
+          "y": 0.36,
+          "px": 1008,
+          "py": 396,
+          "zoomScale": 4.5,
+          "viewBox": "830 274 356 244"
+        },
+        {
+          "partId": "canis.bone.humerus.part.intertubercular_groove",
+          "parentId": "canis.bone.humerus",
+          "parentName": "Humerus",
+          "structureType": "bone_landmark",
+          "index": 6,
+          "name": "Intertubercular (bicipital) groove",
+          "latinName": "Sulcus intertubercularis",
+          "category": "notch_groove",
+          "description": "Smooth, cartilage-lined craniomedial longitudinal groove between the greater and lesser tubercles.",
+          "attachmentsOrContents": "Lodges the tendon of origin of biceps brachii held in place by the transverse humeral retinaculum.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.864,
+          "y": 0.39,
+          "px": 1382,
+          "py": 429,
+          "zoomScale": 4.5,
+          "viewBox": "1204 307 356 244"
+        },
+        {
+          "partId": "canis.bone.humerus.part.tricipital_line",
+          "parentId": "canis.bone.humerus",
+          "parentName": "Humerus",
+          "structureType": "bone_landmark",
+          "index": 7,
+          "name": "Tricipital line",
+          "latinName": "Linea m. tricipitis",
+          "category": "spine_crest",
+          "description": "Oblique lateral ridge running from the caudodistal border of the greater tubercle to the deltoid tuberosity.",
+          "attachmentsOrContents": "Origin of lateral head of triceps brachii.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.726,
+          "y": 0.42,
+          "px": 1162,
+          "py": 462,
+          "zoomScale": 4.5,
+          "viewBox": "984 340 356 244"
+        },
+        {
+          "partId": "canis.bone.humerus.part.deltoid_tuberosity",
+          "parentId": "canis.bone.humerus",
+          "parentName": "Humerus",
+          "structureType": "bone_landmark",
+          "index": 8,
+          "name": "Deltoid tuberosity",
+          "latinName": "Tuberositas deltoidea",
+          "category": "tuberosity",
+          "description": "Prominent roughened ridge at the distal end of the tricipital line on the proximal lateral third of the shaft.",
+          "attachmentsOrContents": "Insertion of scapular and acromial parts of deltoideus.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.751,
+          "y": 0.45,
+          "px": 1202,
+          "py": 495,
+          "zoomScale": 4.5,
+          "viewBox": "1024 373 356 244"
+        },
+        {
+          "partId": "canis.bone.humerus.part.teres_minor_tuberosity",
+          "parentId": "canis.bone.humerus",
+          "parentName": "Humerus",
+          "structureType": "bone_landmark",
+          "index": 9,
+          "name": "Teres minor tuberosity",
+          "latinName": "Tuberositas teres minor",
+          "category": "tuberosity",
+          "description": "Small circular rough elevation on the proximal end of the tricipital line just distal to the greater tubercle.",
+          "attachmentsOrContents": "Insertion of teres minor muscle.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.601,
+          "y": 0.48,
+          "px": 962,
+          "py": 528,
+          "zoomScale": 4.5,
+          "viewBox": "784 406 356 244"
+        },
+        {
+          "partId": "canis.bone.humerus.part.teres_major_tuberosity",
+          "parentId": "canis.bone.humerus",
+          "parentName": "Humerus",
+          "structureType": "bone_landmark",
+          "index": 10,
+          "name": "Teres major tuberosity",
+          "latinName": "Tuberositas teres major",
+          "category": "tuberosity",
+          "description": "Oval roughened area on the proximal third of the medial surface of the humeral shaft.",
+          "attachmentsOrContents": "Conjoined insertion of teres major and latissimus dorsi.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.832,
+          "y": 0.51,
+          "px": 1331,
+          "py": 561,
+          "zoomScale": 4.5,
+          "viewBox": "1153 439 356 244"
+        },
+        {
+          "partId": "canis.bone.humerus.part.body_brachialis_groove",
+          "parentId": "canis.bone.humerus",
+          "parentName": "Humerus",
+          "structureType": "bone_landmark",
+          "index": 11,
+          "name": "Body (Shaft) & Brachialis (musculospiral) groove",
+          "latinName": "Corpus humeri & Sulcus m. brachialis",
+          "category": "notch_groove",
+          "description": "S-shaped cylindrical diaphysis bearing a broad spiral groove twisting from the caudoproximal neck around the lateral surface to the craniodistal shaft.",
+          "attachmentsOrContents": "Fleshy origin and spiral course of brachialis muscle and the radial nerve (fractures here risk radial nerve paralysis).",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.746,
+          "y": 0.54,
+          "px": 1194,
+          "py": 594,
+          "zoomScale": 4.5,
+          "viewBox": "1016 472 356 244"
+        },
+        {
+          "partId": "canis.bone.humerus.part.lateral_supracondylar_crest",
+          "parentId": "canis.bone.humerus",
+          "parentName": "Humerus",
+          "structureType": "bone_landmark",
+          "index": 12,
+          "name": "Lateral supracondylar (epicondylar) crest",
+          "latinName": "Crista supracondylaris lateralis",
+          "category": "spine_crest",
+          "description": "Prominent dorsolaterally curving ridge proximal to the lateral epicondyle bounding the brachialis groove caudally.",
+          "attachmentsOrContents": "Origin of extensor carpi radialis, brachioradialis, and anconeus.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.788,
+          "y": 0.57,
+          "px": 1261,
+          "py": 627,
+          "zoomScale": 4.5,
+          "viewBox": "1083 505 356 244"
+        },
+        {
+          "partId": "canis.bone.humerus.part.humeral_condyle_trochlea_capitulum",
+          "parentId": "canis.bone.humerus",
+          "parentName": "Humerus",
+          "structureType": "bone_landmark",
+          "index": 13,
+          "name": "Humeral condyle (Medial Trochlea & Lateral Capitulum)",
+          "latinName": "Condylus humeri (Trochlea & Capitulum)",
+          "category": "articular_surface",
+          "description": "Pulley-shaped distal articular extremity: the deep medial groove (trochlea) articulates with the ulnar trochlear notch, while the wider lateral area (capitulum) articulates with the head of the radius.",
+          "attachmentsOrContents": "Articulates with radius and ulna to form the elbow (humeroradioulnar) joint.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.59,
+          "y": 0.6,
+          "px": 944,
+          "py": 660,
+          "zoomScale": 4.5,
+          "viewBox": "766 538 356 244"
+        },
+        {
+          "partId": "canis.bone.humerus.part.lateral_epicondyle",
+          "parentId": "canis.bone.humerus",
+          "parentName": "Humerus",
+          "structureType": "bone_landmark",
+          "index": 14,
+          "name": "Lateral epicondyle",
+          "latinName": "Epicondylus lateralis",
+          "category": "epicondyle",
+          "description": "Smaller caudolateral non-articular prominence on the distal humerus.",
+          "attachmentsOrContents": "Common origin of forearm extensors (common digital extensor, lateral digital extensor, ulnaris lateralis, supinator) and lateral collateral ligament of elbow.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.792,
+          "y": 0.63,
+          "px": 1267,
+          "py": 693,
+          "zoomScale": 4.5,
+          "viewBox": "1089 571 356 244"
+        },
+        {
+          "partId": "canis.bone.humerus.part.medial_epicondyle",
+          "parentId": "canis.bone.humerus",
+          "parentName": "Humerus",
+          "structureType": "bone_landmark",
+          "index": 15,
+          "name": "Medial epicondyle",
+          "latinName": "Epicondylus medialis",
+          "category": "epicondyle",
+          "description": "Large, prominent caudomedial projection on the distal humerus.",
+          "attachmentsOrContents": "Common origin of forearm flexors (pronator teres, flexor carpi radialis, flexor carpi ulnaris humeral head, superficial digital flexor, deep digital flexor humeral head) and medial collateral ligament.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.747,
+          "y": 0.66,
+          "px": 1195,
+          "py": 726,
+          "zoomScale": 4.5,
+          "viewBox": "1017 604 356 244"
+        },
+        {
+          "partId": "canis.bone.humerus.part.radial_fossa",
+          "parentId": "canis.bone.humerus",
+          "parentName": "Humerus",
+          "structureType": "bone_landmark",
+          "index": 16,
+          "name": "Radial (coronoid) fossa",
+          "latinName": "Fossa radialis",
+          "category": "fossa",
+          "description": "Shallow cranial depression immediately proximal to the humeral condyle.",
+          "attachmentsOrContents": "Receives the cranial rim of the radial head during extreme elbow flexion; communicates with olecranon fossa via supratrochlear foramen.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.829,
+          "y": 0.69,
+          "px": 1326,
+          "py": 759,
+          "zoomScale": 4.5,
+          "viewBox": "1148 637 356 244"
+        },
+        {
+          "partId": "canis.bone.humerus.part.olecranon_fossa",
+          "parentId": "canis.bone.humerus",
+          "parentName": "Humerus",
+          "structureType": "bone_landmark",
+          "index": 17,
+          "name": "Olecranon fossa",
+          "latinName": "Fossa olecrani",
+          "category": "fossa",
+          "description": "Deep caudal excavation between the medial and lateral epicondyles above the trochlea.",
+          "attachmentsOrContents": "Receives the anconeal process of the ulna during elbow extension.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.6,
+          "y": 0.72,
+          "px": 960,
+          "py": 792,
+          "zoomScale": 4.5,
+          "viewBox": "782 670 356 244"
+        },
+        {
+          "partId": "canis.bone.humerus.part.supratrochlear_foramen",
+          "parentId": "canis.bone.humerus",
+          "parentName": "Humerus",
+          "structureType": "bone_landmark",
+          "index": 18,
+          "name": "Supratrochlear foramen (Canine-specific landmark)",
+          "latinName": "Foramen supratrochleare",
+          "category": "foramen",
+          "description": "Thin-walled oval perforation through the floor of the olecranon and radial fossae (characteristic of dogs; absent in cats, which instead have a medial supracondylar foramen). No soft-tissue vessel or nerve passes through it in life (closed by synovial membrane).",
+          "attachmentsOrContents": "Allows deep seating of the ulnar anconeal process; weakens distal humerus making condylar Y/T fractures common.",
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.754,
+          "y": 0.75,
+          "px": 1206,
+          "py": 825,
+          "zoomScale": 4.5,
+          "viewBox": "1028 703 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.318,
+          "y": 0.548,
+          "zoomScale": 2.4,
+          "viewBox": "175 374 667 458"
+        },
+        {
+          "plateId": "plate-b5-scapula-humerus",
+          "x": 0.735,
+          "y": 0.495,
+          "zoomScale": 2.4,
+          "viewBox": "843 316 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Humerus",
+      "group": "Thoracic limb — Arm (brachium)",
+      "paired": true,
+      "laterality": "bilateral (left and right)",
+      "keyLandmarks": [
+        "Humeral head, neck, greater tubercle (cranial/caudal parts), lesser tubercle, and intertubercular (bicipital) groove",
+        "Deltoid tuberosity, tricipital line, teres minor tuberosity, and medial teres major tuberosity",
+        "Brachialis (musculospiral) groove and lateral supracondylar crest",
+        "Humeral condyle (medial trochlea and lateral capitulum), medial and lateral epicondyles",
+        "Radial fossa, olecranon fossa, and canine-characteristic supratrochlear foramen (no feline supracondylar foramen)"
+      ],
+      "articulations": [
+        {
+          "structureId": "canis.bone.scapula",
+          "name": "Scapula (glenoid cavity)",
+          "relation": "Shoulder (scapulohumeral) joint proximally"
+        },
+        {
+          "structureId": "canis.bone.radius",
+          "name": "Radius (head / fovea capitis)",
+          "relation": "Humeroradial part of elbow joint via humeral capitulum"
+        },
+        {
+          "structureId": "canis.bone.ulna",
+          "name": "Ulna (trochlear notch & coronoid processes)",
+          "relation": "Humeroulnar part of elbow joint via humeral trochlea"
+        }
+      ],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.318,
+          "y": 0.552,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        },
+        {
+          "diagramId": "canis.diagram.skeleton.lateral-left.v1",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.318,
+          "y": 0.552,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "reviewFlags": []
+    },
+    {
+      "id": "canis.bone.ulna",
+      "name": "Ulna",
+      "commonName": "Caudal forearm bone (forms point of the elbow)",
+      "reviewStatus": "draft_pending_veterinary_review",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Long bone",
+      "bodyRegion": "Thoracic limb — Forearm (antebrachium)",
+      "shortDefinition": "The caudal long bone of the dog's forearm (antebrachium), paired with the radius. Its prominent proximal projection, the olecranon, forms the point of the elbow, and its cranial trochlear notch cups the distal humerus; its tapering shaft extends distally to articulate with the carpus.",
+      "function": "Forms the main hinge articulation of the elbow joint for flexion and extension, provides the lever arm (olecranon) where the triceps brachii attaches to extend the elbow, and helps stabilize the forearm and wrist alongside the radius.",
+      "diagramReferences": [
+        {
+          "diagramId": "canis.diagram.skeleton.lateral-left.v1",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "historicalPlateRef": "7, 8"
+        },
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "historicalPlateRef": "7, 8"
+        }
+      ],
+      "threeDMapping": {
+        "candidateAssetId": "sketchfab:65a6c5db1c4c477aba475af5d86d59a5",
+        "presentInCandidate": true,
+        "sideInCandidate": "left",
+        "meshNodeName": null,
+        "selectionVerified": false,
+        "note": "Visually present and annotated (#3 Ulna) in the Massey University Sketchfab partial skeleton, but exact mesh node name could not be verified without logging in to download the file."
+      },
+      "pdfAddedFacts": [
+        {
+          "fact": "Olecranon receives the insertion of all four heads of triceps brachii, tensor fasciae antebrachii, and (laterally) anconeus.",
+          "pdfFilename": "media_1795145838926_5117b06a.pdf",
+          "deckTitle": "CANINE MUSCULAR SYSTEM",
+          "pdfPage": 37
+        },
+        {
+          "fact": "Proximal ulna shares the distal insertion of biceps brachii alongside the medial radial tuberosity.",
+          "pdfFilename": "media_1795145838926_5117b06a.pdf",
+          "deckTitle": "CANINE MUSCULAR SYSTEM",
+          "pdfPage": 40
+        },
+        {
+          "fact": "Ulna gives origin to the ulnar head of deep digital flexor (p. 46, 48, 54) and the carnivore-specific pronator quadratus spanning from the ulnar shaft to the radial shaft (p. 51).",
+          "pdfFilename": "media_1795145838926_5117b06a.pdf",
+          "deckTitle": "CANINE MUSCULAR SYSTEM",
+          "pdfPages": [
+            46,
+            48,
+            51,
+            54
+          ]
+        },
+        {
+          "fact": "Interosseous crest of ulna connects to the radius via the interosseous membrane of forearm (unossified membrane only in carnivores) and proximal interosseous ligament of forearm.",
+          "pdfFilename": "media_1795145838926_5117b06a.pdf",
+          "deckTitle": "CANINE MUSCULAR SYSTEM",
+          "pdfPage": 59
+        },
+        {
+          "fact": "Osteology landmarks: olecranon process/tuber (point of elbow), trochlear (semilunar) notch, anconeal process (fits into olecranon fossa during elbow extension), medial and lateral coronoid processes (medial larger than lateral), radial notch, ulnar tuberosity, interosseous border/space, articular circumference, and lateral styloid process distally. Clinical significance: Elbow dysplasia (ununited anconeal process, abnormal/fragmented medial coronoid process) and olecranon bursitis ('capped elbow' / hygroma).",
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            22,
+            25,
+            26,
+            27,
+            28,
+            29,
+            49,
+            50
+          ]
+        }
+      ],
+      "sourceDisagreements": [
+        {
+          "topic": "Abductor digiti I longus / extensor carpi obliquus ulnar origin",
+          "details": "media_1795145838926_5117b06a.pdf p. 44 text lists only the cranial surface of the radius as origin, whereas Fig. 9 on p. 50 of the same deck (and standard canine anatomy) also shows an extensive ulnar origin."
+        },
+        {
+          "topic": "Distal styloid process & olecranon wording errors in Appendicular deck",
+          "details": "media_1795150986568_74058b50.pdf p. 23 mistakenly places a medial styloid process on the ulna (contradicting p. 22 & p. 28: ulna bears the lateral styloid process, radius bears the medial styloid process); p. 26 says olecranon attaches 'extensor muscles of the forearm' (technically extensors of the elbow); p. 29 embedded marketing graphic erroneously calls the elbow a 'ball and socket' joint (contradicting p. 46: hinge/ginglymus)."
+        }
+      ],
+      "sources": [
+        {
+          "title": "WikiVet — Forelimb - Anatomy & Physiology (Ulna section)",
+          "url": "https://en.wikivet.net/Forelimb_-_Anatomy_%26_Physiology#Ulna",
+          "supports": [
+            "shortDefinition",
+            "function",
+            "bodyRegion"
+          ],
+          "accessVerified": "HTTP 200 (2026-11-20)"
+        },
+        {
+          "title": "WikiVet — Canine Forelimb - Anatomy & Physiology (Ulna section)",
+          "url": "https://en.wikivet.net/Canine_Forelimb_-_Anatomy_%26_Physiology#Ulna",
+          "supports": [
+            "shortDefinition (canine-specific shaft taper and distal carpal articulation)"
+          ],
+          "accessVerified": "HTTP 200 (2026-11-20)"
+        },
+        {
+          "title": "WikiVet — Bones - Anatomy & Physiology (Types of Bone: Long Bone)",
+          "url": "https://en.wikivet.net/Bones_-_Anatomy_%26_Physiology#Types_of_Bone",
+          "supports": [
+            "classification",
+            "function"
+          ],
+          "accessVerified": "HTTP 200 (2026-11-20)"
+        },
+        {
+          "title": "Ohio State University CVM Pressbooks — Complete Skeleton of Male Dog (Slide 16: Ulna) & Canine Thoracic Limb – Osteology",
+          "url": "https://ohiostate.pressbooks.pub/osucvmh5p/chapter/gross-anatomy-i_complete-skeleton-of-male-dog/",
+          "supports": [
+            "skeletonDivision",
+            "bodyRegion"
+          ],
+          "accessVerified": "Browser HTTP 200 (2026-11-20); All Rights Reserved; slide lists '(No Definition Provided)'"
+        }
+      ],
+      "gapsPendingReview": [
+        "Confirm student-level wording and verify that marker pin (x=0.357, y=0.635 on left lateral view) clearly distinguishes the ulna from the adjacent cranial radius on small mobile screens."
+      ],
+      "millerBoneCount": "2 (1 per thoracic limb — Left & Right Ulna)",
+      "primaryPlateId": "plate-b6-radius-ulna-manus",
+      "specificParts": [
+        {
+          "partId": "canis.bone.ulna.part.olecranon_tuber",
+          "parentId": "canis.bone.ulna",
+          "parentName": "Ulna",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Olecranon & Olecranon tuber",
+          "latinName": "Olecranon & Tuber olecrani",
+          "category": "process",
+          "description": "Massive proximal lever projection forming the point of the elbow; its free end (olecranon tuber) is grooved cranially and rounded caudally.",
+          "attachmentsOrContents": "Insertion of triceps brachii (all 4 heads), tensor fasciae antebrachii, and anconeus; origin of ulnar head of flexor carpi ulnaris.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.342,
+          "y": 0.33,
+          "px": 547,
+          "py": 363,
+          "zoomScale": 4.5,
+          "viewBox": "369 241 356 244"
+        },
+        {
+          "partId": "canis.bone.ulna.part.anconeal_process",
+          "parentId": "canis.bone.ulna",
+          "parentName": "Ulna",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Anconeal process",
+          "latinName": "Processus anconeus",
+          "category": "process",
+          "description": "Sharp, beak-like cranial projection overhanging the proximal end of the trochlear notch.",
+          "attachmentsOrContents": "Fits into the olecranon fossa of the humerus during elbow extension (failure to fuse causes Ununited Anconeal Process [UAP]).",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.48,
+          "y": 0.362,
+          "px": 768,
+          "py": 398,
+          "zoomScale": 4.5,
+          "viewBox": "590 276 356 244"
+        },
+        {
+          "partId": "canis.bone.ulna.part.trochlear_notch",
+          "parentId": "canis.bone.ulna",
+          "parentName": "Ulna",
+          "structureType": "bone_landmark",
+          "index": 3,
+          "name": "Trochlear (semilunar) notch",
+          "latinName": "Incisura trochlearis",
+          "category": "notch_groove",
+          "description": "Deep, smooth, half-moon-shaped cranial articular concavity between the anconeal and coronoid processes.",
+          "attachmentsOrContents": "Clasps the humeral trochlea to form the primary hinge of the elbow joint.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.356,
+          "y": 0.394,
+          "px": 570,
+          "py": 433,
+          "zoomScale": 4.5,
+          "viewBox": "392 311 356 244"
+        },
+        {
+          "partId": "canis.bone.ulna.part.medial_coronoid_process",
+          "parentId": "canis.bone.ulna",
+          "parentName": "Ulna",
+          "structureType": "bone_landmark",
+          "index": 4,
+          "name": "Medial coronoid process",
+          "latinName": "Processus coronoideus medialis",
+          "category": "process",
+          "description": "Larger, projecting medial lip at the distal end of the trochlear notch.",
+          "attachmentsOrContents": "Bears weight against the medial humeral condyle (site of Fragmented Medial Coronoid Process [FMCP] in canine elbow dysplasia).",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.379,
+          "y": 0.427,
+          "px": 606,
+          "py": 470,
+          "zoomScale": 4.5,
+          "viewBox": "428 348 356 244"
+        },
+        {
+          "partId": "canis.bone.ulna.part.lateral_coronoid_process",
+          "parentId": "canis.bone.ulna",
+          "parentName": "Ulna",
+          "structureType": "bone_landmark",
+          "index": 5,
+          "name": "Lateral coronoid process",
+          "latinName": "Processus coronoideus lateralis",
+          "category": "process",
+          "description": "Smaller lateral lip flanking the radial notch distally.",
+          "attachmentsOrContents": "Articulates with lateral humeral condyle and radial head.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.316,
+          "y": 0.459,
+          "px": 506,
+          "py": 505,
+          "zoomScale": 4.5,
+          "viewBox": "328 383 356 244"
+        },
+        {
+          "partId": "canis.bone.ulna.part.radial_notch",
+          "parentId": "canis.bone.ulna",
+          "parentName": "Ulna",
+          "structureType": "bone_landmark",
+          "index": 6,
+          "name": "Radial notch",
+          "latinName": "Incisura radialis",
+          "category": "notch_groove",
+          "description": "Transversely concave articular facet between the medial and lateral coronoid processes on the craniolateral ulna.",
+          "attachmentsOrContents": "Receives the articular circumference of the head of the radius (proximal radioulnar joint).",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.469,
+          "y": 0.491,
+          "px": 750,
+          "py": 540,
+          "zoomScale": 4.5,
+          "viewBox": "572 418 356 244"
+        },
+        {
+          "partId": "canis.bone.ulna.part.ulnar_tuberosity",
+          "parentId": "canis.bone.ulna",
+          "parentName": "Ulna",
+          "structureType": "bone_landmark",
+          "index": 7,
+          "name": "Ulnar tuberosity",
+          "latinName": "Tuberositas ulnae",
+          "category": "tuberosity",
+          "description": "Rough elongated area on the craniomedial surface just distal to the medial coronoid process.",
+          "attachmentsOrContents": "Insertion of the ulnar slips of biceps brachii and brachialis tendons.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.379,
+          "y": 0.523,
+          "px": 606,
+          "py": 575,
+          "zoomScale": 4.5,
+          "viewBox": "428 453 356 244"
+        },
+        {
+          "partId": "canis.bone.ulna.part.body_interosseous_crest",
+          "parentId": "canis.bone.ulna",
+          "parentName": "Ulna",
+          "structureType": "bone_landmark",
+          "index": 8,
+          "name": "Body (Shaft) & Interosseous crest",
+          "latinName": "Corpus ulnae & Crista interossea",
+          "category": "spine_crest",
+          "description": "Three-sided proximal shaft tapering distally and crossing from caudomedial to distolateral behind the radius; bears a rough vascular interosseous crest.",
+          "attachmentsOrContents": "Attachment of strong proximal interosseous ligament & interosseous membrane; origin of abductor digiti I longus, ulnar head of deep digital flexor, and pronator quadratus.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.395,
+          "y": 0.556,
+          "px": 632,
+          "py": 612,
+          "zoomScale": 4.5,
+          "viewBox": "454 490 356 244"
+        },
+        {
+          "partId": "canis.bone.ulna.part.head_articular_circumference_ulna",
+          "parentId": "canis.bone.ulna",
+          "parentName": "Ulna",
+          "structureType": "bone_landmark",
+          "index": 9,
+          "name": "Head of ulna & Articular circumference",
+          "latinName": "Caput ulnae & Circumferentia articularis",
+          "category": "articular_surface",
+          "description": "Distal extremity bearing a convex craniomedial articular facet just above the styloid tip.",
+          "attachmentsOrContents": "Articulates with the ulnar notch of the distal radius.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.297,
+          "y": 0.588,
+          "px": 475,
+          "py": 647,
+          "zoomScale": 4.5,
+          "viewBox": "297 525 356 244"
+        },
+        {
+          "partId": "canis.bone.ulna.part.lateral_styloid_process",
+          "parentId": "canis.bone.ulna",
+          "parentName": "Ulna",
+          "structureType": "bone_landmark",
+          "index": 10,
+          "name": "Lateral styloid process",
+          "latinName": "Processus styloideus lateralis",
+          "category": "process",
+          "description": "Pointed distal projection of the ulna extending to the lateral aspect of the carpus.",
+          "attachmentsOrContents": "Articulates distally with the ulnar carpal and accessory carpal bones; anchors lateral (ulnar) collateral ligament of carpus.",
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.448,
+          "y": 0.62,
+          "px": 717,
+          "py": 682,
+          "zoomScale": 4.5,
+          "viewBox": "539 560 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.354,
+          "y": 0.642,
+          "zoomScale": 2.4,
+          "viewBox": "233 477 667 458"
+        },
+        {
+          "plateId": "plate-b6-radius-ulna-manus",
+          "x": 0.385,
+          "y": 0.475,
+          "zoomScale": 2.4,
+          "viewBox": "283 294 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Ulna",
+      "group": "Thoracic limb — Forearm (antebrachium)",
+      "paired": true,
+      "laterality": "bilateral (left and right)",
+      "keyLandmarks": [
+        "Olecranon and olecranon tuber (point of the elbow)",
+        "Anconeal process and trochlear (semilunar) notch",
+        "Medial and lateral coronoid processes (medial larger) and radial notch",
+        "Ulnar tuberosity and interosseous crest",
+        "Distal head of ulna (articular circumference) and lateral styloid process"
+      ],
+      "articulations": [
+        {
+          "structureId": "canis.bone.humerus",
+          "name": "Humerus (trochlea & olecranon fossa)",
+          "relation": "Humeroulnar hinge of the elbow joint"
+        },
+        {
+          "structureId": "canis.bone.radius",
+          "name": "Radius (head proximally; ulnar notch distally)",
+          "relation": "Proximal and distal radioulnar joints + interosseous ligament/membrane"
+        },
+        {
+          "structureId": "canis.bone.ulnar_carpal",
+          "name": "Ulnar carpal bone",
+          "relation": "Antebrachiocarpal joint via lateral styloid process"
+        },
+        {
+          "structureId": "canis.bone.accessory_carpal",
+          "name": "Accessory carpal bone",
+          "relation": "Antebrachiocarpal joint via lateral styloid process"
+        }
+      ],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.forepaw.carpus.lateral.v1",
+          "diagramFile": "content/diagrams/canine-forepaw-carpus-bones-lateral.json",
+          "viewingAngle": "External (dorsolateral) view",
+          "side": "left (external/lateral)",
+          "x": 0.34,
+          "y": 0.145,
+          "historicalPlateRef": null,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        },
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.357,
+          "y": 0.635,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        },
+        {
+          "diagramId": "canis.diagram.skeleton.lateral-left.v1",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.357,
+          "y": 0.635,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "reviewFlags": []
+    },
+    {
+      "id": "canis.bone.femur",
+      "name": "Femur",
+      "commonName": "Thigh bone",
+      "reviewStatus": "draft_pending_veterinary_review",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Long bone",
+      "bodyRegion": "Pelvic limb — Thigh (femoral region)",
+      "shortDefinition": "The heavy, strongest long bone of the dog's upper hindlimb (thigh). Its rounded proximal head fits into the pelvis (acetabulum) to form the hip joint, and its distal condyles and trochlea articulate with the tibia and patella to form the stifle (knee) joint.",
+      "function": "Links the hindlimb directly to the pelvis, supports body weight, acts as a powerful lever for hindlimb propulsion during walking, running, and jumping, and anchors major gluteal, hip, and thigh muscles.",
+      "diagramReferences": [
+        {
+          "diagramId": "canis.diagram.skeleton.lateral-left.v1",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "historicalPlateRef": "18"
+        },
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "historicalPlateRef": "18"
+        }
+      ],
+      "threeDMapping": {
+        "candidateAssetId": "sketchfab:65a6c5db1c4c477aba475af5d86d59a5",
+        "presentInCandidate": true,
+        "sideInCandidate": "left",
+        "meshNodeName": null,
+        "selectionVerified": false,
+        "note": "Visually present and annotated (#6 Femur) in the Massey University Sketchfab partial skeleton, but exact mesh node name could not be verified without logging in to download the file."
+      },
+      "pdfAddedFacts": [
+        {
+          "fact": "Lesser trochanter receives the insertion of iliopsoas (psoas major + iliacus).",
+          "pdfFilename": "media_1795145838926_5117b06a.pdf",
+          "deckTitle": "CANINE MUSCULAR SYSTEM",
+          "pdfPages": [
+            61,
+            62
+          ]
+        },
+        {
+          "fact": "Gluteal insertions on femur: superficial gluteal on third trochanter (p. 65); middle gluteal (p. 65) and deep gluteal (p. 66) on greater trochanter.",
+          "pdfFilename": "media_1795145838926_5117b06a.pdf",
+          "deckTitle": "CANINE MUSCULAR SYSTEM",
+          "pdfPages": [
+            65,
+            66
+          ]
+        },
+        {
+          "fact": "Trochanteric fossa receives internal obturator, external obturator, and gemelli (p. 71); femoral shaft near trochanteric fossa receives quadratus femoris (p. 72).",
+          "pdfFilename": "media_1795145838926_5117b06a.pdf",
+          "deckTitle": "CANINE MUSCULAR SYSTEM",
+          "pdfPages": [
+            71,
+            72
+          ]
+        },
+        {
+          "fact": "Medial femur receives pectineus; distal 2/3 of medial rough line receives adductor (p. 74); cranial/lateral/medial surfaces are covered by the 4-headed quadriceps femoris (p. 78); one belly of semimembranosus inserts distally on the femur (p. 80).",
+          "pdfFilename": "media_1795145838926_5117b06a.pdf",
+          "deckTitle": "CANINE MUSCULAR SYSTEM",
+          "pdfPages": [
+            74,
+            78,
+            80
+          ]
+        },
+        {
+          "fact": "Distal femoral origins: extensor fossa gives origin to long digital extensor (p. 81); distocaudal femur gives origin to gastrocnemius and superficial digital flexor (p. 83); lateral condyle gives origin to popliteus (p. 84).",
+          "pdfFilename": "media_1795145838926_5117b06a.pdf",
+          "deckTitle": "CANINE MUSCULAR SYSTEM",
+          "pdfPages": [
+            81,
+            83,
+            84
+          ]
+        },
+        {
+          "fact": "Osteology landmarks: head with fovea capitis (attachment of round ligament of femoral head), neck, greater/lesser/third trochanters, trochanteric fossa, intertrochanteric crest, caudal shaft medial & lateral lips, femoral trochlea (patellar surface), medial & lateral condyles separated by intercondylar fossa, medial & lateral epicondyles, extensor fossa (long digital extensor origin), popliteal surface, and paired fabellae (gastrocnemius sesamoids). Clinical significance: mid-shaft fractures exhibit caudal displacement of the distal fragment due to gastrocnemius pull; popliteal sesamoid must not be mistaken for a chip fracture on radiographs.",
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            62,
+            63,
+            64,
+            65
+          ]
+        }
+      ],
+      "sourceDisagreements": [],
+      "sources": [
+        {
+          "title": "WikiVet — Hindlimb - Anatomy & Physiology (Femur section)",
+          "url": "https://en.wikivet.net/Hindlimb_-_Anatomy_%26_Physiology#Femur",
+          "supports": [
+            "classification",
+            "shortDefinition",
+            "function",
+            "bodyRegion"
+          ],
+          "accessVerified": "HTTP 200 (2026-11-20)"
+        },
+        {
+          "title": "WikiVet — Canine Hindlimb - Anatomy & Physiology (Pelvic Girdle and Hip / Canine Bone Specifics)",
+          "url": "https://en.wikivet.net/Canine_Hindlimb_-_Anatomy_%26_Physiology",
+          "supports": [
+            "shortDefinition (canine hip articulation and femoral head/neck)"
+          ],
+          "accessVerified": "HTTP 200 (2026-11-20)"
+        },
+        {
+          "title": "University of Calgary Faculty of Veterinary Medicine — Anatomy: Dogs & Cats",
+          "url": "https://vet.ucalgary.ca/community/learning-animal-health/anatomy/dogs-cats",
+          "supports": [
+            "skeletonDivision",
+            "function (pelvic girdle bony linkage via femur and pelvis)"
+          ],
+          "accessVerified": "HTTP 200 (2026-11-20)"
+        },
+        {
+          "title": "Ohio State University CVM Pressbooks — Complete Skeleton of Male Dog (Slide 21: Femur)",
+          "url": "https://ohiostate.pressbooks.pub/osucvmh5p/chapter/gross-anatomy-i_complete-skeleton-of-male-dog/",
+          "supports": [
+            "skeletonDivision",
+            "bodyRegion"
+          ],
+          "accessVerified": "Browser HTTP 200 (2026-11-20); All Rights Reserved; slide lists '(No Definition Provided)'; note: OSU 'Pelvic Limb Osteology' chapter has no femur section."
+        }
+      ],
+      "gapsPendingReview": [
+        "Confirm student-level wording, muscle-attachment summary, and marker pin placement (x=0.730, y=0.465 on left lateral view) with a veterinary reviewer."
+      ],
+      "millerBoneCount": "2 (1 per pelvic limb — Left & Right Femur, heaviest long bone of the body)",
+      "primaryPlateId": "plate-b7-pelvis-femur",
+      "specificParts": [
+        {
+          "partId": "canis.bone.femur.part.head_of_femur",
+          "parentId": "canis.bone.femur",
+          "parentName": "Femur",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Head of femur",
+          "latinName": "Caput ossis femoris",
+          "category": "articular_surface",
+          "description": "Nearly hemispherical, medially directed proximal articular head fitting deeply into the acetabulum.",
+          "attachmentsOrContents": "Forms the ball of the coxofemoral (hip) ball-and-socket joint.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.66,
+          "y": 0.23,
+          "px": 1056,
+          "py": 253,
+          "zoomScale": 4.5,
+          "viewBox": "878 131 356 244"
+        },
+        {
+          "partId": "canis.bone.femur.part.fovea_capitis_femoris",
+          "parentId": "canis.bone.femur",
+          "parentName": "Femur",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Fovea capitis (Pit of femoral head)",
+          "latinName": "Fovea capitis",
+          "category": "fossa",
+          "description": "Small, non-articular wedge-shaped depression on the medial side of the femoral head.",
+          "attachmentsOrContents": "Insertion of the ligament of the head of the femur (round ligament / ligamentum capitis ossis femoris).",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.869,
+          "y": 0.264,
+          "px": 1390,
+          "py": 290,
+          "zoomScale": 4.5,
+          "viewBox": "1212 168 356 244"
+        },
+        {
+          "partId": "canis.bone.femur.part.neck_of_femur",
+          "parentId": "canis.bone.femur",
+          "parentName": "Femur",
+          "structureType": "bone_landmark",
+          "index": 3,
+          "name": "Neck of femur",
+          "latinName": "Collum ossis femoris",
+          "category": "surface",
+          "description": "Well-defined constricted cylinder supporting the head at an angle to the long axis of the shaft.",
+          "attachmentsOrContents": "Encircled by the hip joint capsule; insertion of articularis coxae.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.68,
+          "y": 0.298,
+          "px": 1088,
+          "py": 328,
+          "zoomScale": 4.5,
+          "viewBox": "910 206 356 244"
+        },
+        {
+          "partId": "canis.bone.femur.part.greater_trochanter",
+          "parentId": "canis.bone.femur",
+          "parentName": "Femur",
+          "structureType": "bone_landmark",
+          "index": 4,
+          "name": "Greater trochanter",
+          "latinName": "Trochanter major",
+          "category": "trochanter",
+          "description": "Large lateral projection opposite the femoral head (slightly lower than the summit of the head in dogs).",
+          "attachmentsOrContents": "Insertion of middle gluteal (Gluteus medius), deep gluteal (Gluteus profundus), and piriformis; origin of vastus lateralis.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.716,
+          "y": 0.332,
+          "px": 1146,
+          "py": 365,
+          "zoomScale": 4.5,
+          "viewBox": "968 243 356 244"
+        },
+        {
+          "partId": "canis.bone.femur.part.trochanteric_fossa",
+          "parentId": "canis.bone.femur",
+          "parentName": "Femur",
+          "structureType": "bone_landmark",
+          "index": 5,
+          "name": "Trochanteric fossa",
+          "latinName": "Fossa trochanterica",
+          "category": "fossa",
+          "description": "Deep caudomedial pit excavated into the base of the greater trochanter.",
+          "attachmentsOrContents": "Insertion of the tendons of internal obturator, external obturator, and gemelli.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.62,
+          "y": 0.366,
+          "px": 992,
+          "py": 403,
+          "zoomScale": 4.5,
+          "viewBox": "814 281 356 244"
+        },
+        {
+          "partId": "canis.bone.femur.part.intertrochanteric_crest",
+          "parentId": "canis.bone.femur",
+          "parentName": "Femur",
+          "structureType": "bone_landmark",
+          "index": 6,
+          "name": "Intertrochanteric crest",
+          "latinName": "Crista intertrochanterica",
+          "category": "spine_crest",
+          "description": "Thick oblique caudal ridge connecting the greater trochanter to the lesser trochanter and bounding the trochanteric fossa laterally.",
+          "attachmentsOrContents": "Insertion of quadratus femoris right below the crest.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.854,
+          "y": 0.4,
+          "px": 1366,
+          "py": 440,
+          "zoomScale": 4.5,
+          "viewBox": "1188 318 356 244"
+        },
+        {
+          "partId": "canis.bone.femur.part.lesser_trochanter",
+          "parentId": "canis.bone.femur",
+          "parentName": "Femur",
+          "structureType": "bone_landmark",
+          "index": 7,
+          "name": "Lesser trochanter",
+          "latinName": "Trochanter minor",
+          "category": "trochanter",
+          "description": "Blunt, pyramidal projection on the proximomedial caudal surface distal to the femoral neck.",
+          "attachmentsOrContents": "Insertion of iliopsoas (conjoined psoas major and iliacus).",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.716,
+          "y": 0.434,
+          "px": 1146,
+          "py": 477,
+          "zoomScale": 4.5,
+          "viewBox": "968 355 356 244"
+        },
+        {
+          "partId": "canis.bone.femur.part.third_trochanter",
+          "parentId": "canis.bone.femur",
+          "parentName": "Femur",
+          "structureType": "bone_landmark",
+          "index": 8,
+          "name": "Third trochanter",
+          "latinName": "Trochanter tertius",
+          "category": "trochanter",
+          "description": "Low, roughened lateral ridge or tuberosity just distal to the greater trochanter on the proximal lateral shaft.",
+          "attachmentsOrContents": "Insertion of superficial gluteal (Gluteus superficialis).",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.741,
+          "y": 0.468,
+          "px": 1186,
+          "py": 515,
+          "zoomScale": 4.5,
+          "viewBox": "1008 393 356 244"
+        },
+        {
+          "partId": "canis.bone.femur.part.body_facies_aspera",
+          "parentId": "canis.bone.femur",
+          "parentName": "Femur",
+          "structureType": "bone_landmark",
+          "index": 9,
+          "name": "Body (Shaft) & Facies aspera (Medial & Lateral lips)",
+          "latinName": "Corpus ossis femoris & Facies aspera (Labium mediale et laterale)",
+          "category": "spine_crest",
+          "description": "Slightly cranially bowed cylindrical shaft; its flattened caudal face (facies aspera) is bounded by diverging medial and lateral lips.",
+          "attachmentsOrContents": "Cranial/lateral/medial surfaces: origin of vastus intermedius, vastus lateralis, vastus medialis; Facies aspera & lips: insertion of adductor magnus et brevis, pectineus, and fascia lata.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.591,
+          "y": 0.502,
+          "px": 946,
+          "py": 552,
+          "zoomScale": 4.5,
+          "viewBox": "768 430 356 244"
+        },
+        {
+          "partId": "canis.bone.femur.part.popliteal_surface_supracondylar_tuberosities",
+          "parentId": "canis.bone.femur",
+          "parentName": "Femur",
+          "structureType": "bone_landmark",
+          "index": 10,
+          "name": "Popliteal surface & Medial/Lateral supracondylar tuberosities",
+          "latinName": "Facies poplitea & Tuberositates supracondylares",
+          "category": "tuberosity",
+          "description": "Triangular distal caudal flat surface above the condyles, flanked by rough medial and lateral supracondylar tuberosities.",
+          "attachmentsOrContents": "Lateral supracondylar tuberosity: origin of lateral head of gastrocnemius AND superficial digital flexor; Medial supracondylar tuberosity: origin of medial head of gastrocnemius; medial distal lip/tuberosity: insertion of cranial belly of semimembranosus.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.822,
+          "y": 0.536,
+          "px": 1315,
+          "py": 590,
+          "zoomScale": 4.5,
+          "viewBox": "1137 468 356 244"
+        },
+        {
+          "partId": "canis.bone.femur.part.femoral_trochlea",
+          "parentId": "canis.bone.femur",
+          "parentName": "Femur",
+          "structureType": "bone_landmark",
+          "index": 11,
+          "name": "Femoral trochlea (Medial & Lateral trochlear ridges)",
+          "latinName": "Trochlea ossis femoris",
+          "category": "articular_surface",
+          "description": "Smooth, deep cranial articular pulley groove bounded by two nearly symmetrical sagittal ridges (in dogs, the medial ridge is slightly thicker).",
+          "attachmentsOrContents": "Articulates with the patella (femoropatellar joint; shallow grooves predispose small breeds to medial patellar luxation).",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.736,
+          "y": 0.57,
+          "px": 1178,
+          "py": 627,
+          "zoomScale": 4.5,
+          "viewBox": "1000 505 356 244"
+        },
+        {
+          "partId": "canis.bone.femur.part.medial_lateral_condyles_femur",
+          "parentId": "canis.bone.femur",
+          "parentName": "Femur",
+          "structureType": "bone_landmark",
+          "index": 12,
+          "name": "Medial & Lateral femoral condyles",
+          "latinName": "Condylus medialis et lateralis",
+          "category": "articular_surface",
+          "description": "Two large, strongly convex caudodistal rollers projecting backward and downward.",
+          "attachmentsOrContents": "Articulate with the tibial condyles via the medial and lateral fibrocartilaginous menisci (femorotibial joint).",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.778,
+          "y": 0.604,
+          "px": 1245,
+          "py": 664,
+          "zoomScale": 4.5,
+          "viewBox": "1067 542 356 244"
+        },
+        {
+          "partId": "canis.bone.femur.part.fabellar_facets",
+          "parentId": "canis.bone.femur",
+          "parentName": "Femur",
+          "structureType": "bone_landmark",
+          "index": 13,
+          "name": "Articular facets for Lateral & Medial Fabellae",
+          "latinName": "Facies articulares sesamoideae",
+          "category": "articular_surface",
+          "description": "Small smooth dorsal facets on the proximal caudal slopes of the medial and lateral femoral condyles.",
+          "attachmentsOrContents": "Articulate directly with the medial and lateral fabellae (sesamoid bones in the heads of gastrocnemius).",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.58,
+          "y": 0.638,
+          "px": 928,
+          "py": 702,
+          "zoomScale": 4.5,
+          "viewBox": "750 580 356 244"
+        },
+        {
+          "partId": "canis.bone.femur.part.intercondylar_fossa",
+          "parentId": "canis.bone.femur",
+          "parentName": "Femur",
+          "structureType": "bone_landmark",
+          "index": 14,
+          "name": "Intercondylar fossa",
+          "latinName": "Fossa intercondylaris",
+          "category": "fossa",
+          "description": "Deep, wide notch separating the medial and lateral femoral condyles caudally.",
+          "attachmentsOrContents": "Intracapsular attachment of the Cranial cruciate ligament (caudomedial aspect of lateral condyle), Caudal cruciate ligament (lateral aspect of medial condyle), and meniscofemoral ligament.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.782,
+          "y": 0.672,
+          "px": 1251,
+          "py": 739,
+          "zoomScale": 4.5,
+          "viewBox": "1073 617 356 244"
+        },
+        {
+          "partId": "canis.bone.femur.part.medial_lateral_epicondyles_femur",
+          "parentId": "canis.bone.femur",
+          "parentName": "Femur",
+          "structureType": "bone_landmark",
+          "index": 15,
+          "name": "Medial & Lateral femoral epicondyles",
+          "latinName": "Epicondylus medialis et lateralis",
+          "category": "epicondyle",
+          "description": "Rough non-articular prominences on the abaxial sides of the medial and lateral condyles.",
+          "attachmentsOrContents": "Attachment of the medial and lateral collateral ligaments of the stifle and femorofabellar ligaments.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.737,
+          "y": 0.706,
+          "px": 1179,
+          "py": 777,
+          "zoomScale": 4.5,
+          "viewBox": "1001 655 356 244"
+        },
+        {
+          "partId": "canis.bone.femur.part.extensor_fossa_popliteal_fossa",
+          "parentId": "canis.bone.femur",
+          "parentName": "Femur",
+          "structureType": "bone_landmark",
+          "index": 16,
+          "name": "Extensor fossa & Popliteal fossa",
+          "latinName": "Fossa extensoria & Fossa m. poplitei",
+          "category": "fossa",
+          "description": "Two small pits on the lateral femoral condyle: the extensor fossa sits at the junction of the lateral condyle and lateral trochlear ridge; the popliteal fossa sits just caudal to it on the lateral epicondyle.",
+          "attachmentsOrContents": "Extensor fossa: intra-articular origin of the tendon of long digital extensor (Extensor digitorum longus); Popliteal fossa: origin of the tendon of popliteus.",
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.819,
+          "y": 0.74,
+          "px": 1310,
+          "py": 814,
+          "zoomScale": 4.5,
+          "viewBox": "1132 692 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.732,
+          "y": 0.495,
+          "zoomScale": 2.4,
+          "viewBox": "838 316 667 458"
+        },
+        {
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.725,
+          "y": 0.485,
+          "zoomScale": 2.4,
+          "viewBox": "827 305 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Os femoris",
+      "group": "Pelvic limb — Thigh (femoral region)",
+      "paired": true,
+      "laterality": "bilateral (left and right)",
+      "keyLandmarks": [
+        "Femoral head with fovea capitis (ligament of femoral head) and femoral neck",
+        "Greater trochanter, trochanteric fossa, intertrochanteric crest, lesser trochanter, and low third trochanter",
+        "Body (shaft) with caudal facies aspera (medial and lateral lips) and popliteal surface",
+        "Medial and lateral supracondylar tuberosities",
+        "Femoral trochlea, medial and lateral condyles, intercondylar fossa, fabellar facets, medial/lateral epicondyles, extensor fossa, and popliteal fossa"
+      ],
+      "articulations": [
+        {
+          "structureId": "canis.bone.os_coxae",
+          "name": "Os coxae (acetabulum)",
+          "relation": "Coxofemoral (hip) ball-and-socket joint proximally"
+        },
+        {
+          "structureId": "canis.bone.patella",
+          "name": "Patella",
+          "relation": "Femoropatellar joint via cranial femoral trochlea"
+        },
+        {
+          "structureId": "canis.bone.tibia",
+          "name": "Tibia (medial & lateral condyles via menisci)",
+          "relation": "Femorotibial joint of the stifle"
+        },
+        {
+          "structureId": "canis.bone.fabellae",
+          "name": "Lateral & medial fabellae",
+          "relation": "Sesamoid facets on caudodorsal femoral condyles"
+        }
+      ],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.73,
+          "y": 0.465,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        },
+        {
+          "diagramId": "canis.diagram.skeleton.lateral-left.v1",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.73,
+          "y": 0.465,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "reviewFlags": [
+        "ANATOMICAL CORRECTION APPLIED: Corrected femoral distal medial insertion from \"caudal belly\" to \"cranial belly\" of semimembranosus (caudal belly inserts on the medial condyle of the tibia)."
+      ]
+    },
+    {
+      "id": "canis.bone.tibia",
+      "name": "Tibia",
+      "commonName": "Shin bone",
+      "reviewStatus": "draft_pending_veterinary_review",
+      "skeletonDivision": "Appendicular skeleton",
+      "classification": "Long bone",
+      "bodyRegion": "Pelvic limb — Leg (crus)",
+      "shortDefinition": "The large, main weight-bearing long bone of the dog's lower hindlimb (crus), lying cranial and medial to the slender fibula. It has a prominent palpable cranial ridge (tibial tuberosity/crest) near the stifle and articulates proximally with the femur and distally with the talus at the tarsal (hock) joint.",
+      "function": "Bears most of the weight transmitted down the lower hindlimb, participates in both the stifle and hock joints, and provides attachment for the patellar ligament and hindlimb muscles that extend the stifle and move the paw.",
+      "diagramReferences": [
+        {
+          "diagramId": "canis.diagram.skeleton.lateral-left.v1",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "historicalPlateRef": "21"
+        },
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "historicalPlateRef": "21"
+        }
+      ],
+      "threeDMapping": {
+        "candidateAssetId": "sketchfab:65a6c5db1c4c477aba475af5d86d59a5",
+        "presentInCandidate": true,
+        "sideInCandidate": "left",
+        "meshNodeName": null,
+        "selectionVerified": false,
+        "note": "Visually present and annotated (#7 Tibia) in the Massey University Sketchfab partial skeleton, but exact mesh node name could not be verified without logging in to download the file."
+      },
+      "pdfAddedFacts": [
+        {
+          "fact": "Medial/cranial tibia receives insertions of gracilis (p. 74), biceps femoris, semitendinosus, and one belly of semimembranosus (p. 80).",
+          "pdfFilename": "media_1795145838926_5117b06a.pdf",
+          "deckTitle": "CANINE MUSCULAR SYSTEM",
+          "pdfPages": [
+            74,
+            80
+          ]
+        },
+        {
+          "fact": "Tibial crest and tuberosity give origin to cranial tibial; lateral distal 2/3 of tibia (with fibula) gives origin to peroneus brevis.",
+          "pdfFilename": "media_1795145838926_5117b06a.pdf",
+          "deckTitle": "CANINE MUSCULAR SYSTEM",
+          "pdfPage": 81
+        },
+        {
+          "fact": "Caudal surface of tibia (with fibula) gives origin to deep digital flexor (p. 83); proximal third of caudal surface receives insertion of popliteus (p. 84).",
+          "pdfFilename": "media_1795145838926_5117b06a.pdf",
+          "deckTitle": "CANINE MUSCULAR SYSTEM",
+          "pdfPages": [
+            83,
+            84
+          ]
+        },
+        {
+          "fact": "Osteology landmarks: medial and lateral tibial condyles (articulating with femoral condyles and menisci), intercondylar eminence, extensor groove, popliteal notch, prominent cranial tibial tuberosity (patellar ligament & muscle attachment), cranial border, interosseous space (with fibula), distal cochlea (two grooves separated by a ridge articulating with talar trochlea), and medial malleolus.",
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            66,
+            67
+          ]
+        }
+      ],
+      "sourceDisagreements": [],
+      "sources": [
+        {
+          "title": "WikiVet — Hindlimb - Anatomy & Physiology (Tibia section)",
+          "url": "https://en.wikivet.net/Hindlimb_-_Anatomy_%26_Physiology#Tibia",
+          "supports": [
+            "shortDefinition",
+            "function",
+            "bodyRegion"
+          ],
+          "accessVerified": "HTTP 200 (2026-11-20)"
+        },
+        {
+          "title": "WikiVet — Canine Hindlimb - Anatomy & Physiology (Proximal Hindlimb including Stifle and Tarsus)",
+          "url": "https://en.wikivet.net/Canine_Hindlimb_-_Anatomy_%26_Physiology",
+          "supports": [
+            "shortDefinition",
+            "function (canine tibia/fibula relationship and weight-bearing role)"
+          ],
+          "accessVerified": "HTTP 200 (2026-11-20)"
+        },
+        {
+          "title": "WikiVet — Bones - Anatomy & Physiology (Types of Bone: Long Bone)",
+          "url": "https://en.wikivet.net/Bones_-_Anatomy_%26_Physiology#Types_of_Bone",
+          "supports": [
+            "classification",
+            "function"
+          ],
+          "accessVerified": "HTTP 200 (2026-11-20)"
+        },
+        {
+          "title": "Ohio State University CVM Pressbooks — Complete Skeleton of Male Dog (Slide 23: Tibia)",
+          "url": "https://ohiostate.pressbooks.pub/osucvmh5p/chapter/gross-anatomy-i_complete-skeleton-of-male-dog/",
+          "supports": [
+            "skeletonDivision",
+            "bodyRegion"
+          ],
+          "accessVerified": "Browser HTTP 200 (2026-11-20); All Rights Reserved; slide lists '(No Definition Provided)'; note: OSU 'Pelvic Limb Osteology' chapter has no tibia section."
+        }
+      ],
+      "gapsPendingReview": [
+        "Confirm student-level wording, muscle-attachment summary, and verify that marker pin (x=0.790, y=0.655 on left lateral view) clearly distinguishes the tibia from the thin caudal fibula (23) with a veterinary reviewer."
+      ],
+      "millerBoneCount": "2 (1 per pelvic limb — Left & Right Tibia, main weight-bearing bone of crus)",
+      "primaryPlateId": "plate-b8-tibia-fibula-pes",
+      "specificParts": [
+        {
+          "partId": "canis.bone.tibia.part.medial_lateral_tibial_condyles",
+          "parentId": "canis.bone.tibia",
+          "parentName": "Tibia",
+          "structureType": "bone_landmark",
+          "index": 1,
+          "name": "Medial & Lateral tibial condyles (+ Fibular facet)",
+          "latinName": "Condylus medialis et lateralis tibiae",
+          "category": "articular_surface",
+          "description": "Broad, three-sided proximal articular plateau divided into medial (oval) and lateral (circular) condyles; the caudolateral aspect of the lateral condyle bears a facet for the head of the fibula.",
+          "attachmentsOrContents": "Articulate with femoral condyles and medial/lateral menisci.",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.152,
+          "y": 0.34,
+          "px": 243,
+          "py": 374,
+          "zoomScale": 4.5,
+          "viewBox": "65 252 356 244"
+        },
+        {
+          "partId": "canis.bone.tibia.part.intercondylar_eminence_areas",
+          "parentId": "canis.bone.tibia",
+          "parentName": "Tibia",
+          "structureType": "bone_landmark",
+          "index": 2,
+          "name": "Intercondylar eminence (Spine) & Cranial/Central/Caudal intercondylar areas",
+          "latinName": "Eminentia intercondylaris & Areae intercondylares",
+          "category": "tubercle",
+          "description": "Sagittal ridge between the condyles divided into medial and lateral intercondylar tubercles, with three small depressions cranial and caudal to it.",
+          "attachmentsOrContents": "Attachments of the cranial & caudal meniscotibial ligaments and the Cranial & Caudal cruciate ligaments.",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.29,
+          "y": 0.372,
+          "px": 464,
+          "py": 409,
+          "zoomScale": 4.5,
+          "viewBox": "286 287 356 244"
+        },
+        {
+          "partId": "canis.bone.tibia.part.popliteal_notch",
+          "parentId": "canis.bone.tibia",
+          "parentName": "Tibia",
+          "structureType": "bone_landmark",
+          "index": 3,
+          "name": "Popliteal notch",
+          "latinName": "Incisura poplitea",
+          "category": "notch_groove",
+          "description": "Deep caudal indentation separating the medial and lateral tibial condyles.",
+          "attachmentsOrContents": "Insertion of Caudal cruciate ligament on its medial wall; passage of popliteus muscle and popliteal vessels.",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.166,
+          "y": 0.404,
+          "px": 266,
+          "py": 444,
+          "zoomScale": 4.5,
+          "viewBox": "88 322 356 244"
+        },
+        {
+          "partId": "canis.bone.tibia.part.extensor_groove_tibia",
+          "parentId": "canis.bone.tibia",
+          "parentName": "Tibia",
+          "structureType": "bone_landmark",
+          "index": 4,
+          "name": "Extensor groove (Sulcus muscularis)",
+          "latinName": "Sulcus extensorius",
+          "category": "notch_groove",
+          "description": "Deep, smooth notch between the lateral tibial condyle and the cranial tibial tuberosity.",
+          "attachmentsOrContents": "Transmits the tendon of origin of the long digital extensor (Extensor digitorum longus) as it exits the stifle joint.",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.189,
+          "y": 0.437,
+          "px": 302,
+          "py": 481,
+          "zoomScale": 4.5,
+          "viewBox": "124 359 356 244"
+        },
+        {
+          "partId": "canis.bone.tibia.part.tibial_tuberosity",
+          "parentId": "canis.bone.tibia",
+          "parentName": "Tibia",
+          "structureType": "bone_landmark",
+          "index": 5,
+          "name": "Tibial tuberosity",
+          "latinName": "Tuberositas tibiae",
+          "category": "tuberosity",
+          "description": "Prominent quadrangular cranial projection at the proximal end of the cranial border (separate ossification center fusing at 8–12 months).",
+          "attachmentsOrContents": "Insertion of the patellar ligament (quadriceps femoris), cranial part of sartorius, and cranial fascia lata / biceps femoris.",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.126,
+          "y": 0.469,
+          "px": 202,
+          "py": 516,
+          "zoomScale": 4.5,
+          "viewBox": "24 394 356 244"
+        },
+        {
+          "partId": "canis.bone.tibia.part.cranial_border_tibial_crest",
+          "parentId": "canis.bone.tibia",
+          "parentName": "Tibia",
+          "structureType": "bone_landmark",
+          "index": 6,
+          "name": "Cranial border (Tibial crest)",
+          "latinName": "Margo cranialis (Crista tibiae)",
+          "category": "spine_crest",
+          "description": "High, sharp, curved ridge extending distally over the proximal third of the tibial shaft from the tibial tuberosity.",
+          "attachmentsOrContents": "Lateral face: origin of tibialis cranialis; Medial face: insertion of gracilis, semitendinosus, and caudal sartorius.",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.279,
+          "y": 0.501,
+          "px": 446,
+          "py": 551,
+          "zoomScale": 4.5,
+          "viewBox": "268 429 356 244"
+        },
+        {
+          "partId": "canis.bone.tibia.part.body_popliteal_line_interosseous",
+          "parentId": "canis.bone.tibia",
+          "parentName": "Tibia",
+          "structureType": "bone_landmark",
+          "index": 7,
+          "name": "Body (Shaft), Popliteal line & Interosseous border",
+          "latinName": "Corpus tibiae, Linea m. poplitei & Margo interossea",
+          "category": "surface",
+          "description": "Triangular proximal shaft becoming cylindrical distally; the caudal surface bears an oblique popliteal line separating proximal and distal muscle areas.",
+          "attachmentsOrContents": "Proximal caudal area: insertion of popliteus; Distal caudal area & interosseous border: origin of deep digital flexor (lateral & medial heads; note: tibialis caudalis arises from the proximal medial fibula in dogs); Medial condyle/subcutaneous border: insertion of caudal belly of semimembranosus.",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.189,
+          "y": 0.533,
+          "px": 302,
+          "py": 586,
+          "zoomScale": 4.5,
+          "viewBox": "124 464 356 244"
+        },
+        {
+          "partId": "canis.bone.tibia.part.tibial_cochlea",
+          "parentId": "canis.bone.tibia",
+          "parentName": "Tibia",
+          "structureType": "bone_landmark",
+          "index": 8,
+          "name": "Tibial cochlea (Distal articular surface)",
+          "latinName": "Cochlea tibiae",
+          "category": "articular_surface",
+          "description": "Distal articular surface consisting of two deep sagittal arc-shaped grooves separated by an intermediate ridge.",
+          "attachmentsOrContents": "Articulates reciprocally with the two trochlear ridges of the talus to form the talocrural (hock) hinge joint.",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.205,
+          "y": 0.566,
+          "px": 328,
+          "py": 623,
+          "zoomScale": 4.5,
+          "viewBox": "150 501 356 244"
+        },
+        {
+          "partId": "canis.bone.tibia.part.medial_malleolus",
+          "parentId": "canis.bone.tibia",
+          "parentName": "Tibia",
+          "structureType": "bone_landmark",
+          "index": 9,
+          "name": "Medial malleolus & Tendon groove",
+          "latinName": "Malleolus medialis",
+          "category": "process",
+          "description": "Stout distal medial projection flanking the tibial cochlea, grooved caudally.",
+          "attachmentsOrContents": "Attachment of the long and short medial collateral ligaments of the tarsus; caudal groove transmits the tendons of medial digital flexor and tibialis caudalis.",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.107,
+          "y": 0.598,
+          "px": 171,
+          "py": 658,
+          "zoomScale": 4.5,
+          "viewBox": "0 536 356 244"
+        },
+        {
+          "partId": "canis.bone.tibia.part.fibular_notch_tibia",
+          "parentId": "canis.bone.tibia",
+          "parentName": "Tibia",
+          "structureType": "bone_landmark",
+          "index": 10,
+          "name": "Fibular notch",
+          "latinName": "Incisura fibularis",
+          "category": "notch_groove",
+          "description": "Lateral facet on the distal extremity of the tibia.",
+          "attachmentsOrContents": "Articulates with the distal extremity (lateral malleolus) of the fibula.",
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.258,
+          "y": 0.63,
+          "px": 413,
+          "py": 693,
+          "zoomScale": 4.5,
+          "viewBox": "235 571 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b1-full-skeleton",
+          "x": 0.778,
+          "y": 0.668,
+          "zoomScale": 2.4,
+          "viewBox": "911 506 667 458"
+        },
+        {
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.195,
+          "y": 0.485,
+          "zoomScale": 2.4,
+          "viewBox": "0 305 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas",
+      "latinName": "Tibia",
+      "group": "Pelvic limb — Leg (crus)",
+      "paired": true,
+      "laterality": "bilateral (left and right)",
+      "keyLandmarks": [
+        "Medial and lateral tibial condyles (with caudolateral fibular facet) and intercondylar eminence/areas",
+        "Popliteal notch and cranial extensor groove (sulcus extensorius)",
+        "Tibial tuberosity and cranial border (tibial crest)",
+        "Triangular proximal shaft, popliteal line, and interosseous border",
+        "Distal tibial cochlea, medial malleolus, and lateral fibular notch"
+      ],
+      "articulations": [
+        {
+          "structureId": "canis.bone.femur",
+          "name": "Femur (medial & lateral condyles via menisci)",
+          "relation": "Femorotibial joint of the stifle proximally"
+        },
+        {
+          "structureId": "canis.bone.fibula",
+          "name": "Fibula (head proximally; lateral malleolus distally)",
+          "relation": "Proximal and distal tibiofibular joints + interosseous membrane"
+        },
+        {
+          "structureId": "canis.bone.talus",
+          "name": "Talus (trochlea)",
+          "relation": "Tarsocrural (tibiotarsal / hock) hinge joint via tibial cochlea"
+        },
+        {
+          "structureId": "canis.bone.popliteal_sesamoid",
+          "name": "Popliteal sesamoid bone",
+          "relation": "Glides against caudolateral surface of lateral tibial condyle"
+        }
+      ],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.79,
+          "y": 0.655,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        },
+        {
+          "diagramId": "canis.diagram.hindpaw.tarsus.lateral.v1",
+          "diagramFile": "content/diagrams/canine-hindpaw-tarsus-bones-lateral.json",
+          "viewingAngle": "External (dorsolateral) view",
+          "side": "left (external/lateral)",
+          "x": 0.345,
+          "y": 0.155,
+          "historicalPlateRef": null,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        },
+        {
+          "diagramId": "canis.diagram.skeleton.lateral-left.v1",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.79,
+          "y": 0.655,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "reviewFlags": [
+        "ANATOMICAL CORRECTION APPLIED: Removed tibialis caudalis from tibial shaft origin (in dogs, tibialis caudalis originates from the proximal medial fibula) and specified caudal belly of semimembranosus on medial tibial condyle."
+      ]
+    }
+  ],
+  "millerReferenceSummary": {
+    "reference": "Miller's Anatomy of the Dog (Evans & de Lahunta, 4th ed., Table 4-1)",
+    "totalAverageMaleDog": 321,
+    "totalAverageFemaleDog": 320,
+    "typicalRange": "Variable (~319–321 average in reference tables; varies by sex, age/ossification, caudal vertebrae Cd 6–24, rear Digit I/dewclaw, clavicle, and sesamoids)",
+    "divisions": [
+      {
+        "divisionId": "skull_and_hyoid",
+        "name": "Skull and Hyoid Apparatus",
+        "totalBones": 50,
+        "breakdown": "Cranium (11 bones incl. interparietal + 6 middle-ear auditory ossicles [2 malleus, 2 incus, 2 stapes]) + Facial bones & Mandible (24 bones) + Hyoid apparatus (9 bones) = 50 bones",
+        "dentitionNote": "Plus 42 permanent teeth (2 × [I 3/3, C 1/1, P 4/4, M 2/3]) and 28 deciduous teeth (2 × [Di 3/3, Dc 1/1, Dp 3/3])"
+      },
+      {
+        "divisionId": "vertebral_column",
+        "name": "Vertebral Column",
+        "totalBones": 50,
+        "formula": "C7, T13, L7, S3 (fused into 1 sacrum), Cd20 (20–23)",
+        "breakdown": "Cervical (7: Atlas C1, Axis C2, C3–C7) + Thoracic (13: T1–T13, T11 anticlinal) + Lumbar (7: L1–L7) + Sacral (3: S1–S3 fused) + Caudal/Coccygeal (20 average) = 50 bones"
+      },
+      {
+        "divisionId": "ribs_and_sternum",
+        "name": "Ribs and Sternum",
+        "totalBones": 34,
+        "breakdown": "Ribs (26 = 13 pairs: 9 pairs sternal/true [18], 3 pairs asternal/false [6], 1 pair floating [2]) + Sternum (8 sternebrae: manubrium [1], body [6], xiphoid [1]) = 34 bones"
+      },
+      {
+        "divisionId": "thoracic_limbs",
+        "name": "Thoracic Limbs (Forelimbs)",
+        "totalBones": 90,
+        "perLimb": 45,
+        "breakdown": "Per limb (45 × 2 = 90): Scapula (1) + Vestigial Clavicle (1) + Humerus (1) + Radius (1) + Ulna (1) + Carpus (7) + Metacarpals I–V (5) + Phalanges (14: Digit I has 2 [P1, P3]; Digits II–V have 3 each [4×3=12]) + Sesamoids (14: 1 in Abductor digiti I longus + 4 dorsal MCP + 9 palmar proximal MCP [1 on Digit I + 2 each on Digits II–V])"
+      },
+      {
+        "divisionId": "pelvic_limbs",
+        "name": "Pelvic Limbs (Hindlimbs)",
+        "totalBones": 96,
+        "perLimb": 48,
+        "breakdown": "Per limb (48 × 2 = 96 when Digit I/hallux is complete): Os coxae (4 coalesced bones: Ilium [1], Ischium [1], Pubis [1], Acetabular bone [1]) + Femur (1) + Stifle/Popliteal Sesamoids (4: Patella [1], Lateral & Medial Fabellae [2], Popliteal sesamoid [1]) + Tibia (1) + Fibula (1) + Tarsus (7) + Metatarsals I–V (5) + Phalanges (14 when Digit I complete: Digit I has 2; Digits II–V have 12) + Pes Sesamoids (13: 4 dorsal MTP + 9 plantar proximal MTP)"
+      },
+      {
+        "divisionId": "splanchnic_visceral",
+        "name": "Visceral / Splanchnic Skeleton",
+        "totalBones": 1,
+        "breakdown": "Os penis / Baculum (1 in male dog; 0 in female dog)"
+      }
+    ],
+    "variationNote": "Canine bone counts are NOT fixed. Miller's Anatomy of the Dog (Table 4-1) cites 321 (male) / 320 (female) as reference averages, but actual counts vary significantly by sex (os penis present only in males), age/ossification (cranial sutures, interparietal-occipital, presphenoid-basisphenoid, pelvic os acetabuli, and sacral fusion), breed and caudal vertebra number (typically Cd 20–23, range 6–24), presence or absence of pelvic limb Digit I (hind dewclaw) and its sesamoids, and variable ossification of the vestigial clavicle and small sesamoids."
+  }
+}

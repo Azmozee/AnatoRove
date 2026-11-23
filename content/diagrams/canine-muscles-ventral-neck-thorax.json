@@ -1,0 +1,180 @@
+{
+  "schemaVersion": "1.1.0",
+  "diagramId": "canis.diagram.muscles.ventral.neck-thorax.v1",
+  "title": "Canine Ventral Muscles of Head, Neck & Thorax — Ventral View (Historical Engraving)",
+  "species": "Canis lupus familiaris",
+  "layer": "muscles",
+  "region": "neck_and_thorax",
+  "reviewStatus": "draft_pending_veterinary_review",
+  "asset": {
+    "localPath": "assets/diagrams/dog-muscles-ventral-neck-thorax.jpg",
+    "unmodifiedMasterPath": "assets/diagrams/dog-muscles-ventral-neck-thorax-sisson-p320-original.jpg",
+    "markerPreviewPath": "assets/diagrams/dog-muscles-ventral-neck-thorax-preview.jpg",
+    "mimeType": "image/jpeg",
+    "widthPx": 1096,
+    "heightPx": 1984
+  },
+  "viewingAngle": {
+    "primary": "Ventral view",
+    "orientation": "Ventral dissection of canine intermandibular space, neck, shoulders, and thorax (mandibular symphysis at top, cranial abdomen at bottom; Sisson Fig. 231). Superficial pectoral (g) is intact on the dog's left (viewer right) and removed on the dog's right (viewer left) to expose deep pectoral (h) and biceps brachii (n)."
+  },
+  "attributionAndRights": {
+    "creators": {
+      "author": "Septimus Sisson (1865–1924)",
+      "originalPlateAttribution": "After Ellenberger-Baum, Anatomie des Hundes (printed in Fig. 231 caption)"
+    },
+    "originalWork": "A Text-Book of Veterinary Anatomy, p. 320, Fig. 231: Ventral Muscles of Head, Neck, and Thorax of Dog (W. B. Saunders Company, Philadelphia and London, 1910; Biodiversity Heritage Library scan BHL18587444)",
+    "sourceLinks": {
+      "canonicalWikimediaUrl": "https://commons.wikimedia.org/wiki/File:A_text-book_of_veterinary_anatomy_(Page_320)_BHL18587444.jpg",
+      "bhlPageUrl": "https://www.biodiversitylibrary.org/page/18587444"
+    },
+    "reuseTerms": {
+      "status": "Public domain",
+      "attributionLegallyRequired": false,
+      "commercialUseAllowed": true,
+      "modificationsAllowed": true,
+      "recommendedCredit": "Septimus Sisson (A Text-Book of Veterinary Anatomy, 1910, p. 320, Fig. 231: Ventral Muscles of Head, Neck, and Thorax of Dog; After Ellenberger-Baum, Anatomie des Hundes (printed in Fig. 231 caption)), Biodiversity Heritage Library via Wikimedia Commons (Public Domain)."
+    },
+    "changesMade": "Cropped Fig. 231 cleanly from the unmodified Public Domain textbook page scan (assets/diagrams/dog-muscles-ventral-neck-thorax-sisson-p320-original.jpg, normalized crop x=0.088, y=0.175, w=0.455, h=0.505) to remove surrounding textbook prose and printed caption. Original figure letters (a–n, 1–3) remain on the engraving.",
+    "knownVisualGapsForApp": [
+      "Unlocks 4 previously unmapped ventral/medial muscles: sternocephalicus (d), pectoralis superficialis (g), subscapularis (f), and biceps brachii (n), plus bilateral ventral orientation for mylohyoideus, digastricus, sternohyoideus, sternothyroideus, and pectoralis profundus.",
+      "Original engraving letters (a–n, 1–3) remain baked into the plate; a retouched quiz-clean derivative can be produced before quiz mode."
+    ]
+  },
+  "coordinateSystem": {
+    "origin": "top-left (0.0, 0.0) to bottom-right (1.0, 1.0)",
+    "units": "normalized_ratio"
+  },
+  "markers": [
+    {
+      "structureId": "canis.muscle.mylohyoideus",
+      "label": "Mylohyoideus",
+      "side": "midline/bilateral",
+      "x": 0.495,
+      "y": 0.15,
+      "historicalPlateRef": "a",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 231 key a: Transverse intermandibular sling between mandibular bodies."
+    },
+    {
+      "structureId": "canis.muscle.digastricus",
+      "label": "Digastricus",
+      "side": "left (viewer right)",
+      "x": 0.57,
+      "y": 0.152,
+      "historicalPlateRef": "b",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 231 key b: Digastricus along medial/ventral aspect of mandible."
+    },
+    {
+      "structureId": "canis.muscle.sternohyoideus",
+      "label": "Sternohyoideus",
+      "side": "right (viewer left)",
+      "x": 0.478,
+      "y": 0.365,
+      "historicalPlateRef": "c",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 231 key c: Paired ventral midline strap muscle covering trachea."
+    },
+    {
+      "structureId": "canis.muscle.sternothyroideus",
+      "label": "Sternothyroideus",
+      "side": "left (viewer right)",
+      "x": 0.562,
+      "y": 0.328,
+      "historicalPlateRef": "c'",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 231 key c': Sternothyroideus lateral/deep to sternohyoideus."
+    },
+    {
+      "structureId": "canis.muscle.sternocephalicus",
+      "label": "Sternocephalicus",
+      "side": "right (viewer left)",
+      "x": 0.455,
+      "y": 0.47,
+      "historicalPlateRef": "d",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 231 key d: Paired sternocephalicus diverging cranially from manubrium of sternum."
+    },
+    {
+      "structureId": "canis.muscle.brachiocephalicus",
+      "label": "Brachiocephalicus",
+      "side": "left (viewer right)",
+      "x": 0.785,
+      "y": 0.565,
+      "historicalPlateRef": "e",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 231 key e: Brachiocephalicus crossing ventral shoulder obliquely to arm."
+    },
+    {
+      "structureId": "canis.muscle.subscapularis",
+      "label": "Subscapularis",
+      "side": "left (viewer right)",
+      "x": 0.62,
+      "y": 0.515,
+      "historicalPlateRef": "f",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 231 key f: Subscapularis exposed medial to shoulder joint."
+    },
+    {
+      "structureId": "canis.muscle.pectoralis_superficialis",
+      "label": "Superficial pectoral (Pectoralis superficialis)",
+      "side": "left (viewer right)",
+      "x": 0.655,
+      "y": 0.615,
+      "historicalPlateRef": "g",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 231 key g: Transverse superficial pectoral spanning cranial sternum to humerus (intact on dog's left)."
+    },
+    {
+      "structureId": "canis.muscle.pectoralis_profundus",
+      "label": "Deep pectoral (Pectoralis profundus)",
+      "side": "right (viewer left)",
+      "x": 0.395,
+      "y": 0.735,
+      "historicalPlateRef": "h",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 231 key h: Broad fan-shaped deep pectoral extending along ventral thorax."
+    },
+    {
+      "structureId": "canis.muscle.biceps_brachii",
+      "label": "Biceps brachii",
+      "side": "right (viewer left)",
+      "x": 0.205,
+      "y": 0.605,
+      "historicalPlateRef": "n",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 231 key n: Biceps brachii along craniomedial arm (exposed after removal of right superficial pectoral)."
+    },
+    {
+      "structureId": "canis.muscle.triceps_brachii",
+      "label": "Triceps brachii (long & medial heads)",
+      "side": "right (viewer left)",
+      "x": 0.22,
+      "y": 0.675,
+      "historicalPlateRef": "l, m",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 231 keys l, m: Long head (l) and medial/internal head (m) of triceps brachii on caudal arm."
+    },
+    {
+      "structureId": "canis.muscle.obliquus_externus_abdominis",
+      "label": "External abdominal oblique",
+      "side": "left (viewer right)",
+      "x": 0.715,
+      "y": 0.855,
+      "historicalPlateRef": "k",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 231 key k: External abdominal oblique on ventrolateral trunk."
+    },
+    {
+      "structureId": "canis.muscle.rectus_abdominis",
+      "label": "Rectus abdominis",
+      "side": "right (viewer left)",
+      "x": 0.43,
+      "y": 0.945,
+      "historicalPlateRef": "i",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 231 key i: Rectus abdominis emerging caudally along ventral midline."
+    }
+  ]
+}

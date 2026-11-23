@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "1.1.0",
+  "diagramId": "canis.diagram.muscles.forelimb.lateral-sisson.v1",
+  "title": "Canine Forearm & Forepaw Muscles — External (Lateral) View (Historical Engraving)",
+  "species": "Canis lupus familiaris",
+  "layer": "muscles",
+  "region": "thoracic_limb",
+  "reviewStatus": "draft_pending_veterinary_review",
+  "asset": {
+    "localPath": "assets/diagrams/dog-muscles-forelimb-lateral-sisson.jpg",
+    "unmodifiedMasterPath": "assets/diagrams/dog-muscles-forelimb-lateral-sisson-p322-original.jpg",
+    "markerPreviewPath": "assets/diagrams/dog-muscles-forelimb-lateral-sisson-preview.jpg",
+    "mimeType": "image/jpeg",
+    "widthPx": 645,
+    "heightPx": 1815
+  },
+  "viewingAngle": {
+    "primary": "Right external (lateral) view",
+    "orientation": "Isolated canine right elbow, forearm (antebrachium), carpus, and forepaw (manus) viewed from the lateral side; caudal/olecranon on left, cranial/dorsal digits on right (Sisson Fig. 233)."
+  },
+  "attributionAndRights": {
+    "creators": {
+      "author": "Septimus Sisson (1865–1924)",
+      "originalPlateAttribution": "After Ellenberger, in Leisering's Atlas (printed in Fig. 233 caption)"
+    },
+    "originalWork": "A Text-Book of Veterinary Anatomy, p. 322, Fig. 233: Muscles of Antibrachium and Manus of Dog, External View (W. B. Saunders Company, Philadelphia and London, 1910; Biodiversity Heritage Library scan BHL18587446)",
+    "sourceLinks": {
+      "canonicalWikimediaUrl": "https://commons.wikimedia.org/wiki/File:A_text-book_of_veterinary_anatomy_(Page_322)_BHL18587446.jpg",
+      "bhlPageUrl": "https://www.biodiversitylibrary.org/page/18587446"
+    },
+    "reuseTerms": {
+      "status": "Public domain",
+      "attributionLegallyRequired": false,
+      "commercialUseAllowed": true,
+      "modificationsAllowed": true,
+      "recommendedCredit": "Septimus Sisson (A Text-Book of Veterinary Anatomy, 1910, p. 322, Fig. 233: Muscles of Antibrachium and Manus of Dog, External View; After Ellenberger, in Leisering's Atlas (printed in Fig. 233 caption)), Biodiversity Heritage Library via Wikimedia Commons (Public Domain)."
+    },
+    "changesMade": "Cropped Fig. 233 cleanly from the unmodified Public Domain textbook page scan (assets/diagrams/dog-muscles-forelimb-lateral-sisson-p322-original.jpg, normalized crop x=0.072, y=0.150, w=0.268, h=0.462) to remove surrounding textbook prose and printed caption. Original figure keys (a–l, 1–3) remain on the engraving.",
+    "knownVisualGapsForApp": [
+      "Provides an authoritative keyed textbook reference complementing the unlabeled DBCLS lateral SVG, and unlocks forepaw interossei (k, l) plus clearly keyed brachialis (b), extensor carpi radialis (c), common/lateral digital extensors (d, e), ulnaris lateralis (g), flexor carpi ulnaris (h, h'), and abductor digiti I longus (i).",
+      "Original engraving letters (a–l, 1–3) remain baked into the plate; a retouched quiz-clean derivative can be produced before quiz mode."
+    ]
+  },
+  "coordinateSystem": {
+    "origin": "top-left (0.0, 0.0) to bottom-right (1.0, 1.0)",
+    "units": "normalized_ratio"
+  },
+  "markers": [
+    {
+      "structureId": "canis.muscle.triceps_brachii",
+      "label": "Triceps brachii (insertion)",
+      "side": "right (lateral)",
+      "x": 0.34,
+      "y": 0.05,
+      "historicalPlateRef": "a",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 233 key a: Distal triceps brachii inserting onto olecranon (1)."
+    },
+    {
+      "structureId": "canis.muscle.brachialis",
+      "label": "Brachialis",
+      "side": "right (lateral)",
+      "x": 0.58,
+      "y": 0.095,
+      "historicalPlateRef": "b",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 233 key b: Distal brachialis crossing cranial aspect of elbow."
+    },
+    {
+      "structureId": "canis.muscle.extensor_carpi_radialis",
+      "label": "Extensor carpi radialis",
+      "side": "right (lateral)",
+      "x": 0.475,
+      "y": 0.185,
+      "historicalPlateRef": "c",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 233 key c: Broad cranial carpal extensor belly."
+    },
+    {
+      "structureId": "canis.muscle.extensor_digitorum_communis",
+      "label": "Common digital extensor",
+      "side": "right (lateral)",
+      "x": 0.47,
+      "y": 0.285,
+      "historicalPlateRef": "d, d'–d''''",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 233 key d: Common digital extensor belly and four dorsal digital tendons."
+    },
+    {
+      "structureId": "canis.muscle.extensor_digitorum_lateralis",
+      "label": "Lateral digital extensor",
+      "side": "right (lateral)",
+      "x": 0.355,
+      "y": 0.265,
+      "historicalPlateRef": "e, e', f",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 233 key e: Lateral digital extensor between common digital extensor and ulnaris lateralis."
+    },
+    {
+      "structureId": "canis.muscle.ulnaris_lateralis",
+      "label": "Ulnaris lateralis (extensor carpi ulnaris)",
+      "side": "right (lateral)",
+      "x": 0.38,
+      "y": 0.355,
+      "historicalPlateRef": "g",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 233 key g: Ulnaris lateralis (Sisson \"extensor carpi ulnaris\") descending toward accessory carpal."
+    },
+    {
+      "structureId": "canis.muscle.flexor_carpi_ulnaris",
+      "label": "Flexor carpi ulnaris",
+      "side": "right (lateral)",
+      "x": 0.315,
+      "y": 0.39,
+      "historicalPlateRef": "h, h'",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 233 keys h, h': Caudal forearm flexor carpi ulnaris."
+    },
+    {
+      "structureId": "canis.muscle.abductor_digiti_i_longus",
+      "label": "Abductor digiti I longus",
+      "side": "right (lateral)",
+      "x": 0.745,
+      "y": 0.545,
+      "historicalPlateRef": "i",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 233 key i: Abductor digiti I longus (Sisson \"extensor carpi obliquus / abductor pollicis longus\") crossing distal radius obliquely."
+    },
+    {
+      "structureId": "canis.muscle.interossei_manus",
+      "label": "Interossei (manus)",
+      "side": "right (lateral)",
+      "x": 0.665,
+      "y": 0.735,
+      "historicalPlateRef": "k, l",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 233 keys k, l: Metacarpal interosseous muscles (k) and dorsal extensor branches (l)."
+    }
+  ]
+}

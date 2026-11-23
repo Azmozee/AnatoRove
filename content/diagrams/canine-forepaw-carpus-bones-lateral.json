@@ -1,0 +1,151 @@
+{
+  "schemaVersion": "1.1.0",
+  "diagramId": "canis.diagram.forepaw.carpus.lateral.v1",
+  "title": "Canine Distal Thoracic Limb & Carpal Bones — External (Dorsolateral) View (Historical Engraving)",
+  "species": "Canis lupus familiaris",
+  "layer": "skeleton",
+  "region": "thoracic_limb",
+  "reviewStatus": "draft_pending_veterinary_review",
+  "asset": {
+    "localPath": "assets/diagrams/dog-forepaw-carpus-bones-lateral.jpg",
+    "unmodifiedMasterPath": "assets/diagrams/dog-forepaw-carpus-sisson-p164-original.jpg",
+    "markerPreviewPath": "assets/diagrams/dog-forepaw-carpus-bones-lateral-preview.jpg",
+    "mimeType": "image/jpeg",
+    "widthPx": 759,
+    "heightPx": 1226
+  },
+  "viewingAngle": {
+    "primary": "External (dorsolateral) view",
+    "orientation": "Skeleton of distal canine thoracic limb (distal radius/ulna, carpus, metacarpus, phalanges); caudal/accessory carpal to viewer left, cranial/dorsal digits to viewer right (Sisson Fig. 132)."
+  },
+  "attributionAndRights": {
+    "creators": {
+      "author": "Septimus Sisson (1865–1924)",
+      "originalPlateAttribution": "After Leisering's Atlas (printed in Fig. 132 caption)"
+    },
+    "originalWork": "A Text-Book of Veterinary Anatomy, p. 164, Fig. 132: Skeleton of Distal Part of Thoracic Limb of Dog, External View (W. B. Saunders Company, Philadelphia and London, 1910; Biodiversity Heritage Library scan BHL18587288)",
+    "sourceLinks": {
+      "canonicalWikimediaUrl": "https://commons.wikimedia.org/wiki/File:A_text-book_of_veterinary_anatomy_(Page_164)_BHL18587288.jpg",
+      "bhlPageUrl": "https://www.biodiversitylibrary.org/page/18587288"
+    },
+    "reuseTerms": {
+      "status": "Public domain",
+      "attributionLegallyRequired": false,
+      "commercialUseAllowed": true,
+      "modificationsAllowed": true,
+      "recommendedCredit": "Septimus Sisson (A Text-Book of Veterinary Anatomy, 1910, p. 164, Fig. 132: Skeleton of Distal Part of Thoracic Limb of Dog, External View; After Leisering's Atlas (printed in Fig. 132 caption)), Biodiversity Heritage Library via Wikimedia Commons (Public Domain)."
+    },
+    "changesMade": "Cropped Fig. 132 cleanly from the unmodified Public Domain textbook page scan (assets/diagrams/dog-forepaw-carpus-sisson-p164-original.jpg, normalized crop x=0.080, y=0.280, w=0.315, h=0.312) to remove surrounding textbook prose and printed caption. Original figure keys (4–17) remain on the engraving.",
+    "knownVisualGapsForApp": [
+      "Unlocks 5 individual carpal bones not separable on the full-body lateral skeleton: intermedioradial carpal (4), ulnar carpal (5), carpal II (7), carpal III (8), and carpal IV (9).",
+      "First carpal bone (canis.bone.carpal_1) sits on the palmaromedial aspect of the distal carpal row and is occluded in this external view; remains unmapped until a medial/palmar carpus plate is added.",
+      "Original plate numbers (4–17) remain baked into this engraving; a retouched quiz-clean derivative can be produced before quiz mode."
+    ]
+  },
+  "coordinateSystem": {
+    "origin": "top-left (0.0, 0.0) to bottom-right (1.0, 1.0)",
+    "units": "normalized_ratio"
+  },
+  "markers": [
+    {
+      "structureId": "canis.bone.ulna",
+      "label": "Ulna (distal shaft & styloid process)",
+      "side": "left (external/lateral)",
+      "x": 0.34,
+      "y": 0.145,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Distal ulna positioned caudolaterally above the ulnar and accessory carpal bones."
+    },
+    {
+      "structureId": "canis.bone.radius",
+      "label": "Radius (distal shaft)",
+      "side": "left (external/lateral)",
+      "x": 0.5,
+      "y": 0.145,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Broad distal radius articulating distally with the intermedioradial carpal bone."
+    },
+    {
+      "structureId": "canis.bone.accessory_carpal",
+      "label": "Accessory carpal bone",
+      "side": "left (external/lateral)",
+      "x": 0.215,
+      "y": 0.25,
+      "historicalPlateRef": "6",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 132 key 6: Accessory carpal projecting caudally/palmarly."
+    },
+    {
+      "structureId": "canis.bone.ulnar_carpal",
+      "label": "Ulnar carpal bone",
+      "side": "left (external/lateral)",
+      "x": 0.35,
+      "y": 0.285,
+      "historicalPlateRef": "5",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 132 key 5: Ulnar carpal in lateral proximal carpal row."
+    },
+    {
+      "structureId": "canis.bone.intermedioradial_carpal",
+      "label": "Intermedioradial carpal bone",
+      "side": "left (external/lateral)",
+      "x": 0.495,
+      "y": 0.26,
+      "historicalPlateRef": "4",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 132 key 4: Fused radial + intermediate carpal bone."
+    },
+    {
+      "structureId": "canis.bone.carpal_4",
+      "label": "Fourth carpal bone (C4)",
+      "side": "left (external/lateral)",
+      "x": 0.415,
+      "y": 0.305,
+      "historicalPlateRef": "9",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 132 key 9: Large fourth carpal bone supporting MC IV and MC V."
+    },
+    {
+      "structureId": "canis.bone.carpal_3",
+      "label": "Third carpal bone (C3)",
+      "side": "left (external/lateral)",
+      "x": 0.51,
+      "y": 0.315,
+      "historicalPlateRef": "8",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 132 key 8: Third carpal bone supporting MC III."
+    },
+    {
+      "structureId": "canis.bone.carpal_2",
+      "label": "Second carpal bone (C2)",
+      "side": "left (external/lateral)",
+      "x": 0.555,
+      "y": 0.295,
+      "historicalPlateRef": "7",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 132 key 7: Second carpal bone at dorsomedial edge of distal row."
+    },
+    {
+      "structureId": "canis.bone.metacarpals",
+      "label": "Metacarpal bones (MC I–V)",
+      "side": "left (external/lateral)",
+      "x": 0.44,
+      "y": 0.48,
+      "historicalPlateRef": "10–14",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 132 keys 10–14: First (dewclaw, 10) through fifth (14) metacarpal bones."
+    },
+    {
+      "structureId": "canis.bone.phalanges_manus",
+      "label": "Forepaw phalanges (Manus)",
+      "side": "left (external/lateral)",
+      "x": 0.43,
+      "y": 0.78,
+      "historicalPlateRef": "15, 16, 17",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 132 keys 15–17: Proximal (15), middle (16), and distal (17) forepaw phalanges."
+    }
+  ]
+}

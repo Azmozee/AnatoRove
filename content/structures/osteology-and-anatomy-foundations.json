@@ -1,0 +1,347 @@
+{
+  "schemaVersion": "1.1.0",
+  "datasetId": "canis.foundations.osteology-and-gross-anatomy.v1",
+  "species": "Canis lupus familiaris",
+  "reviewStatus": "draft_pending_veterinary_review",
+  "sourceDocuments": [
+    {
+      "pdfFilename": "media_1795150986573_b88d74f5.pdf",
+      "deckTitle": "SKELETAL SYSTEM",
+      "author": "Joseph Martin G. Jarcia, DVM (BUCAF)",
+      "totalPages": 24
+    },
+    {
+      "pdfFilename": "media_1795150986570_09ff4b7b.pdf",
+      "deckTitle": "Introduction to Gross Veterinary Anatomy",
+      "author": "Joseph Martin G. Jarcia, DVM",
+      "totalPages": 21
+    }
+  ],
+  "osteologyFoundations": {
+    "definition": "Osteology is the study of the skeleton, including bones, joints, and connective tissues.",
+    "fiveFunctionsOfSkeleton": [
+      "1. Support — internal scaffold upon which the body is built",
+      "2. Locomotion — muscle attachment and lever system for movement",
+      "3. Protection — shields soft organs (e.g., cranium around brain, thorax around heart/lungs)",
+      "4. Storage — mineral reservoir for calcium and phosphate",
+      "5. Haemopoiesis — red bone marrow manufactures blood cells"
+    ],
+    "threeDivisions": {
+      "appendicularSkeleton": "Bones of the thoracic limbs and pelvic limbs",
+      "axialSkeleton": "Skull (and hyoid), vertebral column, ribs, and sternum",
+      "splanchnicSkeleton": "Small bones in soft-organ tissues unattached to main skeleton (in male dogs: os penis / baculum)"
+    },
+    "fourComponents": [
+      "Bones",
+      "Cartilages (non-vascular supporting connective tissue)",
+      "Tendons (muscle-to-bone fibrous tissue)",
+      "Joints / articulations"
+    ],
+    "canineAverageBoneCountTable": {
+      "skullAndHyoid": 50,
+      "vertebralColumn": 50,
+      "ribsAndSternum": 34,
+      "thoracicLimb": 90,
+      "pelvicLimb": 96,
+      "splanchnicOsPenis": 1,
+      "totalAverageMaleDog": 321,
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986573_b88d74f5.pdf",
+          "deckTitle": "SKELETAL SYSTEM",
+          "pdfPages": [
+            5
+          ]
+        }
+      ],
+      "boneCountVariationNote": "Canine bone counts are NOT fixed. Miller's Anatomy of the Dog (Table 4-1) cites 321 (male) / 320 (female) as reference averages, but actual counts vary significantly by sex (os penis present only in males), age/ossification (cranial sutures, interparietal-occipital, presphenoid-basisphenoid, pelvic os acetabuli, and sacral fusion), breed and caudal vertebra number (typically Cd 20–23, range 6–24), presence or absence of pelvic limb Digit I (hind dewclaw) and its sesamoids, and variable ossification of the vestigial clavicle and small sesamoids."
+    },
+    "boneShapeClassifications": [
+      {
+        "type": "Long bones",
+        "description": "Elongated shaft with marrow-filled medullary cavity (e.g., humerus, femur, metacarpals/metatarsals, phalanges)."
+      },
+      {
+        "type": "Short bones",
+        "description": "Outer compact bone over cancellous core, no medullary cavity (e.g., carpal and tarsal bones)."
+      },
+      {
+        "type": "Flat bones",
+        "description": "Outer compact bone sandwiching spongy bone, no medullary cavity (e.g., flat skull bones, scapula, ribs)."
+      },
+      {
+        "type": "Irregular bones",
+        "description": "Unpaired bones of complex shape (e.g., vertebrae)."
+      },
+      {
+        "type": "Sesamoid bones (specialized)",
+        "description": "Sesame-seed-shaped bones developing inside tendons/ligaments over bony prominences (e.g., patella, fabellae, digital sesamoids)."
+      },
+      {
+        "type": "Pneumatic bones (specialized)",
+        "description": "Contain air-filled sinuses reducing weight (e.g., frontal and maxillary bones)."
+      },
+      {
+        "type": "Splanchnic bone (specialized)",
+        "description": "Develops in soft organ unattached to rest of skeleton (e.g., os penis in male dog)."
+      }
+    ],
+    "ossificationAndCells": {
+      "intramembranousOssification": "Flat skull bones form directly between two fibrous connective-tissue layers with no cartilage model.",
+      "endochondralOssification": "Long limb bones replace an embryonic hyaline cartilage model from primary (diaphysis) and secondary (epiphysis) ossification centers until growth plates fuse at maturity.",
+      "osteoblasts": "Cells laying down new bone.",
+      "osteoclasts": "Cells resorbing/remodeling bone.",
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986573_b88d74f5.pdf",
+          "deckTitle": "SKELETAL SYSTEM",
+          "pdfPages": [
+            8,
+            9,
+            10
+          ]
+        }
+      ]
+    },
+    "longBoneStructure": {
+      "compactBone": "Dense outer shell arranged in concentric Haversian systems (forms cortex).",
+      "spongyBone": "Cancellous meshwork of delicate trabecular plates containing marrow; Haversian systems absent.",
+      "medullaryCavity": "Marrow cavity inside the diaphysis.",
+      "epiphysis": "Proximal and distal enlarged ends of a long bone.",
+      "diaphysis": "Cylindrical shaft between the two epiphyses.",
+      "metaphysis": "Joining zone of diaphysis and epiphysis in a mature bone.",
+      "epiphysealCartilage": "Growth plate between diaphysis and epiphysis in immature long bones.",
+      "periosteum": "Fibrous covering around bone everywhere except articular cartilage.",
+      "endosteum": "Fibrous tissue lining the medullary cavity.",
+      "articularSurface": "Smooth hyaline cartilage layer covering epiphysis at a joint.",
+      "apophysis": "Any process/outgrowth of bone.",
+      "nutrientForamen": "Opening transmitting nutrient artery, vein, and nerves into bone.",
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986573_b88d74f5.pdf",
+          "deckTitle": "SKELETAL SYSTEM",
+          "pdfPages": [
+            11,
+            12,
+            13
+          ]
+        }
+      ]
+    },
+    "bonyFeaturesGlossary": {
+      "articularProjections": [
+        "Head (rounded, e.g., humerus/femur)",
+        "Condyle (large prominence, e.g., occipital/femoral)",
+        "Trochlea (pulley-shaped, e.g., femur)",
+        "Facet (smooth flat surface, e.g., thoracic rib facets)"
+      ],
+      "nonArticularProjections": [
+        "Process (general projection, e.g., zygomatic process)",
+        "Tuberosity / tuber (large roughened process, e.g., deltoid tuberosity)",
+        "Spine (sharp slender ridge, e.g., scapular spine)",
+        "Tubercle (small rounded process, e.g., greater tubercle)"
+      ],
+      "articularDepressions": [
+        "Cotyloid cavity (deep socket, e.g., acetabulum)",
+        "Glenoid cavity (shallow concavity, e.g., scapula)"
+      ],
+      "nonArticularDepressions": [
+        "Fovea (shallow depression, e.g., fovea capitis)",
+        "Fossa (large wide muscle-attachment depression, e.g., supraspinous/infraspinous fossae)",
+        "Foramen (opening through bone, e.g., infraorbital, obturator, foramen magnum)"
+      ],
+      "canineSpecificNote": "Dogs have a supratrochlear foramen centrally between distal humeral condyles (cats instead have a medial supracondylar foramen — noted on p. 14 & p. 18).",
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986573_b88d74f5.pdf",
+          "deckTitle": "SKELETAL SYSTEM",
+          "pdfPages": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ]
+    },
+    "sourceCitations": [
+      {
+        "pdfFilename": "media_1795150986573_b88d74f5.pdf",
+        "deckTitle": "SKELETAL SYSTEM",
+        "pdfPages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ]
+      }
+    ]
+  },
+  "grossVeterinaryAnatomyFoundations": {
+    "subBranches": [
+      "Macroscopic (gross) anatomy",
+      "Microscopic anatomy (histology)",
+      "Comparative anatomy",
+      "Developmental anatomy (embryology)",
+      "Applied anatomy",
+      "Ultrastructural anatomy",
+      "Radiographic anatomy",
+      "Forensic anatomy",
+      "Pathological anatomy",
+      "Teratology",
+      "Systemic / systematic anatomy (by organ system)",
+      "Topographical / regional anatomy (by body region)"
+    ],
+    "tissueBranches": [
+      "Osteology (bones)",
+      "Myology (muscles)",
+      "Arthrology / syndesmology (joints)",
+      "Splanchnology (visceral organs)",
+      "Endocrinology (endocrine glands)",
+      "Angiology (heart, blood & lymph vessels)",
+      "Neurology (brain, spinal cord, nerves)",
+      "Aesthesiology (sensory organs: eye, ear, skin)"
+    ],
+    "basicBodySystemsPlan": {
+      "structuralSystems": [
+        "Skeletal",
+        "Muscular",
+        "Integumentary",
+        "Cardiovascular"
+      ],
+      "coordinatingSystems": [
+        "Nervous",
+        "Endocrine"
+      ],
+      "visceralSystems": [
+        "Digestive",
+        "Respiratory",
+        "Urinary",
+        "Reproductive"
+      ]
+    },
+    "nomenclatureNAV": {
+      "milestones": [
+        "1895: Basle Nomina Anatomica (BNA)",
+        "1955: Nomina Anatomica (IANC, Paris)",
+        "1968: Nomina Anatomica Veterinaria (NAV) published by ICVAN (WAVA) for domestic mammals"
+      ],
+      "sevenPrinciples": [
+        "Single term per anatomical concept",
+        "Latin terms (e.g., ischiatic vs. sciatic)",
+        "As short and simple as possible",
+        "Easy to remember with instructive/descriptive value",
+        "Topographically related structures share similar names (e.g., femur, femoral artery/vein/nerve)",
+        "Differentiating adjectives are opposites (superficial/deep, major/minor)",
+        "Avoid eponyms (e.g., auditory tube instead of Eustachian tube)"
+      ]
+    },
+    "planesAndSections": {
+      "planes": [
+        "Median plane — longitudinal equal left and right halves",
+        "Sagittal plane — parallel to median plane",
+        "Transverse plane — perpendicular to long axis of head, body, limb, or organ",
+        "Dorsal (frontal) plane — perpendicular to median & transverse planes, dividing dorsal and ventral portions"
+      ],
+      "sections": [
+        "Transverse (cross) section",
+        "Sagittal (longitudinal) section (unequal left/right halves)"
+      ]
+    },
+    "directionalTerms": {
+      "lateral": "Away from median plane (side)",
+      "medial": "Toward median plane (midline)",
+      "dorsal": "Toward back (dorsum) of trunk, head, tail, or front of manus/pes",
+      "ventral": "Toward belly and corresponding surface of head, neck, thorax, tail",
+      "cranial": "Toward head end of body",
+      "caudal": "Toward tail end of body",
+      "rostral": "Toward nose end of head",
+      "proximal": "Nearer main body mass or limb origin",
+      "distal": "Farther from main body mass or limb origin",
+      "superficial": "Near body or organ surface",
+      "deep": "Near center of body or solid organ",
+      "peripheral": "Away from center",
+      "central": "Toward center",
+      "oblique": "At an angle to body surface",
+      "palmar": "Caudal (underside) surface of forepaw (manus) including carpus",
+      "plantar": "Caudal (underside) surface of hindpaw (pes) including tarsus",
+      "axial": "Surface of a digit facing the functional axis (between digits III and IV in dogs)",
+      "abaxial": "Surface of a digit facing away from the functional axis"
+    },
+    "movementTerms": [
+      "Abduction (away from median plane)",
+      "Adduction (toward median plane)",
+      "Eversion (turning outward)",
+      "Extension (straightening / increasing angle)",
+      "Flexion (bending / decreasing angle)",
+      "Rotation (turning around axis)",
+      "Pronation (medial rotation of limb/forearm)",
+      "Supination (lateral rotation of limb/forearm)",
+      "Circumduction (outlining a cone)",
+      "Protraction (advancing limb cranially)",
+      "Retraction (moving limb caudally)"
+    ],
+    "recumbencyPositions": [
+      "Dorsal recumbency (Supine) — lying on the back",
+      "Ventral / sternal recumbency (Prone) — lying on the belly/sternum",
+      "Left lateral recumbency — lying on the left side",
+      "Right lateral recumbency — lying on the right side"
+    ],
+    "sourceCitations": [
+      {
+        "pdfFilename": "media_1795150986570_09ff4b7b.pdf",
+        "deckTitle": "Introduction to Gross Veterinary Anatomy",
+        "pdfPages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ]
+      }
+    ]
+  },
+  "structures": []
+}

@@ -1,0 +1,2363 @@
+{
+  "schemaVersion": "1.2.0",
+  "datasetId": "canis.structures.joints-and-ligaments.v1",
+  "species": "Canis lupus familiaris",
+  "reviewStatus": "draft_pending_veterinary_review",
+  "sourceDocuments": [
+    {
+      "pdfFilename": "media_1795150986570_4cff52c3.pdf",
+      "deckTitle": "ARTICULAR SYSTEM",
+      "totalPages": 24
+    },
+    {
+      "pdfFilename": "media_1795150986568_6e750390.pdf",
+      "deckTitle": "BONES OF THE NECK, VERTEBRAL COLUMN (Joints & Ligaments pp. 37–48)",
+      "totalPages": 48
+    },
+    {
+      "pdfFilename": "media_1795150986568_74058b50.pdf",
+      "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON (Thoracic Limb Joints pp. 42–56; Pelvic Limb Joints pp. 71–82)",
+      "totalPages": 82
+    },
+    {
+      "pdfFilename": "media_1795146572740_778b1e18.pdf",
+      "deckTitle": "Bones of the Head (TMJ pp. 46–47)",
+      "totalPages": 90
+    }
+  ],
+  "arthrologyFoundations": {
+    "definition": "Arthrology (syndesmology) is the branch of anatomy dealing with joints (articulations) — unions formed by two or more bones or cartilages via connective tissue.",
+    "structuralClasses": [
+      {
+        "name": "Fibrous joint (Synarthrosis)",
+        "unitingMedium": "Fibrous tissue (no joint cavity; immovable; often temporary and ossifies)",
+        "subtypes": [
+          "Syndesmosis: white fibrous and/or elastic tissue (e.g., intermetacarpal joints, costal cartilage joints in costal arch)",
+          "Sutures: skull bone joints united by sutural ligament (often ossify at maturity); subclassified into sutura serrata (interlocking, e.g. interfrontal), sutura squamosa (beveled/overlapping, e.g. temporal-parietal), sutura plana/harmonia (plane/roughened, e.g. internasal), and sutura foliata (edge fits into fissure, e.g. frontonasal)",
+          "Gomphosis: peg-and-socket articulation of teeth in maxillary/mandibular alveoli united by periodontium (periodontal ligament)"
+        ],
+        "sourceCitations": [
+          {
+            "pdfFilename": "media_1795150986570_4cff52c3.pdf",
+            "deckTitle": "ARTICULAR SYSTEM",
+            "pdfPages": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Cartilaginous joint (Amphiarthrosis)",
+        "unitingMedium": "Hyaline cartilage or fibrocartilage (no joint cavity; immovable or partly movable)",
+        "subtypes": [
+          "Synchondrosis: temporary hyaline cartilage joint that ossifies before maturity (e.g., epiphysis-diaphysis growth plate)",
+          "Symphysis (fibrocartilaginous joint): median-plane fibrocartilage union (e.g., pelvic symphysis, intervertebral discs)",
+          "Synostosis: replacement of fibrous/cartilaginous tissue in syndesmoses, synchondroses, or symphyses by bone due to aging or degeneration (e.g., radius-ulna, tibia-fibula)"
+        ],
+        "sourceCitations": [
+          {
+            "pdfFilename": "media_1795150986570_4cff52c3.pdf",
+            "deckTitle": "ARTICULAR SYSTEM",
+            "pdfPages": [
+              3,
+              9,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Synovial joint (Diarthrosis / 'True joint')",
+        "unitingMedium": "Joint cavity enclosed by articular capsule (outer fibrous layer + inner synovial membrane secreting lubricating synovial fluid/synovia); freely movable",
+        "keyComponents": [
+          "Simple joint (2 articular surfaces, e.g., glenohumeral) vs. Composite joint (more than 2 articular surfaces, e.g., carpus, tarsus — note slide p. 11 says 'two or more', flagged)",
+          "Articular surface (specialized compact bone) covered by hyaline articular cartilage",
+          "Articular cavity containing synovia; synovial sheath (two-layered sac-like fold around tendons)",
+          "Articular discs / menisci (fibrocartilage plates partially or completely dividing joint cavity — prominent in stifle and temporomandibular joint) and marginal cartilage (fibrocartilage rim)",
+          "Ligaments (bone-to-bone white fibrous bands; contrast with tendons = muscle-to-bone): Intracapsular/intra-articular (e.g., stifle cruciate ligaments) vs. Extracapsular/periarticular (collateral, dorsal/palmar/plantar, annular, patellar)"
+        ],
+        "sourceCitations": [
+          {
+            "pdfFilename": "media_1795150986570_4cff52c3.pdf",
+            "deckTitle": "ARTICULAR SYSTEM",
+            "pdfPages": [
+              3,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          }
+        ],
+        "reviewFlags": [
+          "Slide p. 11 defines composite joint as 'two or more articular surfaces' (two surfaces = simple joint; composite = more than two).",
+          "Slide p. 12 describes synovial membrane as lined by 'endothelial cells'; histologically synovium is lined by synoviocytes (intimal cells), not true vascular endothelium."
+        ]
+      }
+    ],
+    "synovialMovements": {
+      "types": [
+        "Gliding / sliding (flat surfaces, e.g., carpus, tarsus)",
+        "Angular movements: flexion (reduces angle), extension (increases angle), abduction (away from median plane), adduction (toward median plane)",
+        "Rotary movements / rotation (around longitudinal axis, e.g., atlanto-axial joint)",
+        "Circumduction (segment traces a cone)",
+        "Protraction (advances limb cranially) and Retraction (moves limb caudally)"
+      ],
+      "axesClassification": [
+        "Uniaxial: movement in one plane only (hinge, pivot)",
+        "Biaxial: movement in two planes at right angles + circumduction (saddle, ellipsoidal)",
+        "Multi-axial: angular, rotation, and circumduction (ball-and-socket)"
+      ],
+      "articularSurfaceShapeClasses": [
+        "1. Arthrodia / Gliding joints (flat surfaces, e.g., carpus, tarsus)",
+        "2. Ginglymus / Hinge joints (flexion & extension, e.g., elbow; slide p. 21 also cites atlanto-occipital 'Yes joint')",
+        "3. Condyloid / Imperfect hinge joints (elliptical concavities, all movements except rotation, e.g., radiocarpal)",
+        "4. Enarthroses / Ball-and-socket (spheroid) joints (extensive multi-axial movement, e.g., hip, shoulder — note slide p. 22 says 'glenoid cavity (e.g. hip)', flagged: hip socket is acetabulum)",
+        "5. Trochoid / Pivot joints (rotation around axis, e.g., atlanto-axial 'No joint')",
+        "6. Ellipsoidal joint (longer in one axis than perpendicular axis, e.g., carpal joint)",
+        "7. Saddle / Sellar joint (convexo-concave surfaces, e.g., canine interphalangeal joints)",
+        "8. Plane joints (slight gliding between flat facets, e.g., vertebral articular processes)"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986570_4cff52c3.pdf",
+          "deckTitle": "ARTICULAR SYSTEM",
+          "pdfPages": [
+            17,
+            18,
+            19,
+            21,
+            22,
+            23,
+            24
+          ]
+        }
+      ]
+    }
+  },
+  "structures": [
+    {
+      "id": "canis.joint.temporomandibular",
+      "name": "Temporomandibular joint (TMJ)",
+      "commonName": "Jaw joint",
+      "group": "Axial joints — Head",
+      "bodyRegion": "Head (caudal jaw)",
+      "jointClass": "Synovial (condylar / modified hinge with articular disc)",
+      "articulatingBones": [
+        "canis.bone.mandible",
+        "canis.bone.temporal"
+      ],
+      "shortDefinition": "Synovial articulation between the condylar process of the mandible and the mandibular fossa of the squamous temporal bone, divided by a prominent fibrocartilaginous articular disc (meniscus).",
+      "keyLigamentsAndFeatures": [
+        "Articular disc (meniscus)",
+        "Retroarticular process supporting caudal margin"
+      ],
+      "clinicalSignificance": null,
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795146572740_778b1e18.pdf",
+          "deckTitle": "Bones of the Head",
+          "pdfPages": [
+            46,
+            47
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986570_4cff52c3.pdf",
+          "deckTitle": "ARTICULAR SYSTEM",
+          "pdfPages": [
+            16
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.joints.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-joints-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.184,
+          "y": 0.192,
+          "historicalPlateRef": null,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "primaryPlateId": "plate-b3-mandible-hyoid-teeth",
+      "specificParts": [
+        {
+          "partId": "canis.joint.temporomandibular.part.tmj_articular_disc",
+          "parentId": "canis.joint.temporomandibular",
+          "parentName": "Temporomandibular joint (TMJ)",
+          "structureType": "joint_ligament_part",
+          "index": 1,
+          "name": "Fibrocartilaginous Articular disc (Meniscus — dividing Dorsal & Ventral synovial compartments)",
+          "latinName": null,
+          "category": "articular_surface",
+          "description": "Thin biconcave fibrocartilage disc molded between the condylar process of the mandible and the mandibular fossa of the temporal bone, dividing the joint cavity into separate dorsal and ventral compartments.",
+          "attachmentsOrContents": [
+            "canis.bone.mandible",
+            "canis.bone.temporal"
+          ],
+          "plateId": "plate-b3-mandible-hyoid-teeth",
+          "x": 0.368,
+          "y": 0.142,
+          "px": 589,
+          "py": 156,
+          "zoomScale": 4.5,
+          "viewBox": "411 34 356 244"
+        },
+        {
+          "partId": "canis.joint.temporomandibular.part.tmj_lateral_ligament_capsule",
+          "parentId": "canis.joint.temporomandibular",
+          "parentName": "Temporomandibular joint (TMJ)",
+          "structureType": "joint_ligament_part",
+          "index": 2,
+          "name": "Lateral temporomandibular ligament & Joint capsule (+ Retroarticular process stop)",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Fibrous lateral thickening of the joint capsule preventing lateral displacement while the bony retroarticular process of the temporal bone prevents caudal luxation.",
+          "attachmentsOrContents": [
+            "canis.bone.mandible",
+            "canis.bone.temporal"
+          ],
+          "plateId": "plate-b3-mandible-hyoid-teeth",
+          "x": 0.516,
+          "y": 0.321,
+          "px": 826,
+          "py": 353,
+          "zoomScale": 4.5,
+          "viewBox": "648 231 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b3-mandible-hyoid-teeth",
+          "x": 0.435,
+          "y": 0.245,
+          "zoomScale": 2.4,
+          "viewBox": "363 41 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas"
+    },
+    {
+      "id": "canis.joint.skull_sutures_and_gomphosis",
+      "name": "Skull sutures & Dental gomphoses",
+      "commonName": "Fibrous head joints",
+      "group": "Axial joints — Head (fibrous)",
+      "bodyRegion": "Head (skull & dental alveoli)",
+      "jointClass": "Fibrous (synarthrosis — sutures & gomphosis)",
+      "articulatingBones": [
+        "canis.bone.frontal",
+        "canis.bone.parietal",
+        "canis.bone.temporal",
+        "canis.bone.nasal",
+        "canis.bone.maxilla",
+        "canis.bone.mandible"
+      ],
+      "shortDefinition": "Immovable fibrous joints of the canine head: cranial/facial sutures united by sutural ligaments (serrata, squamosa, plana/harmonia, foliata) and peg-and-socket dental gomphoses united by the periodontium.",
+      "keyLigamentsAndFeatures": [
+        "Sutural ligaments (often ossify with maturity)",
+        "Periodontium / periodontal ligaments"
+      ],
+      "clinicalSignificance": null,
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986570_4cff52c3.pdf",
+          "deckTitle": "ARTICULAR SYSTEM",
+          "pdfPages": [
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [],
+      "markerStatus": "unmapped_not_visible_in_current_2d_views",
+      "primaryPlateId": "plate-b2-skull-cranium-face",
+      "specificParts": [
+        {
+          "partId": "canis.joint.skull_sutures_and_gomphosis.part.serrate_squamous_plane_sutures",
+          "parentId": "canis.joint.skull_sutures_and_gomphosis",
+          "parentName": "Skull sutures & Dental gomphoses",
+          "structureType": "joint_ligament_part",
+          "index": 1,
+          "name": "Cranial & Facial Fibrous Sutures (Serrate, Squamous & Plane sutures + Spheno-occipital synchondrosis)",
+          "latinName": null,
+          "category": "articular_surface",
+          "description": "Immovable fibrous joints uniting adjacent flat skull bones via sutural ligaments, plus hyaline cartilage synchondroses in the basicranium (basioccipital-basisphenoid-presphenoid).",
+          "attachmentsOrContents": [
+            "canis.bone.frontal",
+            "canis.bone.parietal",
+            "canis.bone.temporal",
+            "canis.bone.nasal",
+            "canis.bone.maxilla",
+            "canis.bone.mandible"
+          ],
+          "plateId": "plate-b2-skull-cranium-face",
+          "x": 0.588,
+          "y": 0.132,
+          "px": 941,
+          "py": 145,
+          "zoomScale": 4.5,
+          "viewBox": "763 23 356 244"
+        },
+        {
+          "partId": "canis.joint.skull_sutures_and_gomphosis.part.periodontal_gomphosis",
+          "parentId": "canis.joint.skull_sutures_and_gomphosis",
+          "parentName": "Skull sutures & Dental gomphoses",
+          "structureType": "joint_ligament_part",
+          "index": 2,
+          "name": "Dental Gomphoses (Peg-and-socket Periodontal ligament anchoring 42 tooth roots in alveoli)",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Specialized fibrous joints anchoring the cementum of tooth roots into the maxillary, incisive, and mandibular dental alveoli via collagenous Sharpey's fibers.",
+          "attachmentsOrContents": [
+            "canis.bone.frontal",
+            "canis.bone.parietal",
+            "canis.bone.temporal",
+            "canis.bone.nasal",
+            "canis.bone.maxilla",
+            "canis.bone.mandible"
+          ],
+          "plateId": "plate-b2-skull-cranium-face",
+          "x": 0.736,
+          "y": 0.311,
+          "px": 1178,
+          "py": 342,
+          "zoomScale": 4.5,
+          "viewBox": "1000 220 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b2-skull-cranium-face",
+          "x": 0.655,
+          "y": 0.235,
+          "zoomScale": 2.4,
+          "viewBox": "715 30 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas"
+    },
+    {
+      "id": "canis.joint.atlanto_occipital",
+      "name": "Atlanto-occipital joint",
+      "commonName": "'Yes' joint (head-neck joint)",
+      "group": "Axial joints — Neck",
+      "bodyRegion": "Head-neck junction",
+      "jointClass": "Synovial (condylar / modified hinge)",
+      "articulatingBones": [
+        "canis.bone.occipital",
+        "canis.bone.atlas"
+      ],
+      "shortDefinition": "Condylar synovial joint acting as a modified hinge ('yes' joint) between the occipital condyles of the skull and the cranial articular foveae of the atlas (C1).",
+      "keyLigamentsAndFeatures": [
+        "Spacious joint capsule",
+        "Lateral atlanto-occipital ligaments",
+        "Dorsal/ventral atlanto-occipital membranes"
+      ],
+      "clinicalSignificance": "Atlanto-occipital space (cerebellomedullary cistern) is the primary anatomical site for canine cerebrospinal fluid (CSF) taps (p. 16).",
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_6e750390.pdf",
+          "deckTitle": "BONES OF THE NECK, VERTEBRAL COLUMN",
+          "pdfPages": [
+            15,
+            16,
+            20,
+            39,
+            40
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986570_4cff52c3.pdf",
+          "deckTitle": "ARTICULAR SYSTEM",
+          "pdfPages": [
+            21
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.joints.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-joints-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "midline/left",
+          "x": 0.222,
+          "y": 0.198,
+          "historicalPlateRef": null,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "primaryPlateId": "plate-b4-vertebrae-thorax",
+      "specificParts": [
+        {
+          "partId": "canis.joint.atlanto_occipital.part.dorsal_ventral_ao_membranes",
+          "parentId": "canis.joint.atlanto_occipital",
+          "parentName": "Atlanto-occipital joint",
+          "structureType": "joint_ligament_part",
+          "index": 1,
+          "name": "Dorsal & Ventral Atlanto-occipital membranes (Cisterna magna puncture site!)",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Fibrous membranes bridging the space between the foramen magnum and the dorsal/ventral arches of the atlas (C1); the dorsal membrane roofs the cerebellomedullary cistern (cisterna magna) used for CSF collection.",
+          "attachmentsOrContents": [
+            "canis.bone.occipital",
+            "canis.bone.atlas"
+          ],
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.055,
+          "y": 0.262,
+          "px": 88,
+          "py": 288,
+          "zoomScale": 4.5,
+          "viewBox": "0 166 356 244"
+        },
+        {
+          "partId": "canis.joint.atlanto_occipital.part.lateral_atlanto_occipital_ligaments",
+          "parentId": "canis.joint.atlanto_occipital",
+          "parentName": "Atlanto-occipital joint",
+          "structureType": "joint_ligament_part",
+          "index": 2,
+          "name": "Paired Lateral Atlanto-occipital ligaments & Communicated U-shaped Synovial capsule",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Strong lateral bands from the wings of the atlas to the paracondylar processes of the occipital bone, stabilizing the 'yes' (flexion/extension) hinge.",
+          "attachmentsOrContents": [
+            "canis.bone.occipital",
+            "canis.bone.atlas"
+          ],
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.169,
+          "y": 0.441,
+          "px": 270,
+          "py": 485,
+          "zoomScale": 4.5,
+          "viewBox": "92 363 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.088,
+          "y": 0.365,
+          "zoomScale": 2.4,
+          "viewBox": "0 173 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas"
+    },
+    {
+      "id": "canis.joint.atlanto_axial",
+      "name": "Atlanto-axial joint",
+      "commonName": "'No' joint (C1–C2 pivot joint)",
+      "group": "Axial joints — Neck",
+      "bodyRegion": "Cranial neck (C1–C2)",
+      "jointClass": "Synovial (pivot / trochoid, uniaxial)",
+      "articulatingBones": [
+        "canis.bone.atlas",
+        "canis.bone.axis"
+      ],
+      "shortDefinition": "Pivot synovial joint ('no' joint) between the atlas (C1) and axis (C2) allowing rotary side-to-side head movement around the dens.",
+      "keyLigamentsAndFeatures": [
+        "Loose joint capsule",
+        "Transverse ligament of the atlas (holds dens against ventral arch of atlas)",
+        "Apical ligament of the dens and paired alar ligaments (connect dens to ventral foramen magnum / occipital bone)",
+        "Dorsal atlantoaxial ligament"
+      ],
+      "clinicalSignificance": null,
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_6e750390.pdf",
+          "deckTitle": "BONES OF THE NECK, VERTEBRAL COLUMN",
+          "pdfPages": [
+            18,
+            20,
+            39,
+            40
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986570_4cff52c3.pdf",
+          "deckTitle": "ARTICULAR SYSTEM",
+          "pdfPages": [
+            18,
+            22,
+            24
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [
+        "SLIDE ERROR FLAGGED: Vertebral Column p. 39 says 'between the dens to the occipital bone'. The atlanto-axial joint articulates the atlas (C1) and axis (C2), though the apical and alar ligaments anchor the dens cranially to the occipital bone."
+      ],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.joints.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-joints-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "midline/left",
+          "x": 0.24,
+          "y": 0.22,
+          "historicalPlateRef": null,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "primaryPlateId": "plate-b4-vertebrae-thorax",
+      "specificParts": [
+        {
+          "partId": "canis.joint.atlanto_axial.part.transverse_ligament_of_atlas",
+          "parentId": "canis.joint.atlanto_axial",
+          "parentName": "Atlanto-axial joint",
+          "structureType": "joint_ligament_part",
+          "index": 1,
+          "name": "Transverse ligament of the atlas (Ligamentum transversum atlantis — holds Dens against Fovea dentis)",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Crucial strong transverse band crossing dorsally over the dens of the axis (C2) inside the ring of the atlas (C1) to prevent the dens from compressing the cervical spinal cord (absence/rupture causes fatal Atlanto-axial subluxation in toy breeds!).",
+          "attachmentsOrContents": [
+            "canis.bone.atlas",
+            "canis.bone.axis"
+          ],
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.168,
+          "y": 0.262,
+          "px": 269,
+          "py": 288,
+          "zoomScale": 4.5,
+          "viewBox": "91 166 356 244"
+        },
+        {
+          "partId": "canis.joint.atlanto_axial.part.apical_alar_ligaments_of_dens",
+          "parentId": "canis.joint.atlanto_axial",
+          "parentName": "Atlanto-axial joint",
+          "structureType": "joint_ligament_part",
+          "index": 2,
+          "name": "Apical ligament of the dens & Paired Alar ligaments (from Apex of Dens to Foramen magnum / Occipital condyles)",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Three short fan-like ligaments anchoring the tip of the dens of the axis cranially to the ventral floor of the foramen magnum and medial occipital condyles, checking excessive rotation.",
+          "attachmentsOrContents": [
+            "canis.bone.atlas",
+            "canis.bone.axis"
+          ],
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.322,
+          "y": 0.306,
+          "px": 515,
+          "py": 337,
+          "zoomScale": 4.5,
+          "viewBox": "337 215 356 244"
+        },
+        {
+          "partId": "canis.joint.atlanto_axial.part.dorsal_atlanto_axial_membrane",
+          "parentId": "canis.joint.atlanto_axial",
+          "parentName": "Atlanto-axial joint",
+          "structureType": "joint_ligament_part",
+          "index": 3,
+          "name": "Dorsal Atlanto-axial membrane & ligament",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Elastic dorsal band connecting the dorsal arch of the atlas to the cranial blade of the spinous process of the axis.",
+          "attachmentsOrContents": [
+            "canis.bone.atlas",
+            "canis.bone.axis"
+          ],
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.24,
+          "y": 0.51,
+          "px": 384,
+          "py": 561,
+          "zoomScale": 4.5,
+          "viewBox": "206 439 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.235,
+          "y": 0.365,
+          "zoomScale": 2.4,
+          "viewBox": "43 173 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas"
+    },
+    {
+      "id": "canis.joint.intervertebral",
+      "name": "Intervertebral joints & Spinal ligaments",
+      "commonName": "Spinal disc & facet joints",
+      "group": "Axial joints — Vertebral column",
+      "bodyRegion": "Vertebral column (C2–Cd)",
+      "jointClass": "Dual: Cartilaginous symphyses (intervertebral discs) + Synovial plane joints (articular processes)",
+      "articulatingBones": [
+        "canis.bone.cervical_vertebrae",
+        "canis.bone.thoracic_vertebrae",
+        "canis.bone.lumbar_vertebrae",
+        "canis.bone.sacrum",
+        "canis.bone.caudal_vertebrae"
+      ],
+      "shortDefinition": "Adjacent vertebrae form two sets of joints: fibrocartilaginous symphyses between bodies via intervertebral discs (annulus fibrosus + shock-absorbing nucleus pulposus) and synovial plane joints between cranial and caudal articular processes.",
+      "keyLigamentsAndFeatures": [
+        "Nuchal ligament: paired yellow elastic cord in dogs connecting axis (C2) spine to T1 spinous process (note p. 41 generally mentions 'upper cervical vertebrae or skull'; Fig. 2-8 p. 19 shows dog nuchal ligament from C2 to T1)",
+        "Supraspinous ligament: heavy band over spinous processes from T1 to caudal vertebrae",
+        "Interspinous ligaments: fibers between adjacent spinous processes",
+        "Interarcuate (yellow) ligaments: elastic ligaments filling dorsal spaces between adjacent vertebral arches",
+        "Ventral longitudinal ligament: ventral surface of vertebral bodies from axis to sacrum",
+        "Dorsal longitudinal ligament: floor of vertebral canal from axis to sacrum/caudal vertebrae (flagged p. 42 typo)"
+      ],
+      "clinicalSignificance": "Intervertebral Disc Disease (IVDD / prolapsed or slipped disc): rupture of the annulus fibrosus allows the nucleus pulposus to protrude dorsally and compress the spinal cord (p. 22).",
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_6e750390.pdf",
+          "deckTitle": "BONES OF THE NECK, VERTEBRAL COLUMN",
+          "pdfPages": [
+            8,
+            19,
+            22,
+            38,
+            40,
+            41,
+            42,
+            43,
+            44
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [
+        "SLIDE TYPO FLAGGED: Vertebral Column p. 42 states dorsal longitudinal ligament runs 'from the canal to the axis' (typo for along the floor of the vertebral canal from axis to sacrum/caudal vertebrae).",
+        "DOGS-SPECIFIC NUCHAL LIGAMENT NOTE: Slide p. 41 says 'upper cervical vertebrae or skull'; in dogs specifically (shown in Fig. 2-8 p. 19 & Fig. 2-84 p. 40), the nuchal ligament attaches to the spinous process of the axis (C2), not the skull."
+      ],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.joints.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-joints-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "midline/left",
+          "x": 0.558,
+          "y": 0.312,
+          "historicalPlateRef": null,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "primaryPlateId": "plate-b4-vertebrae-thorax",
+      "specificParts": [
+        {
+          "partId": "canis.joint.intervertebral.part.intervertebral_disc_annulus_nucleus",
+          "parentId": "canis.joint.intervertebral",
+          "parentName": "Intervertebral joints & Spinal ligaments",
+          "structureType": "joint_ligament_part",
+          "index": 1,
+          "name": "Intervertebral disc (Outer laminar Annulus fibrosus & Central gelatinous Nucleus pulposus — absent at C1–C2)",
+          "latinName": null,
+          "category": "articular_surface",
+          "description": "Fibrocartilaginous shock absorber uniting adjacent vertebral bodies from C2–C3 to the tail; dorsal herniation of the nucleus pulposus through the thinner dorsal annulus causes Intervertebral Disc Disease (IVDD).",
+          "attachmentsOrContents": [
+            "canis.bone.cervical_vertebrae",
+            "canis.bone.thoracic_vertebrae",
+            "canis.bone.lumbar_vertebrae",
+            "canis.bone.sacrum",
+            "canis.bone.caudal_vertebrae"
+          ],
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.688,
+          "y": 0.262,
+          "px": 1101,
+          "py": 288,
+          "zoomScale": 4.5,
+          "viewBox": "923 166 356 244"
+        },
+        {
+          "partId": "canis.joint.intervertebral.part.nuchal_ligament_canine_c2_to_t1",
+          "parentId": "canis.joint.intervertebral",
+          "parentName": "Intervertebral joints & Spinal ligaments",
+          "structureType": "joint_ligament_part",
+          "index": 2,
+          "name": "Canine Nuchal ligament (Ligamentum nuchae — Paired yellow elastic cord from Axis C2 spine to T1 spine; does NOT reach skull in dogs!)",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Paired yellow elastic cord spanning purely from the caudal tip of the spinous process of the axis (C2) to the summit of the first thoracic spinous process (T1) — unlike horses and cattle, in dogs it has NO attachment to the occipital bone and no lamellar part.",
+          "attachmentsOrContents": [
+            "canis.bone.cervical_vertebrae",
+            "canis.bone.thoracic_vertebrae",
+            "canis.bone.lumbar_vertebrae",
+            "canis.bone.sacrum",
+            "canis.bone.caudal_vertebrae"
+          ],
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.814,
+          "y": 0.251,
+          "px": 1302,
+          "py": 276,
+          "zoomScale": 4.5,
+          "viewBox": "1124 154 356 244"
+        },
+        {
+          "partId": "canis.joint.intervertebral.part.dorsal_ventral_longitudinal_ligaments",
+          "parentId": "canis.joint.intervertebral",
+          "parentName": "Intervertebral joints & Spinal ligaments",
+          "structureType": "joint_ligament_part",
+          "index": 3,
+          "name": "Dorsal longitudinal ligament (on floor of vertebral canal) & Ventral longitudinal ligament",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Continuous ribbons running along the dorsal floor of the vertebral canal (from dens of axis to sacrum/tail, reinforcing dorsal intervertebral discs) and along the ventral vertebral bodies (T5/T6 to sacrum).",
+          "attachmentsOrContents": [
+            "canis.bone.cervical_vertebrae",
+            "canis.bone.thoracic_vertebrae",
+            "canis.bone.lumbar_vertebrae",
+            "canis.bone.sacrum",
+            "canis.bone.caudal_vertebrae"
+          ],
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.836,
+          "y": 0.441,
+          "px": 1338,
+          "py": 485,
+          "zoomScale": 4.5,
+          "viewBox": "1160 363 356 244"
+        },
+        {
+          "partId": "canis.joint.intervertebral.part.supraspinous_interspinous_yellow_ligaments",
+          "parentId": "canis.joint.intervertebral",
+          "parentName": "Intervertebral joints & Spinal ligaments",
+          "structureType": "joint_ligament_part",
+          "index": 4,
+          "name": "Supraspinous ligament (T1 to Sacrum), Interspinous ligaments & Yellow (Interarcuate / Ligamenta flava) ligaments",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Fibrous and elastic sheets connecting spinous processes and neural arches along the thoracolumbar spine.",
+          "attachmentsOrContents": [
+            "canis.bone.cervical_vertebrae",
+            "canis.bone.thoracic_vertebrae",
+            "canis.bone.lumbar_vertebrae",
+            "canis.bone.sacrum",
+            "canis.bone.caudal_vertebrae"
+          ],
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.715,
+          "y": 0.497,
+          "px": 1144,
+          "py": 547,
+          "zoomScale": 4.5,
+          "viewBox": "966 425 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.755,
+          "y": 0.365,
+          "zoomScale": 2.4,
+          "viewBox": "875 173 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas"
+    },
+    {
+      "id": "canis.joint.costovertebral",
+      "name": "Costovertebral & Costotransverse joints",
+      "commonName": "Rib-to-spine joints",
+      "group": "Axial joints — Thorax",
+      "bodyRegion": "Dorsal thorax (rib-vertebra articulations)",
+      "jointClass": "Synovial (head = ball-and-socket/spheroid; tubercle = plane)",
+      "articulatingBones": [
+        "canis.bone.ribs",
+        "canis.bone.thoracic_vertebrae"
+      ],
+      "shortDefinition": "Two synovial articulations linking each rib to the thoracic spine: the rib head articulates with costal facets of adjacent vertebral bodies, and the rib tubercle forms a plane costotransverse joint with the same-numbered transverse process.",
+      "keyLigamentsAndFeatures": [
+        "Costotransverse ligament (between rib neck and transverse process)",
+        "Intercapital ligament: connects opposite rib heads through the intervertebral foramen across the floor of the vertebral canal (absent on 1st rib pair and last two pairs of ribs — pairs 1, 12, 13)"
+      ],
+      "clinicalSignificance": "Intercapital ligaments reinforce dorsal thoracic discs (T2–T10/T11), reducing dorsal disc herniation in that segment.",
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_6e750390.pdf",
+          "deckTitle": "BONES OF THE NECK, VERTEBRAL COLUMN",
+          "pdfPages": [
+            40,
+            45,
+            46,
+            48
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986564_0df517ee.pdf",
+          "deckTitle": "THORAX (Ribs, Sternum)",
+          "pdfPages": [
+            5,
+            6
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.joints.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-joints-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.435,
+          "y": 0.342,
+          "historicalPlateRef": null,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "primaryPlateId": "plate-b4-vertebrae-thorax",
+      "specificParts": [
+        {
+          "partId": "canis.joint.costovertebral.part.intercapital_conjugal_ligament",
+          "parentId": "canis.joint.costovertebral",
+          "parentName": "Costovertebral & Costotransverse joints",
+          "structureType": "joint_ligament_part",
+          "index": 1,
+          "name": "Intercapital (Conjugal / Intra-articular) ligament of rib heads (Ribs 2–10 — protects Thoracic discs T1–T10 from IVDD!)",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Transverse ligament connecting the left and right rib heads across the dorsal floor of the intervertebral disc inside the vertebral canal from Rib 2 to Rib 10 (this is why canine disc herniation is rare between T1 and T10 and concentrates caudally from T11 to L3!).",
+          "attachmentsOrContents": [
+            "canis.bone.ribs",
+            "canis.bone.thoracic_vertebrae"
+          ],
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.478,
+          "y": 0.422,
+          "px": 765,
+          "py": 464,
+          "zoomScale": 4.5,
+          "viewBox": "587 342 356 244"
+        },
+        {
+          "partId": "canis.joint.costovertebral.part.radiate_costotransverse_ligaments",
+          "parentId": "canis.joint.costovertebral",
+          "parentName": "Costovertebral & Costotransverse joints",
+          "structureType": "joint_ligament_part",
+          "index": 2,
+          "name": "Radiate ligament of rib head & Costotransverse ligament (of rib tubercle)",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Ventral fan-like radiate ligament stabilizing the costocentral joint and dorsal fibrous band stabilizing the costotransverse joint.",
+          "attachmentsOrContents": [
+            "canis.bone.ribs",
+            "canis.bone.thoracic_vertebrae"
+          ],
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.626,
+          "y": 0.601,
+          "px": 1002,
+          "py": 661,
+          "zoomScale": 4.5,
+          "viewBox": "824 539 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.545,
+          "y": 0.525,
+          "zoomScale": 2.4,
+          "viewBox": "539 349 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas"
+    },
+    {
+      "id": "canis.joint.sternocostal",
+      "name": "Sternocostal, Interchondral & Intersternal joints",
+      "commonName": "Rib-to-sternum joints",
+      "group": "Axial joints — Thorax",
+      "bodyRegion": "Ventral thorax",
+      "jointClass": "Synovial (sternocostal), Fibrous (interchondral), Cartilaginous (intersternal/costochondral)",
+      "articulatingBones": [
+        "canis.bone.costal_cartilage",
+        "canis.bone.sternum",
+        "canis.bone.ribs"
+      ],
+      "shortDefinition": "Articulations of the ventral thoracic cage: synovial sternocostal joints between sternal costal cartilages and sternum, fibrous interchondral joints along the costal arch, immovable cartilaginous intersternal joints between sternebrae, and non-synovial costochondral junctions.",
+      "keyLigamentsAndFeatures": [
+        "Sternocostal radiate ligaments, costoxiphoid ligaments, and sternal ligaments",
+        "Interchondral joints (slightly movable fibrous joints / syndesmoses forming costal arch)",
+        "Intersternal joints (immovable cartilaginous joints between sternebrae)",
+        "Costochondral junctions (non-synovial unions between bony ribs and costal cartilages)"
+      ],
+      "clinicalSignificance": null,
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_6e750390.pdf",
+          "deckTitle": "BONES OF THE NECK, VERTEBRAL COLUMN",
+          "pdfPages": [
+            47
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986564_0df517ee.pdf",
+          "deckTitle": "THORAX (Ribs, Sternum)",
+          "pdfPages": [
+            7,
+            8,
+            9
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [
+        "COUNT CONTRADICTION FLAGGED: Vertebral Column p. 47 says '1st eight costal cartilages and sternum', whereas Thorax p. 3 says 'first nine pair of ribs' articulate directly with the sternum. Verify 9 sternal pairs in dogs during veterinary review."
+      ],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.joints.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-joints-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.382,
+          "y": 0.538,
+          "historicalPlateRef": null,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "primaryPlateId": "plate-b4-vertebrae-thorax",
+      "specificParts": [
+        {
+          "partId": "canis.joint.sternocostal.part.sternocostal_radiate_capsules",
+          "parentId": "canis.joint.sternocostal",
+          "parentName": "Sternocostal, Interchondral & Intersternal joints",
+          "structureType": "joint_ligament_part",
+          "index": 1,
+          "name": "Sternocostal synovial joints (Costal cartilages 1–9 with Intersternebral cartilages) & Radiate sternocostal ligaments",
+          "latinName": null,
+          "category": "articular_surface",
+          "description": "Small synovial joints where the first 9 pairs of sternal costal cartilages articulate with the sternum.",
+          "attachmentsOrContents": [
+            "canis.bone.costal_cartilage",
+            "canis.bone.sternum",
+            "canis.bone.ribs"
+          ],
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.648,
+          "y": 0.672,
+          "px": 1037,
+          "py": 739,
+          "zoomScale": 4.5,
+          "viewBox": "859 617 356 244"
+        },
+        {
+          "partId": "canis.joint.sternocostal.part.internal_sternal_ligament_synchondroses",
+          "parentId": "canis.joint.sternocostal",
+          "parentName": "Sternocostal, Interchondral & Intersternal joints",
+          "structureType": "joint_ligament_part",
+          "index": 2,
+          "name": "Intersternebral synchondroses & Dorsal Internal sternal ligament (3 bands)",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Persistent fibrocartilaginous unions between the 8 sternebrae reinforced on the dorsal (thoracic) surface by the three-branched internal sternal ligament.",
+          "attachmentsOrContents": [
+            "canis.bone.costal_cartilage",
+            "canis.bone.sternum",
+            "canis.bone.ribs"
+          ],
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.796,
+          "y": 0.851,
+          "px": 1274,
+          "py": 936,
+          "zoomScale": 4.5,
+          "viewBox": "1096 814 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b4-vertebrae-thorax",
+          "x": 0.715,
+          "y": 0.775,
+          "zoomScale": 2.4,
+          "viewBox": "811 624 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas"
+    },
+    {
+      "id": "canis.joint.shoulder",
+      "name": "Shoulder joint (Glenohumeral / Scapulohumeral joint)",
+      "commonName": "Shoulder joint",
+      "group": "Thoracic limb joints",
+      "bodyRegion": "Thoracic limb — Shoulder",
+      "jointClass": "Synovial (ball-and-socket / spheroid, multi-axial, simple)",
+      "articulatingBones": [
+        "canis.bone.scapula",
+        "canis.bone.humerus"
+      ],
+      "shortDefinition": "Ball-and-socket synovial joint between the glenoid cavity of the scapula and the head of the humerus; capable of universal movement but mainly performs flexion and extension in dogs.",
+      "keyLigamentsAndFeatures": [
+        "Loose humeral joint capsule (no true collateral ligaments; thickened locally into medial and lateral glenohumeral ligaments; cuff muscles provide main stability)",
+        "Joint capsule surrounds the biceps brachii tendon of origin in the intertubercular groove to form its tendon sheath",
+        "Transverse humeral retinaculum (collagenous band retaining the biceps brachii tendon in the intertubercular groove)"
+      ],
+      "clinicalSignificance": "Osteochondrosis / Osteochondritis dissecans (OCD): failure of endochondral ossification of articular cartilage, most commonly on the caudal humeral head in young large-breed dogs (p. 45).",
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            43,
+            44,
+            45
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986570_4cff52c3.pdf",
+          "deckTitle": "ARTICULAR SYSTEM",
+          "pdfPages": [
+            11
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.joints.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-joints-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.278,
+          "y": 0.442,
+          "historicalPlateRef": null,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "primaryPlateId": "plate-m8-hindlimb-crus-pes-joints",
+      "specificParts": [
+        {
+          "partId": "canis.joint.shoulder.part.medial_lateral_glenohumeral_ligaments",
+          "parentId": "canis.joint.shoulder",
+          "parentName": "Shoulder joint (Glenohumeral / Scapulohumeral joint)",
+          "structureType": "joint_ligament_part",
+          "index": 1,
+          "name": "Medial (Y-shaped) & Lateral Glenohumeral ligaments (Intrinsic capsular thickenings)",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Collagenous thickenings within the medial and lateral walls of the shoulder joint capsule (no true extrinsic collateral ligaments exist in the shoulder; instead, infraspinatus, supraspinatus, subscapularis, and coracobrachialis act as active contractile collateral ligaments).",
+          "attachmentsOrContents": [
+            "canis.bone.scapula",
+            "canis.bone.humerus"
+          ],
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.134,
+          "y": 0.223,
+          "px": 214,
+          "py": 245,
+          "zoomScale": 4.5,
+          "viewBox": "36 123 356 244"
+        },
+        {
+          "partId": "canis.joint.shoulder.part.transverse_humeral_retinaculum_bicipital_sheath",
+          "parentId": "canis.joint.shoulder",
+          "parentName": "Shoulder joint (Glenohumeral / Scapulohumeral joint)",
+          "structureType": "joint_ligament_part",
+          "index": 2,
+          "name": "Transverse humeral retinaculum & Intertubercular synovial sheath (for Biceps brachii tendon)",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Heavy transverse fibrous bridge spanning between the greater and lesser tubercles of the humerus to hold the biceps brachii tendon and its synovial extension inside the intertubercular groove.",
+          "attachmentsOrContents": [
+            "canis.bone.scapula",
+            "canis.bone.humerus"
+          ],
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.209,
+          "y": 0.292,
+          "px": 334,
+          "py": 321,
+          "zoomScale": 4.5,
+          "viewBox": "156 199 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.168,
+          "y": 0.263,
+          "zoomScale": 2.4,
+          "viewBox": "0 60 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas"
+    },
+    {
+      "id": "canis.joint.elbow",
+      "name": "Elbow joint (Cubiti / Humeroradioulnar joint)",
+      "commonName": "Elbow joint",
+      "group": "Thoracic limb joints",
+      "bodyRegion": "Thoracic limb — Elbow",
+      "jointClass": "Synovial (compound hinge / ginglymus, uniaxial)",
+      "articulatingBones": [
+        "canis.bone.humerus",
+        "canis.bone.radius",
+        "canis.bone.ulna"
+      ],
+      "shortDefinition": "Compound hinge synovial joint formed by the humeral condyle articulating with the proximal radius and ulna (plus proximal radioulnar articulation) permitting flexion and extension.",
+      "keyLigamentsAndFeatures": [
+        "Lateral and medial collateral ligaments (cranial and caudal crura)",
+        "Annular ligament (stabilizes radial head within radial notch of ulna)",
+        "Interosseous ligament and interosseous membrane uniting radius and ulna (plus distal radioulnar joint distally)",
+        "Oblique ligament"
+      ],
+      "clinicalSignificance": "Elbow luxation (uncommon due to anconeal process locking into olecranon fossa), Elbow dysplasia / Ununited anconeal process (UAP) / Fragmented medial coronoid process, and Olecranon bursitis ('Capped elbow' / hygroma — fluid-filled cavity over olecranon bursa) (pp. 29, 48–50).",
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            29,
+            46,
+            47,
+            48,
+            49,
+            50
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986570_4cff52c3.pdf",
+          "deckTitle": "ARTICULAR SYSTEM",
+          "pdfPages": [
+            21
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [
+        "EMBEDDED GRAPHIC ERROR FLAGGED: Marketing graphic on Appendicular p. 29 wrongly states 'Elbow joints in dogs work as a ball and socket'; correct classification on p. 46 is compound hinge (ginglymus)."
+      ],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.joints.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-joints-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.348,
+          "y": 0.592,
+          "historicalPlateRef": null,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "primaryPlateId": "plate-m8-hindlimb-crus-pes-joints",
+      "specificParts": [
+        {
+          "partId": "canis.joint.elbow.part.medial_lateral_collateral_ligaments_elbow",
+          "parentId": "canis.joint.elbow",
+          "parentName": "Elbow joint (Cubiti / Humeroradioulnar joint)",
+          "structureType": "joint_ligament_part",
+          "index": 1,
+          "name": "Medial & Lateral Collateral ligaments of the elbow (each dividing into Cranial Radial & Caudal Ulnar crura)",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Strong cord-like ligaments arising from the medial and lateral humeral epicondyles and splitting distally to attach to both the radius and ulna, restricting elbow motion strictly to a sagittal hinge.",
+          "attachmentsOrContents": [
+            "canis.bone.humerus",
+            "canis.bone.radius",
+            "canis.bone.ulna"
+          ],
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.24,
+          "y": 0.223,
+          "px": 384,
+          "py": 245,
+          "zoomScale": 4.5,
+          "viewBox": "206 123 356 244"
+        },
+        {
+          "partId": "canis.joint.elbow.part.annular_ligament_of_radius",
+          "parentId": "canis.joint.elbow",
+          "parentName": "Elbow joint (Cubiti / Humeroradioulnar joint)",
+          "structureType": "joint_ligament_part",
+          "index": 2,
+          "name": "Annular ligament of the radius (Ligamentum anulare radii — rings Radial head into Ulnar radial notch)",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Transverse cranial band attached to the medial and lateral coronoid processes of the ulna, forming a complete ring around the neck/head of the radius that permits rotational pronation and supination.",
+          "attachmentsOrContents": [
+            "canis.bone.humerus",
+            "canis.bone.radius",
+            "canis.bone.ulna"
+          ],
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.318,
+          "y": 0.24,
+          "px": 509,
+          "py": 264,
+          "zoomScale": 4.5,
+          "viewBox": "331 142 356 244"
+        },
+        {
+          "partId": "canis.joint.elbow.part.oblique_olecranon_interosseous_ligaments",
+          "parentId": "canis.joint.elbow",
+          "parentName": "Elbow joint (Cubiti / Humeroradioulnar joint)",
+          "structureType": "joint_ligament_part",
+          "index": 3,
+          "name": "Oblique (Cranial capsular) ligament, Elastic Olecranon ligament & Proximal Interosseous ligament of forearm",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Cranial oblique band crossing above the supratrochlear foramen, elastic dorsal band from medial supracondylar ridge to anconeal process, and the extremely thick short interosseous ligament uniting the proximal third of the radius and ulna.",
+          "attachmentsOrContents": [
+            "canis.bone.humerus",
+            "canis.bone.radius",
+            "canis.bone.ulna"
+          ],
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.277,
+          "y": 0.319,
+          "px": 443,
+          "py": 351,
+          "zoomScale": 4.5,
+          "viewBox": "265 229 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.274,
+          "y": 0.263,
+          "zoomScale": 2.4,
+          "viewBox": "105 60 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas"
+    },
+    {
+      "id": "canis.joint.carpal",
+      "name": "Carpal joints (Wrist)",
+      "commonName": "Wrist joint",
+      "group": "Thoracic limb joints",
+      "bodyRegion": "Thoracic limb — Carpus",
+      "jointClass": "Synovial (composite/compound hinge & plane gliding)",
+      "articulatingBones": [
+        "canis.bone.radius",
+        "canis.bone.ulna",
+        "canis.bone.carpus",
+        "canis.bone.metacarpals"
+      ],
+      "shortDefinition": "Composite synovial joint comprising three main transverse levels — antebrachiocarpal, middle carpal (communicates with carpometacarpal), and carpometacarpal joints — plus plane intercarpal and intermetacarpal joints.",
+      "keyLigamentsAndFeatures": [
+        "Antebrachiocarpal joint (distal radius/ulna with proximal carpal row)",
+        "Middle carpal joint (between proximal and distal carpal rows)",
+        "Carpometacarpal, intercarpal, and intermetacarpal joints",
+        "Medial and lateral collateral ligaments, palmar carpal ligament, and flexor retinaculum (enclosing the carpal canal)"
+      ],
+      "clinicalSignificance": "Carpal valgus ('knocked knees' — lateral deviation distal to carpus) and Carpal varus ('bow-legged' — medial deviation distal to carpus) (p. 54).",
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            51,
+            52,
+            53,
+            54
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986570_4cff52c3.pdf",
+          "deckTitle": "ARTICULAR SYSTEM",
+          "pdfPages": [
+            11,
+            21,
+            22,
+            24
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [
+        "Equine 'carpitis / popped knees' note on p. 54 excluded from dog-only clinical text."
+      ],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.joints.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-joints-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.354,
+          "y": 0.798,
+          "historicalPlateRef": null,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "primaryPlateId": "plate-m8-hindlimb-crus-pes-joints",
+      "specificParts": [
+        {
+          "partId": "canis.joint.carpal.part.three_carpal_joint_levels",
+          "parentId": "canis.joint.carpal",
+          "parentName": "Carpal joints (Wrist)",
+          "structureType": "joint_ligament_part",
+          "index": 1,
+          "name": "Three Carpal Joint Levels: Antebrachiocarpal (~85% motion, separate sac), Middle carpal (~15% motion) & Carpometacarpal (communicating sacs)",
+          "latinName": null,
+          "category": "articular_surface",
+          "description": "Composite three-level hinge; the proximal antebrachiocarpal joint has its own isolated synovial cavity, whereas the middle carpal and carpometacarpal cavities communicate.",
+          "attachmentsOrContents": [
+            "canis.bone.radius",
+            "canis.bone.ulna",
+            "canis.bone.carpus",
+            "canis.bone.metacarpals"
+          ],
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.345,
+          "y": 0.223,
+          "px": 552,
+          "py": 245,
+          "zoomScale": 4.5,
+          "viewBox": "374 123 356 244"
+        },
+        {
+          "partId": "canis.joint.carpal.part.palmar_carpal_fibrocartilage_flexor_retinaculum",
+          "parentId": "canis.joint.carpal",
+          "parentName": "Carpal joints (Wrist)",
+          "structureType": "joint_ligament_part",
+          "index": 2,
+          "name": "Palmar carpal fibrocartilage, Flexor retinaculum (Transverse carpal ligament) & Accessorio-metacarpal ligaments (preventing carpal hyperextension)",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Dense palmar fibrocartilage plate and check ligaments from the accessory carpal bone to Metacarpals IV & V that support the normal ~10–15° hyperextended standing posture of the canine carpus (rupture causes dropped/plantigrade carpus!).",
+          "attachmentsOrContents": [
+            "canis.bone.radius",
+            "canis.bone.ulna",
+            "canis.bone.carpus",
+            "canis.bone.metacarpals"
+          ],
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.42,
+          "y": 0.292,
+          "px": 672,
+          "py": 321,
+          "zoomScale": 4.5,
+          "viewBox": "494 199 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.379,
+          "y": 0.263,
+          "zoomScale": 2.4,
+          "viewBox": "273 60 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas"
+    },
+    {
+      "id": "canis.joint.metacarpophalangeal",
+      "name": "Metacarpophalangeal joints (MCP)",
+      "commonName": "Forepaw knuckle joints",
+      "group": "Thoracic limb joints — Digits",
+      "bodyRegion": "Thoracic limb — Forepaw",
+      "jointClass": "Synovial (hinge / condylar)",
+      "articulatingBones": [
+        "canis.bone.metacarpals",
+        "canis.bone.phalanges_manus"
+      ],
+      "shortDefinition": "Synovial articulations between the distal heads of the metacarpal bones, the proximal phalanges, and the paired palmar proximal sesamoid bones.",
+      "keyLigamentsAndFeatures": [
+        "Collateral ligaments",
+        "Paired palmar proximal sesamoid bones and dorsal sesamoid bone"
+      ],
+      "clinicalSignificance": null,
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            55,
+            56
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986570_4cff52c3.pdf",
+          "deckTitle": "ARTICULAR SYSTEM",
+          "pdfPages": [
+            24
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.joints.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-joints-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.342,
+          "y": 0.878,
+          "historicalPlateRef": null,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "primaryPlateId": "plate-m8-hindlimb-crus-pes-joints",
+      "specificParts": [
+        {
+          "partId": "canis.joint.metacarpophalangeal.part.mcp_collateral_palmar_sesamoidean_ligaments",
+          "parentId": "canis.joint.metacarpophalangeal",
+          "parentName": "Metacarpophalangeal joints (MCP)",
+          "structureType": "joint_ligament_part",
+          "index": 1,
+          "name": "Medial/Lateral Collateral ligaments & Palmar/Cruciate/Collateral Sesamoidean ligaments (at MCP I–V)",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Ligamentous apparatus suspending and anchoring the paired palmar proximal sesamoid bones and dorsal sesamoids at each metacarpophalangeal knuckle.",
+          "attachmentsOrContents": [
+            "canis.bone.metacarpals",
+            "canis.bone.phalanges_manus"
+          ],
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.451,
+          "y": 0.223,
+          "px": 722,
+          "py": 245,
+          "zoomScale": 4.5,
+          "viewBox": "544 123 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.485,
+          "y": 0.263,
+          "zoomScale": 2.4,
+          "viewBox": "443 60 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas"
+    },
+    {
+      "id": "canis.joint.interphalangeal_manus",
+      "name": "Interphalangeal joints of the Forepaw (PIP & DIP)",
+      "commonName": "Forepaw toe joints",
+      "group": "Thoracic limb joints — Digits",
+      "bodyRegion": "Thoracic limb — Forepaw digits",
+      "jointClass": "Synovial (saddle / sellar joints)",
+      "articulatingBones": [
+        "canis.bone.phalanges_manus"
+      ],
+      "shortDefinition": "Saddle-type synovial joints of the forepaw toes: proximal interphalangeal (PIP) joint between proximal and middle phalanges, and distal interphalangeal (DIP) joint between middle and distal phalanges.",
+      "keyLigamentsAndFeatures": [
+        "Collateral ligaments",
+        "Dorsal elastic ligaments (at DIP)"
+      ],
+      "clinicalSignificance": null,
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            55,
+            56
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986570_4cff52c3.pdf",
+          "deckTitle": "ARTICULAR SYSTEM",
+          "pdfPages": [
+            23,
+            24
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.joints.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-joints-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.318,
+          "y": 0.902,
+          "historicalPlateRef": null,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "primaryPlateId": "plate-m8-hindlimb-crus-pes-joints",
+      "specificParts": [
+        {
+          "partId": "canis.joint.interphalangeal_manus.part.pip_dip_collateral_dorsal_elastic_ligaments",
+          "parentId": "canis.joint.interphalangeal_manus",
+          "parentName": "Interphalangeal joints of the Forepaw (PIP & DIP)",
+          "structureType": "joint_ligament_part",
+          "index": 1,
+          "name": "PIP & DIP Collateral ligaments & Paired Dorsal Elastic ligaments (holding claws passively retracted off the ground)",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Two yellow elastic cords extending from the proximal tuberosities of the middle phalanx (P2) to the dorsal ungual crest of the distal phalanx (P3) to passively retract the claws slightly during rest.",
+          "attachmentsOrContents": [
+            "canis.bone.phalanges_manus"
+          ],
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.557,
+          "y": 0.223,
+          "px": 891,
+          "py": 245,
+          "zoomScale": 4.5,
+          "viewBox": "713 123 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.591,
+          "y": 0.263,
+          "zoomScale": 2.4,
+          "viewBox": "612 60 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas"
+    },
+    {
+      "id": "canis.joint.sacroiliac",
+      "name": "Sacroiliac joint",
+      "commonName": "Sacrum-to-pelvis joint",
+      "group": "Pelvic limb joints — Pelvis",
+      "bodyRegion": "Pelvic limb — Croup / dorsal pelvis",
+      "jointClass": "Combined synovial + cartilaginous/fibrous (fibrosynovial / synchondrosis, relatively immovable)",
+      "articulatingBones": [
+        "canis.bone.sacrum",
+        "canis.bone.ilium"
+      ],
+      "shortDefinition": "Relatively immovable combined synovial and fibrocartilaginous articulation uniting the auricular surfaces of the wings of the sacrum and ilium.",
+      "keyLigamentsAndFeatures": [
+        "Dorsal and ventral sacroiliac ligaments",
+        "Sacrotuberous ligament (strong fibrous cord in dogs extending from caudal sacrum and 1st caudal vertebra to the ischiatic tuberosity)"
+      ],
+      "clinicalSignificance": null,
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            71,
+            72,
+            73
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986568_6e750390.pdf",
+          "deckTitle": "BONES OF THE NECK, VERTEBRAL COLUMN",
+          "pdfPages": [
+            32
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [
+        "Non-canine ox pelvis diagram (Fig. III-33) on p. 72 excluded from canine notes."
+      ],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.joints.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-joints-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.708,
+          "y": 0.304,
+          "historicalPlateRef": null,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "primaryPlateId": "plate-m8-hindlimb-crus-pes-joints",
+      "specificParts": [
+        {
+          "partId": "canis.joint.sacroiliac.part.dorsal_ventral_sacroiliac_ligaments",
+          "parentId": "canis.joint.sacroiliac",
+          "parentName": "Sacroiliac joint",
+          "structureType": "joint_ligament_part",
+          "index": 1,
+          "name": "Short & Long Dorsal Sacroiliac ligaments, Ventral Sacroiliac ligaments & Interosseous fibrocartilage",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Dense collagenous bands binding the auricular surfaces and iliac tuberosity of the ilium to the wing and crests of the sacrum to transmit hindlimb propulsive thrust to the spine.",
+          "attachmentsOrContents": [
+            "canis.bone.sacrum",
+            "canis.bone.ilium"
+          ],
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.662,
+          "y": 0.223,
+          "px": 1059,
+          "py": 245,
+          "zoomScale": 4.5,
+          "viewBox": "881 123 356 244"
+        },
+        {
+          "partId": "canis.joint.sacroiliac.part.sacrotuberous_ligament_canine",
+          "parentId": "canis.joint.sacroiliac",
+          "parentName": "Sacroiliac joint",
+          "structureType": "joint_ligament_part",
+          "index": 2,
+          "name": "Sacrotuberous ligament (Ligamentum sacrotuberale — Strong fibrous cord from S3/Cd1 to Lateral Ischiatic tuberosity; PRESENT in dogs, ABSENT in cats!)",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Thick, palpable fibrous cord spanning the caudolateral pelvic wall from the transverse process of S3 and Cd1 to the lateral angle of the ischiatic tuberosity; provides origin to biceps femoris, superficial gluteal, piriformis, and abductor cruris caudalis (landmark for sciatic nerve and perineal hernia repair; absent in cats!).",
+          "attachmentsOrContents": [
+            "canis.bone.sacrum",
+            "canis.bone.ilium"
+          ],
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.737,
+          "y": 0.292,
+          "px": 1179,
+          "py": 321,
+          "zoomScale": 4.5,
+          "viewBox": "1001 199 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.696,
+          "y": 0.263,
+          "zoomScale": 2.4,
+          "viewBox": "780 60 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas"
+    },
+    {
+      "id": "canis.joint.pelvic_symphysis",
+      "name": "Pelvic symphysis",
+      "commonName": "Ventral midline pelvic union",
+      "group": "Pelvic limb joints — Pelvis",
+      "bodyRegion": "Pelvic limb — Ventral pelvis",
+      "jointClass": "Cartilaginous (symphysis — fibrocartilaginous; often ossifies to synostosis with age)",
+      "articulatingBones": [
+        "canis.bone.pubis",
+        "canis.bone.ischium"
+      ],
+      "shortDefinition": "Median fibrocartilaginous joint uniting the right and left pubic bones (symphysis pubis) and ischial bones (symphysis ischii) along the ventral floor of the pelvis.",
+      "keyLigamentsAndFeatures": [
+        "Symphysis pubis + Symphysis ischii"
+      ],
+      "clinicalSignificance": null,
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            57,
+            61
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986570_4cff52c3.pdf",
+          "deckTitle": "ARTICULAR SYSTEM",
+          "pdfPages": [
+            9
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [],
+      "markerStatus": "unmapped_not_visible_in_current_2d_views",
+      "primaryPlateId": "plate-b7-pelvis-femur",
+      "specificParts": [
+        {
+          "partId": "canis.joint.pelvic_symphysis.part.pubic_ischiatic_symphysis_arcuate_ligament",
+          "parentId": "canis.joint.pelvic_symphysis",
+          "parentName": "Pelvic symphysis",
+          "structureType": "joint_ligament_part",
+          "index": 1,
+          "name": "Pubic symphysis (Cranial), Ischiatic symphysis (Caudal) & Arcuate ischiatic ligament",
+          "latinName": null,
+          "category": "articular_surface",
+          "description": "Ventral midline fibrocartilaginous joint uniting the left and right os coxae, reinforced caudally along the ischiatic arch by the arcuate ischiatic ligament.",
+          "attachmentsOrContents": [
+            "canis.bone.pubis",
+            "canis.bone.ischium"
+          ],
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.248,
+          "y": 0.642,
+          "px": 397,
+          "py": 706,
+          "zoomScale": 4.5,
+          "viewBox": "219 584 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b7-pelvis-femur",
+          "x": 0.315,
+          "y": 0.745,
+          "zoomScale": 2.4,
+          "viewBox": "171 591 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas"
+    },
+    {
+      "id": "canis.joint.hip",
+      "name": "Hip joint (Coxofemoral joint)",
+      "commonName": "Hip joint",
+      "group": "Pelvic limb joints",
+      "bodyRegion": "Pelvic limb — Hip",
+      "jointClass": "Synovial (ball-and-socket / spheroid, multi-axial)",
+      "articulatingBones": [
+        "canis.bone.os_coxae",
+        "canis.bone.femur"
+      ],
+      "shortDefinition": "Freely movable ball-and-socket synovial joint between the femoral head and the deep acetabulum of the os coxae, permitting universal movement.",
+      "keyLigamentsAndFeatures": [
+        "No collateral ligaments",
+        "Ligament of the head of the femur (round ligament): short intracapsular ligament connecting the acetabular fossa to the fovea capitis femoris",
+        "Transverse acetabular ligament (bridges acetabular notch)",
+        "Articular capsule"
+      ],
+      "clinicalSignificance": "Canine Hip Dysplasia: developmental malformation with shallow acetabular socket and deformed/subluxating femoral head leading to osteoarthritis (Skeletal System pp. 23–24).",
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            62,
+            73
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986573_b88d74f5.pdf",
+          "deckTitle": "SKELETAL SYSTEM",
+          "pdfPages": [
+            19,
+            23,
+            24
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986570_4cff52c3.pdf",
+          "deckTitle": "ARTICULAR SYSTEM",
+          "pdfPages": [
+            22,
+            24
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [
+        "SLIDE ERROR FLAGGED: Articular System p. 22 describes ball-and-socket joints as received into a 'glenoid cavity (e.g. hip)'; the hip socket is the acetabulum (cotyloid cavity)."
+      ],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.joints.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-joints-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.745,
+          "y": 0.374,
+          "historicalPlateRef": null,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "primaryPlateId": "plate-m8-hindlimb-crus-pes-joints",
+      "specificParts": [
+        {
+          "partId": "canis.joint.hip.part.ligament_of_head_of_femur_round",
+          "parentId": "canis.joint.hip",
+          "parentName": "Hip joint (Coxofemoral joint)",
+          "structureType": "joint_ligament_part",
+          "index": 1,
+          "name": "Ligament of the head of the femur (Round ligament / Ligamentum capitis ossis femoris — from Acetabular fossa to Fovea capitis)",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Strong intracapsular (extrasynovial) flattened cord extending from the acetabular fossa and transverse acetabular ligament into the fovea capitis of the femoral head (primary internal check against coxofemoral luxation; stretched/ruptured in Hip Dysplasia).",
+          "attachmentsOrContents": [
+            "canis.bone.os_coxae",
+            "canis.bone.femur"
+          ],
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.768,
+          "y": 0.223,
+          "px": 1229,
+          "py": 245,
+          "zoomScale": 4.5,
+          "viewBox": "1051 123 356 244"
+        },
+        {
+          "partId": "canis.joint.hip.part.transverse_acetabular_ligament_labrum_zona",
+          "parentId": "canis.joint.hip",
+          "parentName": "Hip joint (Coxofemoral joint)",
+          "structureType": "joint_ligament_part",
+          "index": 2,
+          "name": "Transverse acetabular ligament (bridging Acetabular notch), Acetabular lip (Labrum) & Joint capsule (Zona orbicularis)",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Fibrocartilaginous bridge completing the ventral rim of the acetabular socket over the acetabular notch, continuous with the acetabular labrum and circular capsular fibers (zona orbicularis).",
+          "attachmentsOrContents": [
+            "canis.bone.os_coxae",
+            "canis.bone.femur"
+          ],
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.843,
+          "y": 0.292,
+          "px": 1349,
+          "py": 321,
+          "zoomScale": 4.5,
+          "viewBox": "1171 199 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.802,
+          "y": 0.263,
+          "zoomScale": 2.4,
+          "viewBox": "933 60 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas"
+    },
+    {
+      "id": "canis.joint.stifle",
+      "name": "Stifle joint (Genual articulation)",
+      "commonName": "Knee joint",
+      "group": "Pelvic limb joints",
+      "bodyRegion": "Pelvic limb — Stifle (knee)",
+      "jointClass": "Synovial (compound condylar / hinge)",
+      "articulatingBones": [
+        "canis.bone.femur",
+        "canis.bone.patella",
+        "canis.bone.tibia"
+      ],
+      "shortDefinition": "Complex compound synovial joint consisting of the femoropatellar joint (patella gliding on femoral trochlea) and femorotibial joint (femoral condyles articulating with tibial condyles via paired crescentic menisci).",
+      "keyLigamentsAndFeatures": [
+        "Medial and lateral menisci (crescentic fibrocartilaginous discs cushioning femoral and tibial condyles)",
+        "Patellar ligament (continuation of quadriceps tendon from patella to tibial tuberosity) and femoropatellar ligaments",
+        "Medial and lateral collateral ligaments (lateral connects lateral femoral epicondyle to fibular head)",
+        "Cranial cruciate ligament (intracapsular: caudolateral intercondylar femur to cranial tibia — prevents cranial tibial thrust/drawer)",
+        "Caudal cruciate ligament (intracapsular: caudomedial femur to caudal tibia)",
+        "Meniscofemoral ligament (femoral ligament of lateral meniscus — connects lateral meniscus to femur) and transverse ligament of menisci"
+      ],
+      "clinicalSignificance": "Cranial cruciate ligament (CCL) rupture (common cause of hindlimb instability and osteoarthritis in dogs, Articular p. 15), Patellar luxation (medial or lateral displacement out of trochlea), and Gonitis (stifle inflammation) (Appendicular p. 77).",
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            74,
+            75,
+            76,
+            77
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986570_4cff52c3.pdf",
+          "deckTitle": "ARTICULAR SYSTEM",
+          "pdfPages": [
+            15,
+            16,
+            24
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [
+        "SLIDE TYPO FLAGGED: Appendicular p. 75 says 'Medial collateral ligaments — strong stabilizing band on the medial and lateral side of stifle' (meant medial side only).",
+        "SLIDE TYPO & SPECIES NOTE FLAGGED: Appendicular p. 77 mentions 'Upward fixation of the patella — medial ridge of the femoral patella' (typo for femoral trochlea; upward fixation is mainly an equine/bovine condition, whereas patellar luxation is the classic canine condition)."
+      ],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.joints.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-joints-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.745,
+          "y": 0.574,
+          "historicalPlateRef": null,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "primaryPlateId": "plate-m8-hindlimb-crus-pes-joints",
+      "specificParts": [
+        {
+          "partId": "canis.joint.stifle.part.cranial_cruciate_ligament_ccl",
+          "parentId": "canis.joint.stifle",
+          "parentName": "Stifle joint (Genual articulation)",
+          "structureType": "joint_ligament_part",
+          "index": 1,
+          "name": "Cranial cruciate ligament (CCL / Ligamentum cruciatum craniale — Caudomedial Lateral femoral condyle to Cranial intercondylar area of Tibia)",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Most clinically important ligament in canine orthopedics: runs craniomedially and distally to prevent cranial drawer displacement of the tibia, internal tibial rotation, and stifle hyperextension (rupture causes positive Cranial Drawer & Tibial Compression tests!).",
+          "attachmentsOrContents": [
+            "canis.bone.femur",
+            "canis.bone.patella",
+            "canis.bone.tibia"
+          ],
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.174,
+          "y": 0.387,
+          "px": 278,
+          "py": 426,
+          "zoomScale": 4.5,
+          "viewBox": "100 304 356 244"
+        },
+        {
+          "partId": "canis.joint.stifle.part.caudal_cruciate_ligament",
+          "parentId": "canis.joint.stifle",
+          "parentName": "Stifle joint (Genual articulation)",
+          "structureType": "joint_ligament_part",
+          "index": 2,
+          "name": "Caudal cruciate ligament (Ligamentum cruciatum caudale — Lateral Medial femoral condyle to Medial Popliteal notch of Tibia)",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Slightly longer and heavier than the cranial cruciate; passes caudodistally medial to the CCL to prevent caudal displacement of the tibia.",
+          "attachmentsOrContents": [
+            "canis.bone.femur",
+            "canis.bone.patella",
+            "canis.bone.tibia"
+          ],
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.238,
+          "y": 0.383,
+          "px": 381,
+          "py": 421,
+          "zoomScale": 4.5,
+          "viewBox": "203 299 356 244"
+        },
+        {
+          "partId": "canis.joint.stifle.part.medial_lateral_menisci_meniscal_ligaments",
+          "parentId": "canis.joint.stifle",
+          "parentName": "Stifle joint (Genual articulation)",
+          "structureType": "joint_ligament_part",
+          "index": 3,
+          "name": "Medial meniscus (adherent to Medial collateral ligament — frequently torn with CCL!) & Lateral meniscus (+ Meniscofemoral, Transverse & Cranial/Caudal Meniscotibial ligaments)",
+          "latinName": null,
+          "category": "articular_surface",
+          "description": "Two C-shaped wedge fibrocartilages compensating for incongruity between the round femoral condyles and flat tibial plateau; the lateral meniscus attaches caudally to the femur via the stout meniscofemoral ligament, whereas the medial meniscus is tethered to the medial collateral ligament (making caudal horn medial meniscal tears common when the CCL ruptures).",
+          "attachmentsOrContents": [
+            "canis.bone.femur",
+            "canis.bone.patella",
+            "canis.bone.tibia"
+          ],
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.249,
+          "y": 0.456,
+          "px": 398,
+          "py": 502,
+          "zoomScale": 4.5,
+          "viewBox": "220 380 356 244"
+        },
+        {
+          "partId": "canis.joint.stifle.part.patellar_femoropatellar_collateral_stifle_ligaments",
+          "parentId": "canis.joint.stifle",
+          "parentName": "Stifle joint (Genual articulation)",
+          "structureType": "joint_ligament_part",
+          "index": 4,
+          "name": "Patellar ligament, Medial/Lateral Femoropatellar ligaments, Medial/Lateral Collateral ligaments & 3 Communicating Synovial Sacs",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Extracapsular stabilizer system of the stifle; all three synovial compartments (femoropatellar, medial femorotibial, and lateral femorotibial) normally communicate freely with one another in the dog.",
+          "attachmentsOrContents": [
+            "canis.bone.femur",
+            "canis.bone.patella",
+            "canis.bone.tibia"
+          ],
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.188,
+          "y": 0.478,
+          "px": 301,
+          "py": 526,
+          "zoomScale": 4.5,
+          "viewBox": "123 404 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.208,
+          "y": 0.427,
+          "zoomScale": 2.4,
+          "viewBox": "0 241 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas"
+    },
+    {
+      "id": "canis.joint.tibiofibular",
+      "name": "Tibiofibular joints (Proximal & Distal)",
+      "commonName": "Tibia-fibula joints",
+      "group": "Pelvic limb joints — Leg (crus)",
+      "bodyRegion": "Pelvic limb — Leg (crus)",
+      "jointClass": "Synovial (proximal) & fibrous/synovial (distal) + interosseous membrane",
+      "articulatingBones": [
+        "canis.bone.tibia",
+        "canis.bone.fibula"
+      ],
+      "shortDefinition": "Articulations joining the fibula to the tibia: proximally between the fibular head and lateral tibial condyle, and distally near the lateral malleolus.",
+      "keyLigamentsAndFeatures": [
+        "Cranial ligament of fibular head",
+        "Caudal fibular ligament",
+        "Interosseous membrane"
+      ],
+      "clinicalSignificance": null,
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            76,
+            78
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [],
+      "markerStatus": "unmapped_not_visible_in_current_2d_views",
+      "primaryPlateId": "plate-b8-tibia-fibula-pes",
+      "specificParts": [
+        {
+          "partId": "canis.joint.tibiofibular.part.proximal_distal_tibiofibular_interosseous_crus",
+          "parentId": "canis.joint.tibiofibular",
+          "parentName": "Tibiofibular joints (Proximal & Distal)",
+          "structureType": "joint_ligament_part",
+          "index": 1,
+          "name": "Proximal Tibiofibular synovial joint, Interosseous membrane of crus & Distal Tibiofibular ligaments (Cranial & Caudal)",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Tight synovial joint between the fibular head and lateral tibial condyle proximally, fibrous interosseous membrane along the proximal half of the crus, and short cranial/caudal tibiofibular ligaments binding the lateral malleolus to the distal tibia.",
+          "attachmentsOrContents": [
+            "canis.bone.tibia",
+            "canis.bone.fibula"
+          ],
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.228,
+          "y": 0.222,
+          "px": 365,
+          "py": 244,
+          "zoomScale": 4.5,
+          "viewBox": "187 122 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-b8-tibia-fibula-pes",
+          "x": 0.295,
+          "y": 0.325,
+          "zoomScale": 2.4,
+          "viewBox": "139 129 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas"
+    },
+    {
+      "id": "canis.joint.tarsal",
+      "name": "Tarsal joints (Hock)",
+      "commonName": "Hock / ankle joint",
+      "group": "Pelvic limb joints",
+      "bodyRegion": "Pelvic limb — Tarsus (hock)",
+      "jointClass": "Synovial (compound hinge & plane gliding)",
+      "articulatingBones": [
+        "canis.bone.tibia",
+        "canis.bone.fibula",
+        "canis.bone.tarsus",
+        "canis.bone.metatarsals"
+      ],
+      "shortDefinition": "Compound synovial joint of the hock allowing primary flexion and extension at the tibiotarsal level plus slight gliding across proximal intertarsal, distal intertarsal, intertarsal, and tarsometatarsal levels.",
+      "keyLigamentsAndFeatures": [
+        "Tibiotarsal (tarsocrural) joint: distal tibia/fibula with talus and calcaneus",
+        "Proximal intertarsal joint (proximal row with central & 4th tarsals), Distal intertarsal joint (central tarsal with tarsals I–III), Intertarsal plane joints, and Tarsometatarsal joint (distal row with MT I–V)",
+        "Medial and lateral collateral ligaments and intertarsal ligaments",
+        "Proximal extensor retinaculum (across distal tibia) and Distal extensor retinaculum (loop holding long digital extensor tendon)",
+        "Long plantar ligament (plantar calcaneus to metatarsus)"
+      ],
+      "clinicalSignificance": null,
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            78,
+            80,
+            81
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986570_4cff52c3.pdf",
+          "deckTitle": "ARTICULAR SYSTEM",
+          "pdfPages": [
+            11,
+            21
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [
+        "Ox (Fig. IV-43) and Horse (Fig. III-49) tarsus diagrams on Appendicular p. 79 excluded from canine notes."
+      ],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.joints.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-joints-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.848,
+          "y": 0.778,
+          "historicalPlateRef": null,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "primaryPlateId": "plate-m8-hindlimb-crus-pes-joints",
+      "specificParts": [
+        {
+          "partId": "canis.joint.tarsal.part.talocrural_intertarsal_tarsometatarsal_levels",
+          "parentId": "canis.joint.tarsal",
+          "parentName": "Tarsal joints (Hock)",
+          "structureType": "joint_ligament_part",
+          "index": 1,
+          "name": "Four Tarsal Joint Levels: Talocrural (Cochlea tibiae + Trochlea tali, ~90% motion), Proximal intertarsal, Distal intertarsal & Tarsometatarsal",
+          "latinName": null,
+          "category": "articular_surface",
+          "description": "Composite four-level hock joint; practically all flexion and extension occurs at the proximal interlocking talocrural joint.",
+          "attachmentsOrContents": [
+            "canis.bone.tibia",
+            "canis.bone.fibula",
+            "canis.bone.tarsus",
+            "canis.bone.metatarsals"
+          ],
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.28,
+          "y": 0.387,
+          "px": 448,
+          "py": 426,
+          "zoomScale": 4.5,
+          "viewBox": "270 304 356 244"
+        },
+        {
+          "partId": "canis.joint.tarsal.part.medial_lateral_long_short_collateral_plantar_ligaments",
+          "parentId": "canis.joint.tarsal",
+          "parentName": "Tarsal joints (Hock)",
+          "structureType": "joint_ligament_part",
+          "index": 2,
+          "name": "Long & Short Medial and Lateral Collateral ligaments & Long Plantar tarsal ligament (resisting hock hyperflexion)",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Medial and lateral collateral complexes (each with a straight long component and a flexed short component to keep tension across all joint angles) plus the heavy plantar ligament connecting the plantar calcaneus to T4 and the bases of Metatarsals IV and V.",
+          "attachmentsOrContents": [
+            "canis.bone.tibia",
+            "canis.bone.fibula",
+            "canis.bone.tarsus",
+            "canis.bone.metatarsals"
+          ],
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.355,
+          "y": 0.456,
+          "px": 568,
+          "py": 502,
+          "zoomScale": 4.5,
+          "viewBox": "390 380 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.314,
+          "y": 0.427,
+          "zoomScale": 2.4,
+          "viewBox": "169 241 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas"
+    },
+    {
+      "id": "canis.joint.metatarsophalangeal",
+      "name": "Metatarsophalangeal joints (MTP)",
+      "commonName": "Hindpaw knuckle joints",
+      "group": "Pelvic limb joints — Digits",
+      "bodyRegion": "Pelvic limb — Hindpaw",
+      "jointClass": "Synovial (hinge / condylar)",
+      "articulatingBones": [
+        "canis.bone.metatarsals",
+        "canis.bone.phalanges_pes"
+      ],
+      "shortDefinition": "Synovial articulations between the distal ends of the metatarsal bones and the proximal phalanges of the hindpaw.",
+      "keyLigamentsAndFeatures": [
+        "Collateral ligaments",
+        "Plantar proximal sesamoid bones"
+      ],
+      "clinicalSignificance": null,
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            82
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.joints.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-joints-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.845,
+          "y": 0.878,
+          "historicalPlateRef": null,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "primaryPlateId": "plate-m8-hindlimb-crus-pes-joints",
+      "specificParts": [
+        {
+          "partId": "canis.joint.metatarsophalangeal.part.mtp_collateral_plantar_sesamoidean_ligaments",
+          "parentId": "canis.joint.metatarsophalangeal",
+          "parentName": "Metatarsophalangeal joints (MTP)",
+          "structureType": "joint_ligament_part",
+          "index": 1,
+          "name": "Medial/Lateral Collateral ligaments & Plantar/Cruciate/Interdigital Sesamoidean ligaments (at MTP II–V)",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Ligamentous sling stabilizing the paired plantar proximal sesamoid bones and dorsal MTP sesamoids at the hindpaw knuckles.",
+          "attachmentsOrContents": [
+            "canis.bone.metatarsals",
+            "canis.bone.phalanges_pes"
+          ],
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.385,
+          "y": 0.387,
+          "px": 616,
+          "py": 426,
+          "zoomScale": 4.5,
+          "viewBox": "438 304 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.419,
+          "y": 0.427,
+          "zoomScale": 2.4,
+          "viewBox": "337 241 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas"
+    },
+    {
+      "id": "canis.joint.interphalangeal_pes",
+      "name": "Interphalangeal joints of the Hindpaw (PIP & DIP)",
+      "commonName": "Hindpaw toe joints",
+      "group": "Pelvic limb joints — Digits",
+      "bodyRegion": "Pelvic limb — Hindpaw digits",
+      "jointClass": "Synovial (saddle / sellar joints)",
+      "articulatingBones": [
+        "canis.bone.phalanges_pes"
+      ],
+      "shortDefinition": "Saddle-type synovial articulations of the hindpaw toes: proximal interphalangeal (PIP) joint between proximal and middle phalanges and distal interphalangeal (DIP) joint between middle and distal phalanges.",
+      "keyLigamentsAndFeatures": [
+        "Collateral ligaments",
+        "Dorsal elastic ligaments"
+      ],
+      "clinicalSignificance": null,
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795150986568_74058b50.pdf",
+          "deckTitle": "BONES AND JOINTS OF THE APPENDICULAR AND AXIAL SKELETON",
+          "pdfPages": [
+            82
+          ]
+        },
+        {
+          "pdfFilename": "media_1795150986570_4cff52c3.pdf",
+          "deckTitle": "ARTICULAR SYSTEM",
+          "pdfPages": [
+            23,
+            24
+          ]
+        }
+      ],
+      "reviewStatus": "draft_pending_veterinary_review",
+      "reviewFlags": [],
+      "diagramMarkers": [
+        {
+          "diagramId": "canis.diagram.joints.full.lateral-left.v1",
+          "diagramFile": "content/diagrams/canine-joints-left-lateral.json",
+          "viewingAngle": "Left lateral view",
+          "side": "left",
+          "x": 0.824,
+          "y": 0.904,
+          "historicalPlateRef": null,
+          "markerReviewStatus": "draft_pending_veterinary_review"
+        }
+      ],
+      "markerStatus": "mapped_draft_pending_veterinary_review",
+      "primaryPlateId": "plate-m8-hindlimb-crus-pes-joints",
+      "specificParts": [
+        {
+          "partId": "canis.joint.interphalangeal_pes.part.pes_pip_dip_collateral_dorsal_elastic_ligaments",
+          "parentId": "canis.joint.interphalangeal_pes",
+          "parentName": "Interphalangeal joints of the Hindpaw (PIP & DIP)",
+          "structureType": "joint_ligament_part",
+          "index": 1,
+          "name": "Hindpaw PIP & DIP Collateral ligaments & Dorsal Elastic claw ligaments",
+          "latinName": null,
+          "category": "tendon_or_aponeurosis",
+          "description": "Stabilize the proximal and distal interphalangeal joints of the hindpaw digits and keep the hind claws slightly elevated.",
+          "attachmentsOrContents": [
+            "canis.bone.phalanges_pes"
+          ],
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.491,
+          "y": 0.387,
+          "px": 786,
+          "py": 426,
+          "zoomScale": 4.5,
+          "viewBox": "608 304 356 244"
+        }
+      ],
+      "miller2dMarkers": [
+        {
+          "plateId": "plate-m8-hindlimb-crus-pes-joints",
+          "x": 0.525,
+          "y": 0.427,
+          "zoomScale": 2.4,
+          "viewBox": "507 241 667 458"
+        }
+      ],
+      "miller2dCoverageStatus": "mapped_with_specific_subparts_in_2d_vector_atlas"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "anatorove",
+  "version": "0.1.0",
+  "private": true,
+  "description": "anatoRove — Responsive, installable 2D canine veterinary anatomy atlas and offline study web app",
+  "scripts": {
+    "dev": "next dev --hostname 0.0.0.0",
+    "build": "next build",
+    "start": "next start --hostname 0.0.0.0",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "validate:atlas": "node tools/miller-2d/validate-atlas.cjs && npx tsx scripts/validate-anatorove-data.ts",
+    "test:unit": "npx tsx --test tests/*.test.ts",
+    "check": "npm run typecheck && npm run lint && npm run validate:atlas && npm run test:unit"
+  },
+  "dependencies": {
+    "next": "15.5.9",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "eslint": "^9.25.0",
+    "eslint-config-next": "15.5.9",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3"
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "1.1.0",
+  "diagramId": "canis.diagram.muscles.forelimb.lateral-right.v1",
+  "title": "Canine Right Forelimb Muscles (Elbow, Forearm & Paw) — Lateral View (Vector SVG)",
+  "species": "Canis lupus familiaris",
+  "layer": "muscles",
+  "region": "thoracic_limb",
+  "reviewStatus": "draft_pending_veterinary_review",
+  "asset": {
+    "localPath": "assets/diagrams/canine-right-forelimb-muscles-lateral.svg",
+    "unmodifiedMasterPath": "assets/diagrams/canine-right-forelimb-muscles-lateral.svg",
+    "markerPreviewPath": "assets/diagrams/canine-right-forelimb-muscles-lateral-preview.jpg",
+    "mimeType": "image/svg+xml",
+    "widthPx": 1366,
+    "heightPx": 1024
+  },
+  "viewingAngle": {
+    "primary": "Right lateral view",
+    "orientation": "Isolated canine right distal arm, elbow, forearm (antebrachium), carpus, and forepaw (manus) seen from the lateral side, facing right."
+  },
+  "attributionAndRights": {
+    "creators": {
+      "author": "DataBase Center for Life Science (DBCLS) — TogoTV / TogoPic"
+    },
+    "originalWork": "202410 Muscles of canine right forelimb lateral (TogoTV / DBCLS, October 2024)",
+    "sourceLinks": {
+      "canonicalWikimediaUrl": "https://commons.wikimedia.org/wiki/File:202410_Muscles_of_canine_right_forelimb_lateral.svg",
+      "directFileUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c8/202410_Muscles_of_canine_right_forelimb_lateral.svg"
+    },
+    "reuseTerms": {
+      "status": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionLegallyRequired": true,
+      "commercialUseAllowed": true,
+      "modificationsAllowed": true,
+      "requiredCreditText": "Muscles of canine right forelimb (lateral view) by DataBase Center for Life Science (DBCLS), via Wikimedia Commons, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Interactive AnatoRove pins overlaid separately."
+    },
+    "changesMade": "Original SVG saved unmodified (no edits to SVG artwork). Interactive pins are stored separately as normalized coordinates in this JSON file.",
+    "knownVisualGapsForApp": [
+      "Clean modern SVG with zero baked-in text (ideal for study and quiz modes), but DBCLS published this illustration without an official anatomical key. All 9 marker assignments below are draft anatomical placements pending veterinary review.",
+      "Medial forearm muscles (pronator teres, flexor carpi radialis, supinator, pronator quadratus) and deep palmar interossei are NOT visible in this lateral view."
+    ]
+  },
+  "coordinateSystem": {
+    "origin": "top-left (0.0, 0.0) to bottom-right (1.0, 1.0)",
+    "units": "normalized_ratio"
+  },
+  "markers": [
+    {
+      "structureId": "canis.muscle.triceps_brachii",
+      "label": "Triceps brachii (distal insertion)",
+      "side": "right (lateral)",
+      "x": 0.310,
+      "y": 0.140,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Distal triceps brachii muscle belly and tendon inserting onto the olecranon tuber."
+    },
+    {
+      "structureId": "canis.muscle.anconeus",
+      "label": "Anconeus",
+      "side": "right (lateral)",
+      "x": 0.335,
+      "y": 0.252,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Small triangular muscle spanning lateral supracondylar crest to proximal lateral ulna/olecranon."
+    },
+    {
+      "structureId": "canis.muscle.extensor_carpi_radialis",
+      "label": "Extensor carpi radialis",
+      "side": "right (lateral)",
+      "x": 0.422,
+      "y": 0.200,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Broad craniolateral carpal extensor along cranial border of forearm."
+    },
+    {
+      "structureId": "canis.muscle.extensor_digitorum_communis",
+      "label": "Common digital extensor",
+      "side": "right (lateral)",
+      "x": 0.455,
+      "y": 0.288,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Craniolateral muscle belly caudal to extensor carpi radialis, dividing distally into dorsal digital tendons."
+    },
+    {
+      "structureId": "canis.muscle.extensor_digitorum_lateralis",
+      "label": "Lateral digital extensor",
+      "side": "right (lateral)",
+      "x": 0.455,
+      "y": 0.355,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Slender extensor belly situated between common digital extensor and ulnaris lateralis; vet reviewer should confirm exact border with ulnaris lateralis."
+    },
+    {
+      "structureId": "canis.muscle.ulnaris_lateralis",
+      "label": "Ulnaris lateralis (extensor carpi ulnaris)",
+      "side": "right (lateral)",
+      "x": 0.415,
+      "y": 0.355,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Broad caudolateral muscle belly descending toward accessory carpal bone and metacarpal V."
+    },
+    {
+      "structureId": "canis.muscle.flexor_carpi_ulnaris",
+      "label": "Flexor carpi ulnaris",
+      "side": "right (lateral)",
+      "x": 0.415,
+      "y": 0.418,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Caudal-most visible forearm flexor belly running toward accessory carpal bone; vet reviewer should confirm ulnar vs. humeral head boundary."
+    },
+    {
+      "structureId": "canis.muscle.abductor_digiti_i_longus",
+      "label": "Abductor digiti I longus",
+      "side": "right (lateral)",
+      "x": 0.578,
+      "y": 0.478,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Flat triangular muscle crossing obliquely over extensor carpi radialis tendon at distal radius/carpus toward metacarpal I."
+    },
+    {
+      "structureId": "canis.muscle.abductor_digiti_v_manus",
+      "label": "Abductor digiti V (manus)",
+      "side": "right (lateral)",
+      "x": 0.562,
+      "y": 0.625,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Small intrinsic lateral paw muscle descending from accessory carpal bone to digit V; vet reviewer should confirm vs. flexor digiti V."
+    }
+  ]
+}

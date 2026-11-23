@@ -1,0 +1,191 @@
+{
+  "schemaVersion": "1.1.0",
+  "diagramId": "canis.diagram.muscles.forelimb.medial.v1",
+  "title": "Canine Thoracic Limb Muscles — Medial (Internal) View (Historical Engraving)",
+  "species": "Canis lupus familiaris",
+  "layer": "muscles",
+  "region": "thoracic_limb",
+  "reviewStatus": "draft_pending_veterinary_review",
+  "asset": {
+    "localPath": "assets/diagrams/dog-muscles-forelimb-medial.jpg",
+    "unmodifiedMasterPath": "assets/diagrams/dog-muscles-forelimb-medial-sisson-p321-original.jpg",
+    "markerPreviewPath": "assets/diagrams/dog-muscles-forelimb-medial-preview.jpg",
+    "mimeType": "image/jpeg",
+    "widthPx": 650,
+    "heightPx": 2585
+  },
+  "viewingAngle": {
+    "primary": "Medial (internal) view",
+    "orientation": "Isolated canine right thoracic limb seen from the medial (internal) side; cranial border on viewer right, caudal border on viewer left (Sisson Fig. 232)."
+  },
+  "attributionAndRights": {
+    "creators": {
+      "author": "Septimus Sisson (1865–1924)",
+      "originalPlateAttribution": "After Ellenberger-Baum, Anatomie des Hundes (printed in Fig. 232 caption)"
+    },
+    "originalWork": "A Text-Book of Veterinary Anatomy, p. 321, Fig. 232: Muscles of Thoracic Limb of Dog, Internal View (W. B. Saunders Company, Philadelphia and London, 1910; Biodiversity Heritage Library scan BHL18587445)",
+    "sourceLinks": {
+      "canonicalWikimediaUrl": "https://commons.wikimedia.org/wiki/File:A_text-book_of_veterinary_anatomy_(Page_321)_BHL18587445.jpg",
+      "bhlPageUrl": "https://www.biodiversitylibrary.org/page/18587445"
+    },
+    "reuseTerms": {
+      "status": "Public domain",
+      "attributionLegallyRequired": false,
+      "commercialUseAllowed": true,
+      "modificationsAllowed": true,
+      "recommendedCredit": "Septimus Sisson (A Text-Book of Veterinary Anatomy, 1910, p. 321, Fig. 232: Muscles of Thoracic Limb of Dog, Internal View; After Ellenberger-Baum, Anatomie des Hundes (printed in Fig. 232 caption)), Biodiversity Heritage Library via Wikimedia Commons (Public Domain)."
+    },
+    "changesMade": "Cropped Fig. 232 cleanly from the unmodified Public Domain textbook page scan (assets/diagrams/dog-muscles-forelimb-medial-sisson-p321-original.jpg, normalized crop x=0.365, y=0.138, w=0.270, h=0.658) to isolate the engraving and exclude all margin English labels, making this crop naturally clean for both study and Hide Labels / quiz modes.",
+    "knownVisualGapsForApp": [
+      "Unlocks 5 previously unmapped medial/deep thoracic limb muscles: teres major, coracobrachialis, tensor fasciae antebrachii, superficial digital flexor (forelimb), and deep digital flexor (forelimb), plus high-detail medial exposure of subscapularis, biceps brachii, pronator teres, and carpal flexors.",
+      "Sisson 1910 margin labels use historical synonyms (\"Flexor carpi medius\" = flexor carpi ulnaris; \"Flexor carpi internus\" = flexor carpi radialis); all markers map to modern NAV permanent IDs.",
+      "Crop excludes all printed English text from the page margins (only short dotted leader ticks remain at the outer white margin)."
+    ]
+  },
+  "coordinateSystem": {
+    "origin": "top-left (0.0, 0.0) to bottom-right (1.0, 1.0)",
+    "units": "normalized_ratio"
+  },
+  "markers": [
+    {
+      "structureId": "canis.muscle.subscapularis",
+      "label": "Subscapularis",
+      "side": "right (medial)",
+      "x": 0.62,
+      "y": 0.125,
+      "historicalPlateRef": "Subscapularis",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 232: Broad multipennate subscapularis occupying subscapular fossa."
+    },
+    {
+      "structureId": "canis.muscle.supraspinatus",
+      "label": "Supraspinatus",
+      "side": "right (medial)",
+      "x": 0.865,
+      "y": 0.185,
+      "historicalPlateRef": "Supraspinatus",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 232: Cranial margin of supraspinatus projecting beyond cranial scapular border."
+    },
+    {
+      "structureId": "canis.muscle.teres_major",
+      "label": "Teres major",
+      "side": "right (medial)",
+      "x": 0.26,
+      "y": 0.17,
+      "historicalPlateRef": "Teres major",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 232: Teres major along caudal scapular border behind subscapularis."
+    },
+    {
+      "structureId": "canis.muscle.latissimus_dorsi",
+      "label": "Latissimus dorsi (insertion)",
+      "side": "right (medial)",
+      "x": 0.21,
+      "y": 0.26,
+      "historicalPlateRef": "Latissimus dorsi",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 232: Cut insertion sheet of latissimus dorsi joining teres major."
+    },
+    {
+      "structureId": "canis.muscle.coracobrachialis",
+      "label": "Coracobrachialis",
+      "side": "right (medial)",
+      "x": 0.78,
+      "y": 0.285,
+      "historicalPlateRef": "Coraco-brachialis",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 232: Short coracobrachialis crossing medial aspect of shoulder joint."
+    },
+    {
+      "structureId": "canis.muscle.biceps_brachii",
+      "label": "Biceps brachii",
+      "side": "right (medial)",
+      "x": 0.735,
+      "y": 0.355,
+      "historicalPlateRef": "Biceps brachii",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 232: Fusiform biceps brachii descending along craniomedial humerus."
+    },
+    {
+      "structureId": "canis.muscle.tensor_fasciae_antebrachii",
+      "label": "Tensor fasciae antebrachii",
+      "side": "right (medial)",
+      "x": 0.275,
+      "y": 0.345,
+      "historicalPlateRef": "Tensor fasciae antibrachii",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 232: Flat caudal strap extending from latissimus dorsi to olecranon."
+    },
+    {
+      "structureId": "canis.muscle.triceps_brachii",
+      "label": "Triceps brachii (long, accessory & medial heads)",
+      "side": "right (medial)",
+      "x": 0.43,
+      "y": 0.32,
+      "historicalPlateRef": "Long / Accessory / Internal head of triceps",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 232: Medial aspect of long, accessory, and medial (internal) heads of triceps brachii."
+    },
+    {
+      "structureId": "canis.muscle.extensor_carpi_radialis",
+      "label": "Extensor carpi radialis",
+      "side": "right (medial)",
+      "x": 0.6,
+      "y": 0.49,
+      "historicalPlateRef": "Extensor carpi radialis",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 232: Cranial forearm border formed by extensor carpi radialis."
+    },
+    {
+      "structureId": "canis.muscle.pronator_teres",
+      "label": "Pronator teres",
+      "side": "right (medial)",
+      "x": 0.52,
+      "y": 0.525,
+      "historicalPlateRef": "Pronator teres",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 232: Oblique pronator teres spanning medial humeral epicondyle to proximal craniomedial radius."
+    },
+    {
+      "structureId": "canis.muscle.flexor_carpi_ulnaris",
+      "label": "Flexor carpi ulnaris",
+      "side": "right (medial)",
+      "x": 0.22,
+      "y": 0.495,
+      "historicalPlateRef": "Flexor carpi medius",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 232 (labeled \"Flexor carpi medius\"): Caudal-most medial forearm carpal flexor."
+    },
+    {
+      "structureId": "canis.muscle.flexor_carpi_radialis",
+      "label": "Flexor carpi radialis",
+      "side": "right (medial)",
+      "x": 0.44,
+      "y": 0.535,
+      "historicalPlateRef": "Flexor carpi internus",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 232 (labeled \"Flexor carpi internus\"): Medial carpal flexor caudal to pronator teres."
+    },
+    {
+      "structureId": "canis.muscle.flexor_digitorum_superficialis_forelimb",
+      "label": "Superficial digital flexor (forelimb)",
+      "side": "right (medial)",
+      "x": 0.385,
+      "y": 0.575,
+      "historicalPlateRef": "Superficial digital flexor",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 232: Superficial digital flexor belly along caudomedial antebrachium."
+    },
+    {
+      "structureId": "canis.muscle.flexor_digitorum_profundus_forelimb",
+      "label": "Deep digital flexor (forelimb)",
+      "side": "right (medial)",
+      "x": 0.555,
+      "y": 0.655,
+      "historicalPlateRef": "Deep digital flexor / Radial head",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 232: Deep digital flexor (humeral & radial heads) emerging caudal to distal radius."
+    }
+  ]
+}

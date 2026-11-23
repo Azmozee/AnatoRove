@@ -1,0 +1,261 @@
+{
+  "schemaVersion": "1.1.0",
+  "diagramId": "canis.diagram.muscles.pelvic.medial.v1",
+  "title": "Canine Pelvic Limb & Pelvic Floor Muscles — Medial (Internal) View (Historical Engraving)",
+  "species": "Canis lupus familiaris",
+  "layer": "muscles",
+  "region": "pelvic_limb",
+  "reviewStatus": "draft_pending_veterinary_review",
+  "asset": {
+    "localPath": "assets/diagrams/dog-muscles-pelvic-limb-medial.jpg",
+    "unmodifiedMasterPath": "assets/diagrams/dog-muscles-pelvic-medial-sisson-p327-original.jpg",
+    "markerPreviewPath": "assets/diagrams/dog-muscles-pelvic-limb-medial-preview.jpg",
+    "mimeType": "image/jpeg",
+    "widthPx": 1794,
+    "heightPx": 2318
+  },
+  "viewingAngle": {
+    "primary": "Medial (internal) view",
+    "orientation": "Isolated canine right pelvic limb and medial pelvic wall (cranial thigh to viewer left, caudal thigh/ischium to viewer right, pelvis at top, hindpaw at bottom-right; Sisson Fig. 236)."
+  },
+  "attributionAndRights": {
+    "creators": {
+      "author": "Septimus Sisson (1865–1924)",
+      "originalPlateAttribution": "After Ellenberger-Baum, Anatomie des Hundes (printed in Fig. 236 caption)"
+    },
+    "originalWork": "A Text-Book of Veterinary Anatomy, p. 327, Fig. 236: Muscles of Pelvic Limb of Dog, Internal View (W. B. Saunders Company, Philadelphia and London, 1910; Biodiversity Heritage Library scan BHL18587451)",
+    "sourceLinks": {
+      "canonicalWikimediaUrl": "https://commons.wikimedia.org/wiki/File:A_text-book_of_veterinary_anatomy_(Page_327)_BHL18587451.jpg",
+      "bhlPageUrl": "https://www.biodiversitylibrary.org/page/18587451"
+    },
+    "reuseTerms": {
+      "status": "Public domain",
+      "attributionLegallyRequired": false,
+      "commercialUseAllowed": true,
+      "modificationsAllowed": true,
+      "recommendedCredit": "Septimus Sisson (A Text-Book of Veterinary Anatomy, 1910, p. 327, Fig. 236: Muscles of Pelvic Limb of Dog, Internal View; After Ellenberger-Baum, Anatomie des Hundes (printed in Fig. 236 caption)), Biodiversity Heritage Library via Wikimedia Commons (Public Domain)."
+    },
+    "changesMade": "Cropped Fig. 236 cleanly from the unmodified Public Domain textbook page scan (assets/diagrams/dog-muscles-pelvic-medial-sisson-p327-original.jpg, normalized crop x=0.095, y=0.205, w=0.745, h=0.590) and masked the adjacent printed caption box in the empty upper-right page margin with matching paper tone. Original figure letters (a–x, 1–9) remain on the engraving.",
+    "knownVisualGapsForApp": [
+      "Unlocks 11 previously unmapped deep/medial pelvic & hindlimb muscles: iliopsoas (a), psoas minor (b), coccygeus (d), piriformis (e), obturatorius internus (f), levator ani (g), quadriceps femoris (i, k), pectineus (l), adductor (m), tibialis caudalis (v), and extensor digitorum longus (x).",
+      "Sisson 1910 legend uses historical synonyms (\"vastus internus\" = vastus medialis; \"retractor ani\" = levator ani; \"tibialis anterior/posterior\" = tibialis cranialis/caudalis; \"anterior or long digital extensor\" = extensor digitorum longus); all markers map to modern NAV permanent IDs.",
+      "Original engraving letters (a–x, 1–9) remain baked into the plate; a retouched quiz-clean derivative can be produced before quiz mode."
+    ]
+  },
+  "coordinateSystem": {
+    "origin": "top-left (0.0, 0.0) to bottom-right (1.0, 1.0)",
+    "units": "normalized_ratio"
+  },
+  "markers": [
+    {
+      "structureId": "canis.muscle.iliopsoas",
+      "label": "Iliopsoas",
+      "side": "right (medial)",
+      "x": 0.165,
+      "y": 0.105,
+      "historicalPlateRef": "a",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 236 key a: Iliopsoas crossing cranial to ilium."
+    },
+    {
+      "structureId": "canis.muscle.psoas_minor",
+      "label": "Psoas minor (tendon)",
+      "side": "right (medial)",
+      "x": 0.205,
+      "y": 0.122,
+      "historicalPlateRef": "b",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 236 key b: Tendon of psoas minor inserting on arcuate line of ilium."
+    },
+    {
+      "structureId": "canis.muscle.coccygeus",
+      "label": "Coccygeus",
+      "side": "right (medial)",
+      "x": 0.352,
+      "y": 0.08,
+      "historicalPlateRef": "d",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 236 key d: Coccygeus spanning medial ischiatic spine to caudal vertebrae."
+    },
+    {
+      "structureId": "canis.muscle.piriformis",
+      "label": "Piriformis",
+      "side": "right (medial)",
+      "x": 0.312,
+      "y": 0.072,
+      "historicalPlateRef": "e",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 236 key e: Piriformis visible on medial pelvic roof cranial to coccygeus."
+    },
+    {
+      "structureId": "canis.muscle.obturatorius_internus",
+      "label": "Internal obturator (Obturatorius internus)",
+      "side": "right (medial)",
+      "x": 0.388,
+      "y": 0.112,
+      "historicalPlateRef": "f",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 236 key f: Obturatorius internus lining dorsal floor of ischium/pubis."
+    },
+    {
+      "structureId": "canis.muscle.levator_ani",
+      "label": "Levator ani",
+      "side": "right (medial)",
+      "x": 0.34,
+      "y": 0.122,
+      "historicalPlateRef": "g",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 236 key g: Origin of levator ani (Sisson \"retractor ani\") along medial pelvic floor."
+    },
+    {
+      "structureId": "canis.muscle.sartorius",
+      "label": "Sartorius (cranial & caudal bellies)",
+      "side": "right (medial)",
+      "x": 0.215,
+      "y": 0.305,
+      "historicalPlateRef": "h, h'",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 236 keys h, h': Cranial (h) and caudal (h') parts of sartorius along craniomedial thigh."
+    },
+    {
+      "structureId": "canis.muscle.quadriceps_femoris",
+      "label": "Quadriceps femoris (rectus femoris & vastus medialis)",
+      "side": "right (medial)",
+      "x": 0.265,
+      "y": 0.265,
+      "historicalPlateRef": "i, k",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 236 keys i, k: Rectus femoris (i) and vastus medialis (k, Sisson \"vastus internus\") of quadriceps femoris."
+    },
+    {
+      "structureId": "canis.muscle.pectineus",
+      "label": "Pectineus",
+      "side": "right (medial)",
+      "x": 0.3,
+      "y": 0.21,
+      "historicalPlateRef": "l",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 236 key l: Fusiform pectineus caudal to vastus medialis."
+    },
+    {
+      "structureId": "canis.muscle.adductor",
+      "label": "Adductor",
+      "side": "right (medial)",
+      "x": 0.312,
+      "y": 0.285,
+      "historicalPlateRef": "m",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 236 key m: Adductor magnus/brevis between pectineus and gracilis."
+    },
+    {
+      "structureId": "canis.muscle.gracilis",
+      "label": "Gracilis",
+      "side": "right (medial)",
+      "x": 0.385,
+      "y": 0.265,
+      "historicalPlateRef": "n",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 236 key n: Broad superficial gracilis covering medial thigh."
+    },
+    {
+      "structureId": "canis.muscle.semitendinosus",
+      "label": "Semitendinosus",
+      "side": "right (medial)",
+      "x": 0.44,
+      "y": 0.375,
+      "historicalPlateRef": "o",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 236 key o: Semitendinosus forming caudal contour of thigh."
+    },
+    {
+      "structureId": "canis.muscle.semimembranosus",
+      "label": "Semimembranosus",
+      "side": "right (medial)",
+      "x": 0.308,
+      "y": 0.372,
+      "historicalPlateRef": "p",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 236 key p: Semimembranosus exposed deep to gracilis above medial stifle."
+    },
+    {
+      "structureId": "canis.muscle.gastrocnemius",
+      "label": "Gastrocnemius (medial head & tendon)",
+      "side": "right (medial)",
+      "x": 0.435,
+      "y": 0.515,
+      "historicalPlateRef": "q, q'",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 236 keys q, q': Medial head (q) and calcanean tendon (q') of gastrocnemius."
+    },
+    {
+      "structureId": "canis.muscle.flexor_digitorum_superficialis_pelvic",
+      "label": "Superficial digital flexor (pelvic limb)",
+      "side": "right (medial)",
+      "x": 0.505,
+      "y": 0.575,
+      "historicalPlateRef": "r, r'",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 236 keys r, r': Superficial digital flexor belly (r) and tendon (r')."
+    },
+    {
+      "structureId": "canis.muscle.biceps_femoris",
+      "label": "Biceps femoris (calcanean/tarsal tendon)",
+      "side": "right (medial)",
+      "x": 0.606,
+      "y": 0.616,
+      "historicalPlateRef": "s",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 236 key s: Tarsal/calcanean tendon of biceps femoris joining common calcanean tendon."
+    },
+    {
+      "structureId": "canis.muscle.popliteus",
+      "label": "Popliteus",
+      "side": "right (medial)",
+      "x": 0.415,
+      "y": 0.555,
+      "historicalPlateRef": "t",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 236 key t: Popliteus crossing caudomedial proximal tibia."
+    },
+    {
+      "structureId": "canis.muscle.flexor_digitorum_profundus_pelvic",
+      "label": "Deep digital flexor (pelvic limb)",
+      "side": "right (medial)",
+      "x": 0.475,
+      "y": 0.585,
+      "historicalPlateRef": "u, u', u''",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 236 keys u, u', u'': Lateral (u) and medial (u') heads and common tendon (u'') of deep digital flexor."
+    },
+    {
+      "structureId": "canis.muscle.tibialis_caudalis",
+      "label": "Caudal tibial (Tibialis caudalis tendon)",
+      "side": "right (medial)",
+      "x": 0.548,
+      "y": 0.675,
+      "historicalPlateRef": "v",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 236 key v: Tendon of tibialis caudalis (Sisson \"tibialis posterior\") along caudomedial distal tibia."
+    },
+    {
+      "structureId": "canis.muscle.tibialis_cranialis",
+      "label": "Cranial tibial (Tibialis cranialis)",
+      "side": "right (medial)",
+      "x": 0.455,
+      "y": 0.63,
+      "historicalPlateRef": "w",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 236 key w: Tibialis cranialis (Sisson \"tibialis anterior\") along craniomedial tibia."
+    },
+    {
+      "structureId": "canis.muscle.extensor_digitorum_longus",
+      "label": "Long digital extensor (tendon)",
+      "side": "right (medial)",
+      "x": 0.688,
+      "y": 0.765,
+      "historicalPlateRef": "x",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Sisson Fig. 236 key x: Tendon of long digital extensor crossing dorsal tarsus."
+    }
+  ]
+}

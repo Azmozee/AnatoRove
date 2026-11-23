@@ -1,0 +1,767 @@
+{
+  "schemaVersion": "1.1.0",
+  "packId": "canis.pack.myology.foundations",
+  "species": "Canis lupus familiaris",
+  "reviewStatus": "draft_pending_veterinary_review",
+  "sourceDocuments": [
+    {
+      "id": "pdf_head",
+      "title": "Muscles of the Head",
+      "author": "Joseph Martin Garcia Jarcia, DVM (VETA 101, Part-time Instructor)",
+      "pages": 64,
+      "rightsWarning": "Instructor lecture slides containing copyrighted textbook figures (e.g., Miller's Anatomy of the Dog / Saunders, AnatomicalPrints.com). Use extracted anatomical facts only as study/draft references; do NOT copy figures into the public app."
+    },
+    {
+      "id": "pdf_neck_back_abdomen",
+      "title": "Muscles of the Neck, Back, and Abdomen",
+      "author": "Unattributed on title slide (companion deck to VETA 101)",
+      "pages": 86,
+      "rightsWarning": "Lecture slides containing copyrighted textbook and dissection photographs (e.g., University of Nottingham 2008, Miller's / Evans & de Lahunta). Do NOT reuse images without permission."
+    },
+    {
+      "id": "pdf_muscular_system",
+      "title": "Canine Muscular System",
+      "author": "Joseph Martin G. Jarcia, DVM (Part-time Instructor, BUCAF)",
+      "pages": 87,
+      "rightsWarning": "Instructor lecture slides containing copyrighted textbook figures (e.g., Cunningham/Elsevier, Miller's/Saunders, PeerJ Lycaon pictus figures). Use facts only; do NOT copy slide images."
+    }
+  ],
+  "generalMyology": {
+    "definition": "Muscles are contractile organs responsible for movement in animals. Myology (myo = muscle, logy = study of) is the study of muscles.",
+    "functionalUnit": "Myofiber (muscle cell)",
+    "fourCharacteristics": [
+      "Excitability",
+      "Contractibility",
+      "Extensibility",
+      "Elasticity"
+    ],
+    "sourceCitations": [
+      {
+        "pdfFilename": "media_1795145838926_5117b06a.pdf",
+        "deckTitle": "CANINE MUSCULAR SYSTEM",
+        "pdfPages": [
+          2
+        ]
+      }
+    ],
+    "muscleFiberTypes": [
+      {
+        "type": "Smooth muscle",
+        "location": "Walls of hollow internal organs and blood vessels (glands, spleen, eyeball, hair follicles)",
+        "action": "Produce movements in internal organs and structures",
+        "nuclei": "Single, centrally located",
+        "striations": "Absent",
+        "cellShape": "Spindle-shaped",
+        "nerveSupply": "Visceral — modifies activity, not necessary for function (multi-unit: necessary for function)",
+        "control": "Involuntary",
+        "sourceCitations": [
+          {
+            "pdfFilename": "media_1795145838926_5117b06a.pdf",
+            "deckTitle": "CANINE MUSCULAR SYSTEM",
+            "pdfPages": [
+              3,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Cardiac muscle",
+        "location": "Heart",
+        "action": "Pump blood",
+        "nuclei": "Single (occasionally two), centrally located per cardiomyocyte linked via intercalated discs",
+        "striations": "Present (cross-striations)",
+        "cellShape": "Branched network with intercalated discs",
+        "nerveSupply": "Modifies activity, not necessary for function",
+        "control": "Involuntary",
+        "sourceCitations": [
+          {
+            "pdfFilename": "media_1795145838926_5117b06a.pdf",
+            "deckTitle": "CANINE MUSCULAR SYSTEM",
+            "pdfPages": [
+              4,
+              6
+            ]
+          }
+        ],
+        "reviewFlags": [
+          "Slide p4 describes cardiac fibers as multinucleated cellular units while Table 8-1 on p6 lists 'Single' nucleus (cardiomyocytes are typically single- or bi-nucleated cells linked by intercalated discs). Verify wording."
+        ]
+      },
+      {
+        "type": "Skeletal muscle",
+        "location": "Skeletal muscles attached to the skeleton",
+        "action": "Move bones and generate heat",
+        "nuclei": "Multiple (multinucleated)",
+        "striations": "Present",
+        "cellShape": "Long, thin cylindrical fibers in distinct bundles with connective tissue envelopes",
+        "nerveSupply": "Necessary for function",
+        "control": "Voluntary",
+        "sourceCitations": [
+          {
+            "pdfFilename": "media_1795145838926_5117b06a.pdf",
+            "deckTitle": "CANINE MUSCULAR SYSTEM",
+            "pdfPages": [
+              5,
+              6
+            ]
+          }
+        ]
+      }
+    ],
+    "skeletalFiberArrangements": [
+      {
+        "type": "Parallel",
+        "description": "Strap-like arrangement; fibers run parallel to the tendon of insertion.",
+        "examples": [
+          "Adductor",
+          "Sartorius",
+          "Abdominal muscles"
+        ],
+        "sourceCitations": [
+          {
+            "pdfFilename": "media_1795145838926_5117b06a.pdf",
+            "deckTitle": "CANINE MUSCULAR SYSTEM",
+            "pdfPages": [
+              7,
+              12
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Pennate (feather-like)",
+        "description": "Fibers lie at an angle to the long axis of the muscle.",
+        "subtypes": [
+          {
+            "name": "Unipennate",
+            "description": "Tendon runs along one side.",
+            "examples": [
+              "Abductor pollicis longus",
+              "Digital extensor"
+            ],
+            "sourceCitations": [
+              {
+                "pdfFilename": "media_1795145838926_5117b06a.pdf",
+                "deckTitle": "CANINE MUSCULAR SYSTEM",
+                "pdfPages": [
+                  10,
+                  12
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Bipennate",
+            "description": "Muscle bundles converge on a tendon from two directions.",
+            "examples": [
+              "Gastrocnemius",
+              "Rectus femoris"
+            ],
+            "sourceCitations": [
+              {
+                "pdfFilename": "media_1795145838926_5117b06a.pdf",
+                "deckTitle": "CANINE MUSCULAR SYSTEM",
+                "pdfPages": [
+                  10,
+                  12
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Multipennate",
+            "description": "Multiple rows of fibers whose central tendon branches into two or more tendons.",
+            "examples": [
+              "Deltoideus"
+            ],
+            "sourceCitations": [
+              {
+                "pdfFilename": "media_1795145838926_5117b06a.pdf",
+                "deckTitle": "CANINE MUSCULAR SYSTEM",
+                "pdfPages": [
+                  10,
+                  12
+                ]
+              }
+            ]
+          }
+        ],
+        "sourceCitations": [
+          {
+            "pdfFilename": "media_1795145838926_5117b06a.pdf",
+            "deckTitle": "CANINE MUSCULAR SYSTEM",
+            "pdfPages": [
+              9,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Convergent",
+        "description": "Broad origin converging toward a narrow attachment (shown in diagram).",
+        "examples": [
+          "Pectoralis"
+        ],
+        "sourceCitations": [
+          {
+            "pdfFilename": "media_1795145838926_5117b06a.pdf",
+            "deckTitle": "CANINE MUSCULAR SYSTEM",
+            "pdfPages": [
+              12
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Circular / Sphincter",
+        "description": "Fibers encircle an opening.",
+        "examples": [
+          "Orbicularis oculi",
+          "Urinary bladder sphincter"
+        ],
+        "sourceCitations": [
+          {
+            "pdfFilename": "media_1795145838926_5117b06a.pdf",
+            "deckTitle": "CANINE MUSCULAR SYSTEM",
+            "pdfPages": [
+              12,
+              13
+            ]
+          }
+        ]
+      }
+    ],
+    "muscleShapes": [
+      {
+        "shape": "Fusiform / Spindle",
+        "description": "Rounded cross-section, elliptical muscle with fibers parallel to the long axis (e.g., biceps brachii).",
+        "sourceCitations": [
+          {
+            "pdfFilename": "media_1795145838926_5117b06a.pdf",
+            "deckTitle": "CANINE MUSCULAR SYSTEM",
+            "pdfPages": [
+              12,
+              13
+            ]
+          }
+        ]
+      },
+      {
+        "shape": "Flat",
+        "description": "Sheath-like appearance (e.g., cutaneous muscles).",
+        "sourceCitations": [
+          {
+            "pdfFilename": "media_1795145838926_5117b06a.pdf",
+            "deckTitle": "CANINE MUSCULAR SYSTEM",
+            "pdfPages": [
+              13
+            ]
+          }
+        ]
+      },
+      {
+        "shape": "Sphincter",
+        "description": "Fibers encircle an opening (e.g., urinary bladder sphincter).",
+        "sourceCitations": [
+          {
+            "pdfFilename": "media_1795145838926_5117b06a.pdf",
+            "deckTitle": "CANINE MUSCULAR SYSTEM",
+            "pdfPages": [
+              13
+            ]
+          }
+        ]
+      }
+    ],
+    "attachments": {
+      "origin": "The less movable of the two attachments; in the limbs, usually the more proximal attachment.",
+      "insertion": "The more movable of the two attachments; in the limbs, usually the more distal attachment.",
+      "types": [
+        {
+          "name": "Fleshy attachment",
+          "description": "Apparent direct attachment of muscle to bone (e.g., scapular muscles)."
+        },
+        {
+          "name": "Tendinous attachment",
+          "description": "Dense connective tissue connecting spindle-shaped or pennate muscles to bone."
+        },
+        {
+          "name": "Aponeurotic attachment",
+          "description": "Flat, tendinous sheets associated with flat muscles such as those of the abdominal wall."
+        }
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795145838926_5117b06a.pdf",
+          "deckTitle": "CANINE MUSCULAR SYSTEM",
+          "pdfPages": [
+            15,
+            16
+          ]
+        }
+      ]
+    },
+    "functionalRoles": {
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795145838926_5117b06a.pdf",
+          "deckTitle": "CANINE MUSCULAR SYSTEM",
+          "pdfPages": [
+            17
+          ]
+        }
+      ],
+      "items": [
+        {
+          "term": "Muscle contraction",
+          "definition": "Shortening of a muscle, causing a change in the alignment of bones around a joint."
+        },
+        {
+          "term": "Agonist / Prime mover",
+          "definition": "Produces the characteristic movement at a joint."
+        },
+        {
+          "term": "Antagonist",
+          "definition": "Opposes the movement of the prime mover; relaxes slowly to keep movement smooth and controlled."
+        },
+        {
+          "term": "Synergist",
+          "definition": "Indirectly aids the action of the prime mover."
+        },
+        {
+          "term": "Fixator",
+          "definition": "Stabilizes the proximal end of a limb while the distal end moves."
+        }
+      ]
+    },
+    "connectiveTissues": [
+      {
+        "term": "Fascia",
+        "definition": "A sheet of fibrous connective tissue that covers, supports, and separates muscles.",
+        "subtypes": [
+          "Superficial fascia: deep to areolar tissue, forming the deep portion of subcutaneous tissue beneath skin.",
+          "Deep fascia: more firmly attached to the muscle it encloses."
+        ],
+        "sourceCitations": [
+          {
+            "pdfFilename": "media_1795145838926_5117b06a.pdf",
+            "deckTitle": "CANINE MUSCULAR SYSTEM",
+            "pdfPages": [
+              18
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Tendon",
+        "definition": "A narrow band of dense connective tissue that attaches muscle to bone.",
+        "sourceCitations": [
+          {
+            "pdfFilename": "media_1795145838926_5117b06a.pdf",
+            "deckTitle": "CANINE MUSCULAR SYSTEM",
+            "pdfPages": [
+              18
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Aponeurosis",
+        "definition": "A fibrous sheet providing attachment to muscular fibers for flat muscles. Most prominent example: linea alba ('white line') along the ventral abdominal midline.",
+        "sourceCitations": [
+          {
+            "pdfFilename": "media_1795145838926_5117b06a.pdf",
+            "deckTitle": "CANINE MUSCULAR SYSTEM",
+            "pdfPages": [
+              19
+            ]
+          }
+        ]
+      }
+    ],
+    "namingConventions": {
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795145838926_5117b06a.pdf",
+          "deckTitle": "CANINE MUSCULAR SYSTEM",
+          "pdfPages": [
+            23
+          ]
+        }
+      ],
+      "items": [
+        "Actions (function)",
+        "Shape",
+        "Location in the body",
+        "Direction of fibers",
+        "Number of heads or divisions (origin attachments)",
+        "Attachment sites (origin and insertion)"
+      ]
+    }
+  },
+  "headMuscleGroupInnervationTable": {
+    "sourceCitations": [
+      {
+        "pdfFilename": "media_1795145838924_597ad6ed.pdf",
+        "deckTitle": "Muscles of the Head",
+        "pdfPages": [
+          3
+        ],
+        "note": "Table 2.2"
+      }
+    ],
+    "groups": [
+      {
+        "muscleGroup": "Masticatory musculature",
+        "embryologicSource": "First pharyngeal arch",
+        "innervation": "Mandibular division of trigeminal nerve (CN V3)"
+      },
+      {
+        "muscleGroup": "Mimetic (facial) musculature",
+        "embryologicSource": "Second pharyngeal arch",
+        "innervation": "Facial nerve (CN VII)"
+      },
+      {
+        "muscleGroup": "Pharyngeal and palatine musculature",
+        "embryologicSource": "Third and fourth pharyngeal arches",
+        "innervation": "Glossopharyngeal (CN IX) and vagus (CN X) nerves"
+      },
+      {
+        "muscleGroup": "Laryngeal musculature",
+        "embryologicSource": "Sixth pharyngeal arch",
+        "innervation": "Vagus nerve (CN X)"
+      },
+      {
+        "muscleGroup": "External ocular musculature",
+        "embryologicSource": "Hypothetical preotic somites",
+        "innervation": "Oculomotor (CN III), trochlear (CN IV), and abducent (CN VI) nerves"
+      },
+      {
+        "muscleGroup": "Lingual musculature",
+        "embryologicSource": "Hypothetical postotic somites",
+        "innervation": "Hypoglossal nerve (CN XII)"
+      }
+    ]
+  },
+  "trunkDivisionsAndLandmarks": {
+    "epaxialVsHypaxial": {
+      "epaxial": {
+        "position": "Dorsal to the transverse processes of the vertebrae",
+        "innervation": "Dorsal branches of the spinal nerves",
+        "systems": [
+          "Transversospinalis system (most medial/deep)",
+          "Longissimus system (middle/strongest)",
+          "Iliocostalis system (most lateral)"
+        ],
+        "sourceCitations": [
+          {
+            "pdfFilename": "media_1795145838924_b79c0dc4.pdf",
+            "deckTitle": "Muscles of the neck, back, and abdomen",
+            "pdfPages": [
+              2
+            ]
+          }
+        ]
+      },
+      "hypaxial": {
+        "position": "Ventral to the transverse processes of the vertebrae",
+        "innervation": "Ventral branches of the spinal nerves",
+        "sourceCitations": [
+          {
+            "pdfFilename": "media_1795145838924_b79c0dc4.pdf",
+            "deckTitle": "Muscles of the neck, back, and abdomen",
+            "pdfPages": [
+              2
+            ]
+          }
+        ]
+      }
+    },
+    "respirationMuscles": {
+      "inspiration": [
+        "External intercostals",
+        "Levatores costarum",
+        "Rectus thoracis",
+        "Serratus dorsalis cranialis",
+        "Scalenus",
+        "Diaphragm"
+      ],
+      "expiration": [
+        "Internal intercostals",
+        "Transversus thoracis",
+        "Serratus dorsalis caudalis",
+        "Diaphragm (relaxation/cranial movement)",
+        "Subcostalis",
+        "Retractor costae"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795145838924_b79c0dc4.pdf",
+          "deckTitle": "Muscles of the neck, back, and abdomen",
+          "pdfPages": [
+            37,
+            38,
+            53,
+            54
+          ]
+        }
+      ]
+    },
+    "diaphragmLandmarks": {
+      "openings": [
+        {
+          "name": "Aortic hiatus",
+          "location": "Dorsal passageway between the crura",
+          "transmits": [
+            "Aorta",
+            "Azygos vein",
+            "Thoracic duct"
+          ]
+        },
+        {
+          "name": "Esophageal hiatus",
+          "location": "Muscular part of the right crus",
+          "transmits": [
+            "Esophagus",
+            "Vagal nerve trunks",
+            "Esophageal vessels"
+          ]
+        },
+        {
+          "name": "Caval foramen",
+          "location": "Junction of tendinous and muscular parts on the right side",
+          "transmits": [
+            "Caudal vena cava"
+          ]
+        }
+      ],
+      "centralTendon": "V-shaped aponeurotic center whose extensions run dorsally between the lumbar and costal parts on each side.",
+      "lumbocostalArch": "Tendinous fascia connecting lumbar and costal parts, arching over the psoas major muscle.",
+      "trigonumLumbocostale": "Space between costal and lumbar parts where phrenic muscle is absent; vulnerable to diaphragmatic herniation.",
+      "fiveLayersCranialToCaudal": [
+        "Pleura and endothoracic fascia",
+        "Transversus thoracis fascia",
+        "Phrenic muscle",
+        "Transversus abdominis fascia",
+        "Peritoneum"
+      ],
+      "sourceCitations": [
+        {
+          "pdfFilename": "media_1795145838924_b79c0dc4.pdf",
+          "deckTitle": "Muscles of the neck, back, and abdomen",
+          "pdfPages": [
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ]
+        }
+      ]
+    },
+    "abdominalAndInguinalLandmarks": {
+      "lineaAlba": "Midventral raphe formed by fused thoracolumbar fascia and abdominal muscle aponeuroses (pdf_neck_back_abdomen:p69).",
+      "rectusSheathRegions": [
+        {
+          "region": "Thoracic region",
+          "layers": "External abdominal oblique, rectus abdominis, thoracic wall",
+          "sourceCitations": [
+            {
+              "pdfFilename": "media_1795145838924_b79c0dc4.pdf",
+              "deckTitle": "Muscles of the neck, back, and abdomen",
+              "pdfPages": [
+                80
+              ]
+            }
+          ]
+        },
+        {
+          "region": "Preumbilical region",
+          "externalWall": "External abdominal oblique + outer layer of internal abdominal oblique",
+          "middle": "Rectus abdominis",
+          "internalWall": "Inner layer of internal abdominal oblique + transversus abdominis + transversalis fascia + parietal peritoneum",
+          "sourceCitations": [
+            {
+              "pdfFilename": "media_1795145838924_b79c0dc4.pdf",
+              "deckTitle": "Muscles of the neck, back, and abdomen",
+              "pdfPages": [
+                81
+              ]
+            }
+          ]
+        },
+        {
+          "region": "Umbilical region",
+          "externalWall": "External abdominal oblique + both layers of internal abdominal oblique",
+          "middle": "Rectus abdominis",
+          "internalWall": "Transversus abdominis + transversalis fascia + parietal peritoneum",
+          "sourceCitations": [
+            {
+              "pdfFilename": "media_1795145838924_b79c0dc4.pdf",
+              "deckTitle": "Muscles of the neck, back, and abdomen",
+              "pdfPages": [
+                82
+              ]
+            }
+          ]
+        },
+        {
+          "region": "Postumbilical region",
+          "externalWall": "External abdominal oblique + internal abdominal oblique + transversus abdominis",
+          "middle": "Rectus abdominis",
+          "internalWall": "Transversalis fascia + parietal peritoneum",
+          "sourceCitations": [
+            {
+              "pdfFilename": "media_1795145838924_b79c0dc4.pdf",
+              "deckTitle": "Muscles of the neck, back, and abdomen",
+              "pdfPages": [
+                83
+              ]
+            }
+          ]
+        }
+      ],
+      "inguinalCanal": {
+        "definition": "Collapsed passageway between the deep and superficial inguinal rings.",
+        "superficialInguinalRing": "External opening; slit in the aponeurosis of the external abdominal oblique.",
+        "deepInguinalRing": "Internal opening; bounded cranially by caudal border of internal abdominal oblique, caudolaterally by inguinal ligament, medially by lateral border of rectus abdominis.",
+        "walls": {
+          "lateral": "Aponeurosis of external abdominal oblique",
+          "medial": "Transversalis fascia and a small portion of internal abdominal oblique",
+          "cranial": "Internal abdominal oblique",
+          "caudal": "Caudal border of external abdominal oblique (inguinal ligament)"
+        },
+        "contents": [
+          "External pudendal artery and vein (both sexes)",
+          "Genitofemoral nerve (both sexes)",
+          "Vaginal process (female)",
+          "Spermatic cord and vaginal tunic (male)",
+          "Cremaster muscle (male — caudal slip of internal abdominal oblique)"
+        ],
+        "sourceCitations": [
+          {
+            "pdfFilename": "media_1795145838924_b79c0dc4.pdf",
+            "deckTitle": "Muscles of the neck, back, and abdomen",
+            "pdfPages": [
+              70,
+              72,
+              73
+            ]
+          }
+        ],
+        "reviewFlags": [
+          "Slide p70 bullet 3 erroneously states inguinal ligament is 'caudal border of the aponeurosis of the internal abdominal oblique', contradicting bullet 6 on the same slide and Fig. 2-27 (p86), which correctly state it is the caudal border of the EXTERNAL abdominal oblique aponeurosis."
+        ]
+      },
+      "pelvicAndPerinealLandmarks": {
+        "pelvicDiaphragm": "Main muscular component of the dorsal perineum (coccygeus and levator ani), attaching laterally to the pelvic wall and closing around the anal canal.",
+        "urogenitalDiaphragm": "Contains more slender muscles; fascia attaches to ischial arch and blends with pelvic diaphragm.",
+        "ischiorectalFossa": "Fat-filled space on either side of the anus between the pelvic diaphragm and sacrotuberous ligament.",
+        "sourceCitations": [
+          {
+            "pdfFilename": "media_1795145838924_b79c0dc4.pdf",
+            "deckTitle": "Muscles of the neck, back, and abdomen",
+            "pdfPages": [
+              84,
+              85
+            ]
+          }
+        ]
+      },
+      "associatedLigamentsAndSpaces": [
+        {
+          "name": "Nuchal ligament",
+          "description": "Extends from the tip of the T1 spinous process to the broad caudal end of the spine of the axis (C2).",
+          "sourceCitations": [
+            {
+              "pdfFilename": "media_1795145838924_b79c0dc4.pdf",
+              "deckTitle": "Muscles of the neck, back, and abdomen",
+              "pdfPages": [
+                14
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Supraspinous ligament",
+          "description": "Continues the nuchal ligament caudally along the apices of the thoracic, lumbar, and sacral spinous processes from T1 to the third sacral vertebra (S3; some sources note fibrous continuation toward the proximal tail).",
+          "sourceCitations": [
+            {
+              "pdfFilename": "media_1795145838924_b79c0dc4.pdf",
+              "deckTitle": "Muscles of the neck, back, and abdomen",
+              "pdfPages": [
+                14
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Interosseous membrane of forearm",
+          "description": "Connects radius and ulna as a membrane in carnivores (ossified in ungulates), situated proximal and distal to the interosseous ligament along apposed interosseous crests.",
+          "sourceCitations": [
+            {
+              "pdfFilename": "media_1795145838926_5117b06a.pdf",
+              "deckTitle": "CANINE MUSCULAR SYSTEM",
+              "pdfPages": [
+                59
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Interosseous ligament of forearm",
+          "description": "Connects radius and ulna in the proximal half of the interosseous space in carnivores, lateral to the interosseous membrane.",
+          "sourceCitations": [
+            {
+              "pdfFilename": "media_1795145838926_5117b06a.pdf",
+              "deckTitle": "CANINE MUSCULAR SYSTEM",
+              "pdfPages": [
+                59
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Femoral triangle",
+          "description": "Shallow triangular space carrying femoral vessels to and from the pelvic limb; bounded cranially by the caudal belly of the sartorius and caudally by the adductor and pectineus.",
+          "sourceCitations": [
+            {
+              "pdfFilename": "media_1795145838926_5117b06a.pdf",
+              "deckTitle": "CANINE MUSCULAR SYSTEM",
+              "pdfPages": [
+                77
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "pdfSourceRegistry": [
+    {
+      "pdfFilename": "media_1795145838924_597ad6ed.pdf",
+      "deckTitle": "Muscles of the Head",
+      "author": "Joseph Martin Garcia Jarcia, DVM (VETA 101)",
+      "totalPages": 64,
+      "filenameNote": "Chat upload stored this PDF as media_1795145838924_597ad6ed.pdf; original local filename on user's machine was not exposed by the upload interface."
+    },
+    {
+      "pdfFilename": "media_1795145838924_b79c0dc4.pdf",
+      "deckTitle": "Muscles of the neck, back, and abdomen",
+      "author": "JM Jarcia (PDF metadata)",
+      "totalPages": 86,
+      "filenameNote": "Chat upload stored this PDF as media_1795145838924_b79c0dc4.pdf; original local filename on user's machine was not exposed by the upload interface."
+    },
+    {
+      "pdfFilename": "media_1795145838926_5117b06a.pdf",
+      "deckTitle": "CANINE MUSCULAR SYSTEM",
+      "author": "Joseph Martin G. Jarcia, DVM (BUCAF; PDF metadata: JM Jarcia)",
+      "totalPages": 87,
+      "filenameNote": "Chat upload stored this PDF as media_1795145838926_5117b06a.pdf; original local filename on user's machine was not exposed by the upload interface."
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "schemaVersion": "1.1.0",
+  "diagramId": "canis.diagram.skeleton.full.lateral-left.v1",
+  "title": "Canine Full Skeleton (Axial & Appendicular Bones) — Left Lateral View (Historical Engraving)",
+  "species": "Canis lupus familiaris",
+  "layer": "skeleton",
+  "region": "full_body",
+  "reviewStatus": "draft_pending_veterinary_review",
+  "noteOnMilestone1": "Extends the 5-bone Milestone 1 prototype (content/diagrams/canine-lateral-skeleton.json) on the exact same unmodified Public Domain master image so zero additional image weight is added to offline PWA packs.",
+  "asset": {
+    "localPath": "assets/diagrams/dog-anatomy-lateral-skeleton-view.jpg",
+    "unmodifiedMasterPath": "assets/diagrams/dog-anatomy-lateral-skeleton-view.jpg",
+    "markerPreviewPath": "assets/diagrams/dog-full-skeleton-left-lateral-preview.jpg",
+    "mimeType": "image/jpeg",
+    "widthPx": 3451,
+    "heightPx": 2850,
+    "quizCleanPath": "assets/diagrams/dog-anatomy-lateral-skeleton-view-quiz-clean.jpg"
+  },
+  "viewingAngle": {
+    "primary": "Left lateral view",
+    "orientation": "Full standing male dog skeleton facing left (Ellenberger/Baum/Dittrich/Münch, Tafel 3, Fig. 3). Appendicular pins are placed on the near (left) limbs."
+  },
+  "attributionAndRights": {
+    "creators": {
+      "authors": [
+        "Wilhelm Ellenberger (1848–1929)",
+        "Hermann Baum (1864–1932)"
+      ],
+      "illustrator": "Hermann Dittrich (1868–1946)",
+      "additionalPlateCredit": "Hermann Münch (printed on plate footer)"
+    },
+    "originalWork": "Handbuch der Anatomie der Tiere für Künstler — Der Hund, Tafel 3, Fig. 3 (Anatomie des Hundes, 1. Auflage, Dieterich'sche Verlagsbuchhandlung, Theodor Weicher, Leipzig)",
+    "sourceLinks": {
+      "canonicalWikimediaUrl": "https://commons.wikimedia.org/wiki/File:Dog_anatomy_lateral_skeleton_view.jpg",
+      "directFileUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Dog_anatomy_lateral_skeleton_view.jpg"
+    },
+    "reuseTerms": {
+      "status": "Public domain",
+      "attributionLegallyRequired": false,
+      "commercialUseAllowed": true,
+      "modificationsAllowed": true,
+      "recommendedCredit": "Wilhelm Ellenberger, Hermann Baum, Hermann Dittrich & Hermann Münch (Anatomie des Hundes, Tafel 3, Fig. 3), via Wikimedia Commons (Public Domain)."
+    },
+    "changesMade": "Original Public Domain image saved unmodified. All 29 clickable pins are stored separately as normalized coordinates in this JSON file. A clean quiz-mode derivative (assets/diagrams/dog-anatomy-lateral-skeleton-view-quiz-clean.jpg, exact 3451x2850 px) was generated from the unmodified Public Domain master by retouching out the German plate title, publisher footer, and baked-in reference numbers/abbreviations while preserving all skeletal linework and pixel coordinates.",
+    "knownVisualGapsForApp": [
+      "Original historical plate numbers/letters remain on localPath for textbook reference; a retouched clean quiz-mode copy (assets/diagrams/dog-anatomy-lateral-skeleton-view-quiz-clean.jpg) with identical dimensions is provided in asset.quizCleanPath for Hide Labels / quiz mode.",
+      "Skull & mandible individual bones (10 pins) are mapped in high detail on content/diagrams/canine-skull-bones-left-lateral.json rather than crowded onto the full-body view.",
+      "Individual small carpal bones (intermedioradial, ulnar, C1–C4), small distal/central tarsal bones, vestigial clavicle, fabellae, and os penis (not drawn inside the prepuce outline) remain unmapped until dedicated close-up dorsal/palmar/ventral diagrams are added."
+    ]
+  },
+  "coordinateSystem": {
+    "origin": "top-left (0.0, 0.0) to bottom-right (1.0, 1.0)",
+    "units": "normalized_ratio"
+  },
+  "markers": [
+    {
+      "structureId": "canis.bone.atlas",
+      "label": "Atlas (C1)",
+      "side": "midline/left",
+      "x": 0.232,
+      "y": 0.205,
+      "historicalPlateRef": "1.H.",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "First cervical vertebra (wing of atlas) immediately caudal to skull (1.H.)."
+    },
+    {
+      "structureId": "canis.bone.axis",
+      "label": "Axis (C2)",
+      "side": "midline/left",
+      "x": 0.248,
+      "y": 0.232,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Second cervical vertebra with elongated blade-like dorsal spinous process."
+    },
+    {
+      "structureId": "canis.bone.cervical_vertebrae",
+      "label": "Cervical vertebrae (C1–C7)",
+      "side": "midline/left",
+      "x": 0.264,
+      "y": 0.295,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Mid-cervical series (C4–C5 region) cranial to scapula."
+    },
+    {
+      "structureId": "canis.bone.thoracic_vertebrae",
+      "label": "Thoracic vertebrae (T1–T13)",
+      "side": "midline/left",
+      "x": 0.425,
+      "y": 0.318,
+      "historicalPlateRef": "12.R.",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Mid-thoracic spinous processes & bodies (T7–T8; anticlinal vertebra T11 is just cranial to 12.R.)."
+    },
+    {
+      "structureId": "canis.bone.lumbar_vertebrae",
+      "label": "Lumbar vertebrae (L1–L7)",
+      "side": "midline/left",
+      "x": 0.578,
+      "y": 0.308,
+      "historicalPlateRef": "1.L.–7.L.",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Mid-lumbar series (L3–L4) between 1.L. and 7.L."
+    },
+    {
+      "structureId": "canis.bone.sacrum",
+      "label": "Sacrum (S1–S3)",
+      "side": "midline/left",
+      "x": 0.724,
+      "y": 0.302,
+      "historicalPlateRef": "K.",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Fused 3-vertebra sacrum (K.) dorsal to wing of ilium."
+    },
+    {
+      "structureId": "canis.bone.caudal_vertebrae",
+      "label": "Caudal vertebrae (Cd1–Cd20+)",
+      "side": "midline/left",
+      "x": 0.818,
+      "y": 0.455,
+      "historicalPlateRef": "1.S.",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Proximal-mid tail vertebrae descending caudally from 1.S."
+    },
+    {
+      "structureId": "canis.bone.ribs",
+      "label": "Ribs (Costae, 13 pairs)",
+      "side": "left",
+      "x": 0.422,
+      "y": 0.44,
+      "historicalPlateRef": "12.R., 13.R.",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Mid-thoracic rib shafts (6th–7th ribs; 13th floating rib marked 13.R.)."
+    },
+    {
+      "structureId": "canis.bone.costal_cartilage",
+      "label": "Costal cartilages & Costal arch",
+      "side": "left",
+      "x": 0.465,
+      "y": 0.538,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Curved costal arch formed by asternal costal cartilages ventral to rib bodies."
+    },
+    {
+      "structureId": "canis.bone.sternum",
+      "label": "Sternum",
+      "side": "midline/left",
+      "x": 0.342,
+      "y": 0.53,
+      "historicalPlateRef": "14, 14'",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Ventral sternal body (manubrium marked 14' cranially; xiphoid marked 14 caudally)."
+    },
+    {
+      "structureId": "canis.bone.scapula",
+      "label": "Scapula",
+      "side": "left",
+      "x": 0.315,
+      "y": 0.36,
+      "historicalPlateRef": "1, 2, 3",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Reuses Milestone 1 coordinate on left scapula."
+    },
+    {
+      "structureId": "canis.bone.humerus",
+      "label": "Humerus",
+      "side": "left",
+      "x": 0.318,
+      "y": 0.552,
+      "historicalPlateRef": "4, 4', 5, 6",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Reuses Milestone 1 coordinate on left humerus."
+    },
+    {
+      "structureId": "canis.bone.radius",
+      "label": "Radius",
+      "side": "left",
+      "x": 0.345,
+      "y": 0.68,
+      "historicalPlateRef": "9",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Cranial weight-bearing forearm bone (9) on near left forelimb."
+    },
+    {
+      "structureId": "canis.bone.ulna",
+      "label": "Ulna",
+      "side": "left",
+      "x": 0.357,
+      "y": 0.635,
+      "historicalPlateRef": "7, 8",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Reuses Milestone 1 coordinate on caudal forearm bone (ulna; olecranon = 8)."
+    },
+    {
+      "structureId": "canis.bone.carpus",
+      "label": "Carpal bones (Carpus)",
+      "side": "left",
+      "x": 0.352,
+      "y": 0.805,
+      "historicalPlateRef": "10",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Carpal block (10) on near left wrist."
+    },
+    {
+      "structureId": "canis.bone.accessory_carpal",
+      "label": "Accessory carpal bone",
+      "side": "left",
+      "x": 0.369,
+      "y": 0.793,
+      "historicalPlateRef": "11",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Caudally projecting accessory carpal bone (11) on near left wrist."
+    },
+    {
+      "structureId": "canis.bone.metacarpals",
+      "label": "Metacarpal bones (MC I–V)",
+      "side": "left",
+      "x": 0.35,
+      "y": 0.85,
+      "historicalPlateRef": "12",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Mid-shaft of near left metacarpals (12)."
+    },
+    {
+      "structureId": "canis.bone.phalanges_manus",
+      "label": "Forepaw phalanges (Manus)",
+      "side": "left",
+      "x": 0.326,
+      "y": 0.9,
+      "historicalPlateRef": "13",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Digits/phalanges (13) of near left forepaw."
+    },
+    {
+      "structureId": "canis.bone.ilium",
+      "label": "Ilium (Os coxae)",
+      "side": "left",
+      "x": 0.692,
+      "y": 0.32,
+      "historicalPlateRef": "15, 16",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Broad wing of left ilium (15, 16)."
+    },
+    {
+      "structureId": "canis.bone.ischium",
+      "label": "Ischium (Os coxae)",
+      "side": "left",
+      "x": 0.785,
+      "y": 0.376,
+      "historicalPlateRef": "17",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Caudal ischium and ischiatic tuberosity (17)."
+    },
+    {
+      "structureId": "canis.bone.pubis",
+      "label": "Pubis (Os coxae)",
+      "side": "left",
+      "x": 0.752,
+      "y": 0.386,
+      "historicalPlateRef": "19",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Ventral pubic border (19) beneath acetabulum."
+    },
+    {
+      "structureId": "canis.bone.femur",
+      "label": "Femur",
+      "side": "left",
+      "x": 0.73,
+      "y": 0.465,
+      "historicalPlateRef": "18",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Reuses Milestone 1 coordinate on left femur (18)."
+    },
+    {
+      "structureId": "canis.bone.patella",
+      "label": "Patella",
+      "side": "left",
+      "x": 0.728,
+      "y": 0.558,
+      "historicalPlateRef": "20",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Left patella (20) on cranial aspect of stifle."
+    },
+    {
+      "structureId": "canis.bone.tibia",
+      "label": "Tibia",
+      "side": "left",
+      "x": 0.79,
+      "y": 0.655,
+      "historicalPlateRef": "21, 21'",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Reuses Milestone 1 coordinate on left tibia (21)."
+    },
+    {
+      "structureId": "canis.bone.fibula",
+      "label": "Fibula",
+      "side": "left",
+      "x": 0.788,
+      "y": 0.618,
+      "historicalPlateRef": "23",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Slender left fibula (23) along caudolateral aspect of tibia."
+    },
+    {
+      "structureId": "canis.bone.calcaneus",
+      "label": "Calcaneus (Fibular tarsal)",
+      "side": "left",
+      "x": 0.854,
+      "y": 0.742,
+      "historicalPlateRef": "24",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Point of hock / calcanean tuberosity (24) on near left hindlimb."
+    },
+    {
+      "structureId": "canis.bone.talus",
+      "label": "Talus (Tibial tarsal)",
+      "side": "left",
+      "x": 0.843,
+      "y": 0.768,
+      "historicalPlateRef": null,
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Proximal dorsomedial tarsal bone articulating with distal tibia."
+    },
+    {
+      "structureId": "canis.bone.tarsus",
+      "label": "Tarsal bones (Tarsus)",
+      "side": "left",
+      "x": 0.848,
+      "y": 0.798,
+      "historicalPlateRef": "22",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Distal tarsal block (22) on near left hock."
+    },
+    {
+      "structureId": "canis.bone.metatarsals",
+      "label": "Metatarsal bones (MT I–V)",
+      "side": "left",
+      "x": 0.848,
+      "y": 0.845,
+      "historicalPlateRef": "25",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Mid-shaft of near left metatarsals (25)."
+    },
+    {
+      "structureId": "canis.bone.phalanges_pes",
+      "label": "Hindpaw phalanges (Pes)",
+      "side": "left",
+      "x": 0.835,
+      "y": 0.9,
+      "historicalPlateRef": "26",
+      "markerReviewStatus": "draft_pending_veterinary_review",
+      "placementNotes": "Digits/phalanges (26) of near left hindpaw."
+    }
+  ]
+}
