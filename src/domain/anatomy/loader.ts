@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { buildPracticePool, detectDisputedClaims } from "./practice";
 import { classifyBodyRegion } from "./regions";
+import { buildSpecimenArchiveForStructures } from "./specimenArt";
 import type {
   AnatomyDiagram,
   AnatomyStructure,
@@ -334,7 +335,9 @@ function normalizeStructure(
 
 function buildPacks(
   structures: AnatomyStructure[],
-  diagrams: AnatomyDiagram[]
+  diagrams: AnatomyDiagram[],
+  millerPlates: MillerPlateSummary[],
+  rootDir: string
 ): StudyPackSummary[] {
   const structureById = new Map(structures.map((s) => [s.id, s]));
   const diagramById = new Map(diagrams.map((d) => [d.diagramId, d]));
@@ -434,9 +437,15 @@ function buildPacks(
 
       const requiredAssets = Array.from(assetMap.values());
       const assetsBytes = requiredAssets.reduce((sum, a) => sum + a.sizeBytes, 0);
+      const specimenArchive = buildSpecimenArchiveForStructures(
+        packStructures,
+        millerPlates,
+        rootDir
+      );
       const serializedData = JSON.stringify({
         diagrams: packDiagrams,
         structures: packStructures,
+        specimenArchive,
       });
       const estimatedDataBytes = Buffer.byteLength(serializedData, "utf8");
       const contentHash = crypto
@@ -937,7 +946,7 @@ export function loadAtlasDataset(rootDir: string = process.cwd()): AtlasDataset 
     quizCleanPlatesCount: diagrams.filter((d) => Boolean(d.quizCleanImageUrl)).length,
   };
 
-  const packs = buildPacks(structures, diagrams);
+  const packs = buildPacks(structures, diagrams, millerPlates, rootDir);
   const errorCount = issues.filter((i) => i.severity === "error").length;
   const warningCount = issues.filter((i) => i.severity === "warning").length;
   const contentHash = crypto
@@ -1001,10 +1010,17 @@ export function loadStudyPackPayload(
     packStructures = dataset.structures.filter((s) => s.type === "muscle");
   }
 
+  const specimenArchive = buildSpecimenArchiveForStructures(
+    packStructures,
+    dataset.millerPlates,
+    rootDir
+  );
+
   return {
     ...summary,
     generatedAt: dataset.generatedAt,
     diagrams: packDiagrams,
     structures: packStructures,
+    specimenArchive,
   };
 }

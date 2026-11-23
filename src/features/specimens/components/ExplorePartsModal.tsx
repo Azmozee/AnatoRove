@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useEffect, useId, useMemo, useState } from "react";
+import Link from "next/link";
 import type { AnatomyDiagram, AnatomyStructure } from "@/domain/anatomy/types";
-import type { SpecimenPartArt } from "@/domain/anatomy/specimenArt";
+import type { SpecimenPartArt } from "@/domain/anatomy/specimenTypes";
 import { getRegionLabel } from "@/domain/anatomy/regions";
 import { solveLandmarkDiagramPins } from "@/features/bodymap/labelLayout";
 import { useSpecimenBundle } from "../useSpecimenBundle";
@@ -22,7 +23,9 @@ export function ExplorePartsModal({
   initialPartId = null,
   onClose,
 }: ExplorePartsModalProps) {
-  const { bundle, loading, error } = useSpecimenBundle(structure.id);
+  const { bundle, loading, error, isOfflineError } = useSpecimenBundle(
+    structure.id
+  );
   const [activePartId, setActivePartId] = useState<string | null>(initialPartId);
   const [hoveredPartId, setHoveredPartId] = useState<string | null>(null);
 
@@ -105,11 +108,70 @@ export function ExplorePartsModal({
         )}
 
         {error && !loading && (
-          <div className="epm-loading">
-            <p className="ar-error-text">Could not load specimen diagrams: {error}</p>
-            <button type="button" className="ar-btn ar-btn-secondary" onClick={onClose}>
-              Close
-            </button>
+          <div className="epm-loading" style={{ gap: "12px", textAlign: "left", maxWidth: "560px", margin: "0 auto" }}>
+            <div>
+              <p className="epm-eyebrow" style={{ marginBottom: "4px" }}>
+                {getRegionLabel(structure.regionCategory)} · {typeLabel}
+              </p>
+              <h2 className="epm-title" style={{ marginBottom: "8px" }}>
+                {structure.name}
+              </h2>
+              <p className="ar-error-text" style={{ margin: 0 }}>
+                {isOfflineError
+                  ? "Isolated 2D specimen diagrams for this structure aren't saved offline yet. Reconnect and download or update this study pack in Downloads."
+                  : `Could not load specimen diagrams: ${error}`}
+              </p>
+            </div>
+
+            {isOfflineError && structure.specificParts.length > 0 && (
+              <div style={{ width: "100%", maxHeight: "42vh", overflowY: "auto", display: "flex", flexDirection: "column", gap: "8px" }}>
+                <p className="epm-list-heading" style={{ margin: 0 }}>
+                  Offline text reference ({structure.specificParts.length} parts)
+                </p>
+                {structure.specificParts.map((part, idx) => (
+                  <div
+                    key={part.partId}
+                    className="epm-note-box"
+                    style={{ margin: 0, padding: "10px 12px" }}
+                  >
+                    <p style={{ margin: "0 0 4px", fontWeight: 700, fontSize: "13.5px" }}>
+                      {idx + 1}. {part.name}
+                      {part.latinName ? ` (${part.latinName})` : ""}
+                    </p>
+                    {part.description && (
+                      <p className="epm-note-desc" style={{ margin: 0, fontSize: "12.5px" }}>
+                        {part.description}
+                      </p>
+                    )}
+                    {part.attachmentsOrContents && (
+                      <p className="epm-note-attach" style={{ margin: "4px 0 0", fontSize: "12px" }}>
+                        <strong>Attachments &amp; relations:</strong>{" "}
+                        {part.attachmentsOrContents}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+              {isOfflineError && (
+                <Link
+                  href="/downloads"
+                  className="ar-btn ar-btn-primary ar-btn-sm"
+                  onClick={onClose}
+                >
+                  Open Downloads
+                </Link>
+              )}
+              <button
+                type="button"
+                className="ar-btn ar-btn-secondary ar-btn-sm"
+                onClick={onClose}
+              >
+                Close
+              </button>
+            </div>
           </div>
         )}
 

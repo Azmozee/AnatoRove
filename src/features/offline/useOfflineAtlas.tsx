@@ -8,6 +8,7 @@ import React, {
   useMemo,
   useState,
 } from "react";
+import type { SpecimenBundle } from "@/domain/anatomy/specimenTypes";
 import type { AtlasDataset } from "@/domain/anatomy/types";
 import {
   idbGetIssueReports,
@@ -21,6 +22,7 @@ import {
   auditAllStoredPacks,
   buildDatasetFromVerifiedPacks,
   downloadStudyPack,
+  findSpecimenInVerifiedPacks,
   getStorageOverview,
   removeStudyPack,
   type AuditedPackState,
@@ -53,6 +55,7 @@ interface OfflineAtlasContextValue {
   downloadPack: (packId: string) => Promise<void>;
   removePack: (packId: string) => Promise<void>;
   refreshOfflineAudit: () => Promise<void>;
+  getOfflineSpecimenBundle: (structureId: string) => SpecimenBundle | null;
   recordPracticeSession: (
     session: Omit<PracticeSessionRecord, "sessionId" | "completedAt" | "wasOffline">
   ) => Promise<void>;
@@ -327,6 +330,12 @@ export function OfflineAtlasProvider({
     []
   );
 
+  const getOfflineSpecimenBundle = useCallback(
+    (structureId: string): SpecimenBundle | null =>
+      findSpecimenInVerifiedPacks(packStates, structureId),
+    [packStates]
+  );
+
   const value = useMemo<OfflineAtlasContextValue>(
     () => ({
       dataset: activeDataset,
@@ -348,6 +357,7 @@ export function OfflineAtlasProvider({
       downloadPack,
       removePack,
       refreshOfflineAudit,
+      getOfflineSpecimenBundle,
       recordPracticeSession,
       submitLocalIssueReport,
     }),
@@ -371,6 +381,7 @@ export function OfflineAtlasProvider({
       downloadPack,
       removePack,
       refreshOfflineAudit,
+      getOfflineSpecimenBundle,
       recordPracticeSession,
       submitLocalIssueReport,
     ]
@@ -389,4 +400,8 @@ export function useOfflineAtlas(): OfflineAtlasContextValue {
     throw new Error("useOfflineAtlas must be used inside OfflineAtlasProvider.");
   }
   return ctx;
+}
+
+export function useOptionalOfflineAtlas(): OfflineAtlasContextValue | null {
+  return useContext(OfflineAtlasContext);
 }

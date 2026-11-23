@@ -1,37 +1,23 @@
 import fs from "node:fs";
 import path from "node:path";
 import { loadAtlasDataset } from "./loader";
+import type { AnatomyStructure, MillerPlateSummary } from "./types";
+import {
+  expandSpecimenFromArchive,
+  type CompactSpecimenPartArt,
+  type CompactSpecimenRecord,
+  type PackSpecimenArchive,
+  type SpecimenBundle,
+} from "./specimenTypes";
 
-export interface SpecimenPartArt {
-  partId: string;
-  name: string;
-  category: string;
-  kindLabel: string;
-  description: string;
-  attachmentsOrRelations: string | null;
-  plateCode: string;
-  plateId: string;
-  /** Exact [x, y] landmark spot on the isolated parent bone in [-56..56] space, if defined */
-  site: [number, number] | null;
-  /** Isolated 2D vector illustration of this specific part (viewBox "-61 -61 122 122") */
-  artSvg: string;
-}
-
-export interface SpecimenBundle {
-  structureId: string;
-  structureName: string;
-  structureType: "bone" | "joint" | "muscle";
-  plateCode: string;
-  plateId: string;
-  /** Shared SVG <defs> gradients, patterns, masks, and referenced #study-* definitions */
-  defsSvg: string;
-  /** Isolated 2D vector illustration of the parent structure (viewBox "-61 -61 122 122") */
-  parentArtSvg: string;
-  /** Clean parent bone silhouette SVG for the "On bone" landmark locator (viewBox "-56 -56 112 112") */
-  parentBoneMapSvg: string;
-  /** All specific parts/landmarks belonging to this structure */
-  parts: SpecimenPartArt[];
-}
+export {
+  expandSpecimenFromArchive,
+  type CompactSpecimenPartArt,
+  type CompactSpecimenRecord,
+  type PackSpecimenArchive,
+  type SpecimenBundle,
+  type SpecimenPartArt,
+} from "./specimenTypes";
 
 const SHARED_BASE_DEFS = `<linearGradient id="ivory" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff6dd"/><stop offset=".24" stop-color="#ebd7ae"/><stop offset=".49" stop-color="#b89b71"/><stop offset=".65" stop-color="#f0dfbd"/><stop offset="1" stop-color="#aa8965"/></linearGradient>
 <pattern id="trabeculae" width="18" height="15" patternUnits="userSpaceOnUse"><path d="M1 3l4 1 3-3m-3 3 2 4 4 1 2-2m-6 1-3 3m7-2 3 4 3 1" fill="none" stroke="#796047" stroke-width=".65" opacity=".42"/><path d="m2 4 3 1m3 4 3 1" stroke="#fff7d6" opacity=".7" fill="none"/></pattern>
@@ -75,7 +61,7 @@ interface LocationAtlasCache {
   studyDefs: Map<string, string>;
 }
 
-let cachedIndex: LocationAtlasCache | null = null;
+const cachedIndexByRoot = new Map<string, LocationAtlasCache>();
 
 function extractStudyDefsFromMarkup(markup: string, target: Map<string, string>) {
   // Match <g id="study-...">...</g> (which contains one nested <clipPath> and two nested <g>)
@@ -147,7 +133,9 @@ function extractSpecimenInnerFromNode(svg: string, nodeId: string): string | nul
 }
 
 function loadSpecimenIndex(projectRoot = process.cwd()): LocationAtlasCache {
-  if (cachedIndex) return cachedIndex;
+  const resolvedRoot = path.resolve(projectRoot);
+  const existing = cachedIndexByRoot.get(resolvedRoot);
+  if (existing) return existing;
 
   const art: Record<string, string> = {};
   const bones: Record<string, string> = {};
@@ -209,31 +197,29 @@ function loadSpecimenIndex(projectRoot = process.cwd()): LocationAtlasCache {
     }
   }
 
-  cachedIndex = { art, bones, sites, studyDefs };
-  return cachedIndex;
+  const built: LocationAtlasCache = { art, bones, sites, studyDefs };
+  cachedIndexByRoot.set(resolvedRoot, built);
+  return built;
 }
 
-export function getSpecimenBundle(
-  structureId: string,
-  projectRoot = process.cwd()
-): SpecimenBundle | null {
-  const dataset = loadAtlasDataset(projectRoot);
-  const structure = dataset.structures.find((s) => s.id === structureId);
-  if (!structure) return null;
-
-  const index = loadSpecimenIndex(projectRoot);
-  const plate = dataset.millerPlates.find(
-    (p) => p.plateId === structure.primaryPlateId
-  );
+function buildCompactSpecimenRecord(
+  structure: AnatomyStructure,
+  millerPlatesById: Map<string, MillerPlateSummary>,
+  index: LocationAtlasCache
+): CompactSpecimenRecord {
+  const plate = structure.primaryPlateId
+    ? millerPlatesById.get(structure.primaryPlateId)
+    : undefined;
   const plateCode = plate?.code ?? "B1";
   const plateId = plate?.plateId ?? structure.primaryPlateId ?? "plate-b1-full-skeleton";
 
   const parentArtSvg = index.art[structure.id] ?? "";
   const boneKey = structure.id.split(".").pop() ?? "";
-  const parentBoneMapSvg = index.bones[boneKey] ?? parentArtSvg;
+  const rawBoneMapSvg = index.bones[boneKey] ?? parentArtSvg;
+  const parentBoneMapSvg = rawBoneMapSvg === parentArtSvg ? null : rawBoneMapSvg;
 
-  const parts: SpecimenPartArt[] = structure.specificParts.map((part) => {
-    const partPlate = dataset.millerPlates.find((p) => p.plateId === part.plateId);
+  const parts: CompactSpecimenPartArt[] = structure.specificParts.map((part) => {
+    const partPlate = part.plateId ? millerPlatesById.get(part.plateId) : undefined;
     const cat = part.category ?? "surface";
     const kindLabel =
       structure.type === "joint"
@@ -242,6 +228,7 @@ export function getSpecimenBundle(
           : "Articular detail"
         : CATEGORY_LABELS[cat] ?? "Anatomical landmark";
 
+    const rawPartArt = index.art[part.partId] ?? parentArtSvg;
     return {
       partId: part.partId,
       name: part.name,
@@ -252,13 +239,17 @@ export function getSpecimenBundle(
       plateCode: partPlate?.code ?? plateCode,
       plateId: part.plateId ?? plateId,
       site: index.sites[part.partId] ?? null,
-      artSvg: index.art[part.partId] ?? parentArtSvg,
+      artSvg: rawPartArt === parentArtSvg ? null : rawPartArt,
     };
   });
 
   // Collect only the #study-* definitions actually referenced by parent or parts
-  const allSvg = [parentArtSvg, parentBoneMapSvg, ...parts.map((p) => p.artSvg)].join(" ");
-  const referencedStudies: string[] = [];
+  const allSvg = [
+    parentArtSvg,
+    rawBoneMapSvg,
+    ...parts.map((p) => p.artSvg ?? ""),
+  ].join(" ");
+  const referencedStudyIds: string[] = [];
   const studyRe = /href="#(study-[a-z0-9_]+)"/g;
   const seenStudy = new Set<string>();
   let sm: RegExpExecArray | null;
@@ -266,12 +257,11 @@ export function getSpecimenBundle(
     const studyId = sm[1];
     if (!seenStudy.has(studyId)) {
       seenStudy.add(studyId);
-      const def = index.studyDefs.get(studyId);
-      if (def) referencedStudies.push(def);
+      if (index.studyDefs.has(studyId)) {
+        referencedStudyIds.push(studyId);
+      }
     }
   }
-
-  const defsSvg = `${SHARED_BASE_DEFS}${referencedStudies.join("")}`;
 
   return {
     structureId: structure.id,
@@ -279,9 +269,53 @@ export function getSpecimenBundle(
     structureType: structure.type,
     plateCode,
     plateId,
-    defsSvg,
     parentArtSvg,
     parentBoneMapSvg,
+    referencedStudyIds,
     parts,
   };
+}
+
+export function buildSpecimenArchiveForStructures(
+  structures: AnatomyStructure[],
+  millerPlates: MillerPlateSummary[],
+  projectRoot = process.cwd()
+): PackSpecimenArchive {
+  const index = loadSpecimenIndex(projectRoot);
+  const millerPlatesById = new Map(millerPlates.map((p) => [p.plateId, p]));
+  const studyDefs: Record<string, string> = {};
+  const specimens: Record<string, CompactSpecimenRecord> = {};
+
+  for (const structure of structures) {
+    const record = buildCompactSpecimenRecord(structure, millerPlatesById, index);
+    specimens[structure.id] = record;
+    for (const studyId of record.referencedStudyIds) {
+      if (!(studyId in studyDefs)) {
+        const def = index.studyDefs.get(studyId);
+        if (def) studyDefs[studyId] = def;
+      }
+    }
+  }
+
+  return {
+    baseDefsSvg: SHARED_BASE_DEFS,
+    studyDefs,
+    specimens,
+  };
+}
+
+export function getSpecimenBundle(
+  structureId: string,
+  projectRoot = process.cwd()
+): SpecimenBundle | null {
+  const dataset = loadAtlasDataset(projectRoot);
+  const structure = dataset.structures.find((s) => s.id === structureId);
+  if (!structure) return null;
+
+  const archive = buildSpecimenArchiveForStructures(
+    [structure],
+    dataset.millerPlates,
+    projectRoot
+  );
+  return expandSpecimenFromArchive(archive, structure.id);
 }

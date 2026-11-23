@@ -5,12 +5,14 @@
  *    into named `anatorove-pack-*` caches when the student downloads a study pack.
  */
 
-const SHELL_CACHE = "anatorove-shell-v2";
+const SHELL_CACHE = "anatorove-shell-v3";
 const PACK_CACHE_PREFIX = "anatorove-pack-";
+const SPECIMEN_CACHE = "anatorove-specimens-v1";
 const SHELL_ROUTES = [
   "/",
   "/atlas",
   "/body-map",
+  "/parts",
   "/practice",
   "/downloads",
   "/manifest.webmanifest",
@@ -103,6 +105,40 @@ self.addEventListener("fetch", (event) => {
             status: 503,
             headers: { "Content-Type": "text/plain; charset=utf-8" },
           });
+        }
+      })()
+    );
+    return;
+  }
+
+  // 1b. Isolated specimen vector bundles: network-first with per-specimen cache fallback
+  //     so specimens opened online remain available offline across reloads (never auto-prefetched).
+  if (url.pathname.startsWith("/api/specimens/")) {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(SPECIMEN_CACHE);
+        try {
+          const response = await fetch(request);
+          if (response.ok) {
+            cache.put(request, response.clone()).catch(() => {});
+          }
+          return response;
+        } catch {
+          const cached =
+            (await cache.match(request, { ignoreVary: true })) ||
+            (await matchInPackCaches(request));
+          if (cached) return cached;
+          return new Response(
+            JSON.stringify({
+              offline: true,
+              error:
+                "Offline: download or update this study pack to view specimen diagrams offline.",
+            }),
+            {
+              status: 503,
+              headers: { "Content-Type": "application/json; charset=utf-8" },
+            }
+          );
         }
       })()
     );

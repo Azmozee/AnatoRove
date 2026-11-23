@@ -1,3 +1,7 @@
+import {
+  expandSpecimenFromArchive,
+  type SpecimenBundle,
+} from "@/domain/anatomy/specimenTypes";
 import type {
   AnatomyDiagram,
   AnatomyStructure,
@@ -15,6 +19,7 @@ import {
 } from "./db";
 
 export const PACK_CACHE_PREFIX = "anatorove-pack-";
+export const SPECIMEN_CACHE_NAME = "anatorove-specimens-v1";
 
 export type PackEffectiveStatus =
   | "not_downloaded"
@@ -404,6 +409,104 @@ export async function getStorageOverview(
     verifiedPacksBytes,
     verifiedPacksCount,
   };
+}
+
+export function buildSpecimenApiUrl(structureId: string): string {
+  return `/api/specimens/${encodeURIComponent(structureId)}`;
+}
+
+/**
+ * Synchronously resolves an isolated 2D specimen bundle from already-audited
+ * verified offline study packs in memory.
+ */
+export function findSpecimenInVerifiedPacks(
+  auditedMap: Map<string, AuditedPackState>,
+  structureId: string
+): SpecimenBundle | null {
+  for (const state of auditedMap.values()) {
+    if (
+      (state.status === "available_offline" || state.status === "update_available") &&
+      state.storedRecord?.payload.specimenArchive
+    ) {
+      const bundle = expandSpecimenFromArchive(
+        state.storedRecord.payload.specimenArchive,
+        structureId
+      );
+      if (bundle) return bundle;
+    }
+  }
+  return null;
+}
+
+/**
+ * Directly checks IndexedDB stored packs for an offline specimen bundle.
+ * Used as an async fallback if a component mounts before OfflineAtlasProvider's
+ * initial audit completes.
+ */
+export async function findSpecimenInStoredPacks(
+  structureId: string
+): Promise<SpecimenBundle | null> {
+  try {
+    const storedList = await idbGetAllPacks();
+    for (const record of storedList) {
+      if (record.schemaVersion !== PACK_SCHEMA_VERSION) continue;
+      if (!record.payload?.specimenArchive) continue;
+      const bundle = expandSpecimenFromArchive(
+        record.payload.specimenArchive,
+        structureId
+      );
+      if (bundle) return bundle;
+    }
+  } catch {
+    // Ignore IndexedDB unavailability in restricted contexts
+  }
+  return null;
+}
+
+/**
+ * Reads a previously viewed specimen bundle from Cache Storage (works even
+ * before the Service Worker takes control or on browsers with SW quirks).
+ */
+export async function readCachedSpecimenResponse(
+  structureId: string
+): Promise<SpecimenBundle | null> {
+  if (!isCacheStorageAvailable()) return null;
+  try {
+    const url = buildSpecimenApiUrl(structureId);
+    const cache = await window.caches.open(SPECIMEN_CACHE_NAME);
+    const match = await cache.match(url, { ignoreVary: true });
+    if (!match || !match.ok) return null;
+    const data = (await match.json()) as SpecimenBundle;
+    if (data && data.structureId === structureId) {
+      return data;
+    }
+  } catch {
+    // Ignore malformed or restricted cache entries
+  }
+  return null;
+}
+
+/**
+ * Stores a specimen bundle fetched online into Cache Storage so reopening it
+ * offline works on all devices without needing to re-fetch from the network.
+ */
+export async function writeCachedSpecimenResponse(
+  structureId: string,
+  bundle: SpecimenBundle
+): Promise<void> {
+  if (!isCacheStorageAvailable()) return;
+  try {
+    const url = buildSpecimenApiUrl(structureId);
+    const cache = await window.caches.open(SPECIMEN_CACHE_NAME);
+    const res = new Response(JSON.stringify(bundle), {
+      status: 200,
+      statusText: "OK",
+      headers: { "Content-Type": "application/json; charset=utf-8" },
+    });
+    await cache.put(url, res);
+  } catch {
+    // Never fail specimen rendering if Cache Storage quota is tight
+  }
 }
 
 export function buildDatasetFromVerifiedPacks(

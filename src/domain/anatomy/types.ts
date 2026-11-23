@@ -1,3 +1,5 @@
+import type { PackSpecimenArchive } from "./specimenTypes";
+
 export type SpeciesId = "canis_lupus_familiaris" | (string & {});
 
 export type StructureType = "bone" | "joint" | "muscle";
@@ -272,6 +274,8 @@ export interface StudyPackPayload extends StudyPackSummary {
   generatedAt: string;
   diagrams: AnatomyDiagram[];
   structures: AnatomyStructure[];
+  /** Compact offline archive of isolated 2D vector specimens for every structure in this pack */
+  specimenArchive?: PackSpecimenArchive;
 }
 
 export interface AtlasDataset {

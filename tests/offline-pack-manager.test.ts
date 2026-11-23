@@ -1,12 +1,17 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { loadAtlasDataset, loadStudyPackPayload } from "../src/domain/anatomy/loader";
+import { getSpecimenBundle } from "../src/domain/anatomy/specimenArt";
 import { PACK_SCHEMA_VERSION, type StoredPackRecord } from "../src/features/offline/db";
 import {
   auditAllStoredPacks,
   buildDatasetFromVerifiedPacks,
   downloadStudyPack,
+  findSpecimenInStoredPacks,
+  findSpecimenInVerifiedPacks,
+  readCachedSpecimenResponse,
   removeStudyPack,
+  writeCachedSpecimenResponse,
 } from "../src/features/offline/packManager";
 
 // Minimal deterministic in-memory IndexedDB & CacheStorage mocks for Node unit testing
@@ -237,5 +242,53 @@ describe("Gate 5: Offline Study Pack Manager integrity & failure recovery", () =
     const auditAfterRemove = await auditAllStoredPacks(dataset.packs);
     assert.equal(auditAfterRemove.get("canine-starter-5-bones")?.status, "not_downloaded");
     assert.equal(mockCaches.buckets.size, 0);
+  });
+
+  it("resolves Explore parts specimen bundles offline with exact parity to online API and caches viewed specimens", async () => {
+    const dataset = loadAtlasDataset(process.cwd());
+    await downloadStudyPack("canine-starter-5-bones");
+
+    const audit = await auditAllStoredPacks(dataset.packs);
+
+    // Simulate going completely offline: network fetch throws / returns 503
+    globalThis.fetch = (async () =>
+      new Response(JSON.stringify({ offline: true }), { status: 503 })) as typeof fetch;
+
+    const starterPayload = loadStudyPackPayload("canine-starter-5-bones", process.cwd());
+    assert.ok(starterPayload?.specimenArchive, "Study pack payload must include compact specimenArchive");
+
+    // Every structure in the downloaded pack resolves offline with exact parity to getSpecimenBundle()
+    for (const struct of starterPayload.structures) {
+      const expected = getSpecimenBundle(struct.id, process.cwd());
+      assert.ok(expected, `Expected online bundle for ${struct.id}`);
+
+      const fromVerified = findSpecimenInVerifiedPacks(audit, struct.id);
+      assert.deepEqual(
+        fromVerified,
+        expected,
+        `Verified pack offline bundle for ${struct.id} must match online API bundle exactly`
+      );
+
+      const fromIdb = await findSpecimenInStoredPacks(struct.id);
+      assert.deepEqual(
+        fromIdb,
+        expected,
+        `Direct IndexedDB offline bundle for ${struct.id} must match online API bundle exactly`
+      );
+    }
+
+    // Structures from non-downloaded packs are NOT auto-included in starter pack
+    assert.equal(findSpecimenInVerifiedPacks(audit, "canis.muscle.masseter"), null);
+
+    // Individually viewed specimen cached in Cache Storage remains readable offline
+    const masseterOnline = getSpecimenBundle("canis.muscle.masseter", process.cwd());
+    assert.ok(masseterOnline);
+    await writeCachedSpecimenResponse("canis.muscle.masseter", masseterOnline);
+    const masseterOffline = await readCachedSpecimenResponse("canis.muscle.masseter");
+    assert.deepEqual(masseterOffline, masseterOnline);
+
+    // Removing the starter pack removes its offline specimen archive from pack lookups
+    await removeStudyPack("canine-starter-5-bones");
+    assert.equal(await findSpecimenInStoredPacks("canis.bone.humerus"), null);
   });
 });

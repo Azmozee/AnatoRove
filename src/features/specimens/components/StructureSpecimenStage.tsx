@@ -23,7 +23,7 @@ export function StructureSpecimenStage({
   onOpenExploreParts,
   onSwitchToOriginalPlate,
 }: StructureSpecimenStageProps) {
-  const { bundle, loading } = useSpecimenBundle(structure.id);
+  const { bundle, loading, isOfflineError } = useSpecimenBundle(structure.id);
   const region = findRegionForStructure(structure);
   const partsCount = structure.specificParts.length;
   const practiceDiagramId =
@@ -65,8 +65,14 @@ export function StructureSpecimenStage({
               aria-label={`Explore all ${partsCount} specific parts of ${structure.name}`}
               data-testid="sp-selected-detail-vector"
             >
-              {loading || !bundle ? (
+              {loading ? (
                 <span className="sp-vector-loading">Loading vector specimen…</span>
+              ) : !bundle ? (
+                <span className="sp-vector-loading">
+                  {isOfflineError
+                    ? "Offline vector not cached · Download/update pack"
+                    : "Vector preview unavailable"}
+                </span>
               ) : (
                 <IsolatedSpecimenSvg
                   defsSvg={bundle.defsSvg}
