@@ -97,10 +97,12 @@ function parseLayerParam(raw: string | null): DiagramLayer | null {
   return null;
 }
 
+export type AtlasStageMode = "plate" | "specimen" | "3d";
+
 export interface ResolvedAtlasUrlState {
   diagramId: string;
   structureId: string | null;
-  stageMode: "plate" | "specimen";
+  stageMode: AtlasStageMode;
   systemFilter: StructureType | null;
 }
 
@@ -150,8 +152,12 @@ export function resolveAtlasUrlState(
     diagramId = diagrams[0]?.diagramId ?? "";
   }
 
-  const stageMode: "plate" | "specimen" =
-    paramView === "specimen" && Boolean(structureId) ? "specimen" : "plate";
+  const stageMode: AtlasStageMode =
+    paramView === "3d"
+      ? "3d"
+      : paramView === "specimen" && Boolean(structureId)
+        ? "specimen"
+        : "plate";
   const systemFilter = paramLayer ? structureTypeForLayer(paramLayer) : null;
 
   return {

@@ -193,33 +193,25 @@ export function PracticeWorkspace() {
 
   return (
     <div className="ar-page">
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "flex-end",
-          gap: "12px",
-          flexWrap: "wrap",
-          marginBottom: "14px",
-        }}
-      >
-        <div>
-          <span className="ar-badge ar-badge-teal">
-            Identification Practice · Labels Hidden
-          </span>
-          <h1
-            className="ar-home-title"
-            style={{ fontSize: "clamp(24px, 3vw, 32px)", marginTop: "6px" }}
-          >
-            Tap-to-Identify Canine Anatomy
-          </h1>
+      <div className="ar-page-header">
+        <div className="ar-page-header-left">
+          <div className="ar-page-kicker-row">
+            <span className="ar-badge ar-badge-teal">
+              <span className="ar-badge-dot" aria-hidden="true" />
+              ID PRACTICE · {phase === "active" ? "ACTIVE BLIND" : "LABELS HIDDEN"}
+            </span>
+            {activeDiagram && (
+              <span className="ar-mono-meta">
+                {activeDiagram.layer.toUpperCase()} · {activeDiagram.markers.length} PINS
+              </span>
+            )}
+          </div>
+          <h1 className="ar-page-title">Tap-to-Identify Canine Anatomy</h1>
         </div>
 
-        <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
-          <label style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-            <span style={{ fontSize: "12px", fontWeight: 600, color: "var(--atlas-muted)" }}>
-              Diagram:
-            </span>
+        <div className="ar-page-header-controls">
+          <label className="ar-inline-select-wrap">
+            <span className="ar-inline-select-label">DIAGRAM:</span>
             <select
               className="ar-view-select"
               value={activeDiagram?.diagramId ?? ""}
@@ -249,32 +241,33 @@ export function PracticeWorkspace() {
       {phase === "active" && currentQuestion && (
         <div
           className="ar-practice-prompt-bar"
-          style={{ marginBottom: "14px" }}
           role="region"
           aria-live="polite"
           data-testid="practice-prompt-bar"
         >
-          <div>
-            <div style={{ fontSize: "11.5px", fontWeight: 700, color: "var(--atlas-teal)", textTransform: "uppercase" }}>
-              Question {currentIndex + 1} of {queue.length} · Tap the matching marker
+          <div className="ar-practice-prompt-main">
+            <div className="ar-practice-question-kicker">
+              QUESTION {currentIndex + 1} OF {queue.length} · TAP THE MATCHING MARKER
             </div>
-            <p className="ar-practice-target-name" data-testid="practice-target-name">
-              {currentQuestion.structure.name}
-            </p>
-            {currentQuestion.structure.commonName && (
-              <p style={{ margin: "2px 0 0", fontSize: "13px", color: "var(--atlas-muted)" }}>
-                ({currentQuestion.structure.commonName})
+            <div className="ar-practice-target-row">
+              <p className="ar-practice-target-name" data-testid="practice-target-name">
+                {currentQuestion.structure.name}
               </p>
-            )}
+              {currentQuestion.structure.commonName && (
+                <span className="ar-practice-target-sub">
+                  ({currentQuestion.structure.commonName})
+                </span>
+              )}
+            </div>
             {showClue && !lastAttempt && (
-              <p style={{ margin: "6px 0 0", fontSize: "12.5px", color: "var(--atlas-body)" }}>
-                Hint: {buildSafePracticeClue(currentQuestion.structure)}
+              <p className="ar-practice-hint-text">
+                <strong>REGION HINT:</strong> {buildSafePracticeClue(currentQuestion.structure)}
               </p>
             )}
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
-            <span className="ar-badge ar-badge-slate" data-testid="practice-score-badge">
+          <div className="ar-practice-prompt-actions">
+            <span className="ar-score-chip ar-tabular" data-testid="practice-score-badge">
               Score: {scoreSoFar} / {attempts.length}
             </span>
             {!lastAttempt && (
@@ -362,18 +355,10 @@ export function PracticeWorkspace() {
 
           {phase === "active" && currentQuestion && (
             <>
-              <div>
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    fontSize: "12px",
-                    color: "var(--atlas-muted)",
-                    marginBottom: "6px",
-                  }}
-                >
-                  <span>Progress</span>
-                  <span>
+              <div className="ar-practice-metric-head">
+                <div className="ar-practice-metric-row">
+                  <span className="ar-card-label">PROGRESS METRIC</span>
+                  <span className="ar-mono-meta ar-tabular">
                     {attempts.length} / {queue.length} answered
                   </span>
                 </div>
@@ -389,14 +374,7 @@ export function PracticeWorkspace() {
 
               {!lastAttempt ? (
                 <div
-                  style={{
-                    padding: "14px",
-                    borderRadius: "10px",
-                    background: "var(--atlas-pale)",
-                    border: "1px solid var(--atlas-line)",
-                    fontSize: "13px",
-                    color: "var(--atlas-body)",
-                  }}
+                  className="ar-practice-awaiting"
                   data-testid="practice-awaiting-answer"
                 >
                   <strong>Waiting for your selection.</strong> Tap or press Enter on
@@ -413,22 +391,22 @@ export function PracticeWorkspace() {
                   <div className="ar-feedback-title">
                     {lastAttempt.correct ? (
                       <>
-                        <CheckCircleIcon size={18} />
+                        <CheckCircleIcon size={17} />
                         <span>Correct · {lastAttempt.targetName}</span>
                       </>
                     ) : (
                       <>
-                        <XCircleIcon size={18} />
+                        <XCircleIcon size={17} />
                         <span>Incorrect · You tapped {lastAttempt.selectedName}</span>
                       </>
                     )}
                   </div>
-                  <p style={{ margin: 0, fontSize: "13px", lineHeight: 1.45 }}>
+                  <p className="ar-feedback-desc">
                     {lastAttempt.correct
                       ? currentQuestion.structure.shortDefinition
                       : `The target marker (★) is ${lastAttempt.targetName} (${currentQuestion.structure.bodyRegion}). ${currentQuestion.structure.shortDefinition}`}
                   </p>
-                  <div style={{ display: "flex", gap: "8px", marginTop: "6px", flexWrap: "wrap" }}>
+                  <div className="ar-feedback-actions">
                     <button
                       type="button"
                       className="ar-btn ar-btn-primary ar-btn-sm"
@@ -446,6 +424,16 @@ export function PracticeWorkspace() {
                   </div>
                 </div>
               )}
+
+              <div className="ar-practice-rule-box">
+                <div className="ar-practice-rule-head">
+                  <span>ASSESSMENT RULE</span>
+                  <span className="ar-practice-rule-code">BLIND PIN</span>
+                </div>
+                <p>
+                  Pins remain unlabeled until answered. Accuracy updates immediately upon pin selection.
+                </p>
+              </div>
             </>
           )}
 

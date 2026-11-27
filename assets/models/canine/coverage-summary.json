@@ -1,0 +1,24 @@
+{
+  "parents": {
+    "bone": {
+      "checked": 0,
+      "awaiting_review": 73,
+      "missing": 0
+    },
+    "joint": {
+      "checked": 0,
+      "awaiting_review": 20,
+      "missing": 0
+    },
+    "muscle": {
+      "checked": 0,
+      "awaiting_review": 199,
+      "missing": 0
+    }
+  },
+  "parts": 978,
+  "parts_with_mesh_candidates": 34,
+  "checked_parts": 0,
+  "meshes": 931,
+  "joint_sets": 36
+}

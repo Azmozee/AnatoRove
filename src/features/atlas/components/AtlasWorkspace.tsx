@@ -8,7 +8,13 @@ import React, {
   useState,
 } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
+import type {
+  Canine3DCatalog,
+  Canine3DRegionId,
+  Canine3DSide,
+} from "@/domain/anatomy/canine3dTypes";
 import type {
   AnatomyStructure,
   BodyRegionCategory,
@@ -26,11 +32,34 @@ import {
   resolveAtlasUrlState,
   selectionAfterDiagramChange,
   structureTypeForLayer,
+  type AtlasStageMode,
 } from "../atlasNavigation";
-import { AnatomyCard } from "./AnatomyCard";
+import {
+  formatSideBadge,
+  layerForStructureType,
+} from "../canine3dLogic";
+import { AnatomyCard, type AnatomyCard3DContext } from "./AnatomyCard";
 import { PanelLeftIcon, PracticeIcon, SearchIcon } from "./BrandIcons";
 import { DiagramStage, type MissingMarkerNotice } from "./DiagramStage";
 import { StructureIndex } from "./StructureIndex";
+
+// Strictly lazy-loaded ONLY when the student switches to "3D model" (zero 3D JS or GLBs in 2D!)
+const LazyCanine3DStage = dynamic(
+  () => import("./Canine3DStage").then((m) => m.Canine3DStage),
+  {
+    ssr: false,
+    loading: () => (
+      <section className="ar-stage-card ar-3d-stage-card" aria-label="Loading 3D viewer">
+        <div className="ar-stage-viewport ar-3d-viewport">
+          <div className="ar-3d-status-overlay" role="status">
+            <span className="ar-3d-spinner" aria-hidden="true" />
+            <span>Initializing 3D canine viewer…</span>
+          </div>
+        </div>
+      </section>
+    ),
+  }
+);
 
 export function AtlasWorkspace() {
   const searchParams = useSearchParams();
@@ -61,9 +90,18 @@ export function AtlasWorkspace() {
   const [selectedStructureId, setSelectedStructureId] = useState<string | null>(
     initial.structureId
   );
-  const [stageMode, setStageMode] = useState<"plate" | "specimen">(
+  const [stageMode, setStageMode] = useState<AtlasStageMode>(
     initial.stageMode
   );
+  const [canine3dCatalog, setCanine3dCatalog] =
+    useState<Canine3DCatalog | null>(null);
+  const [active3DRegionId, setActive3DRegionId] =
+    useState<Canine3DRegionId>("overview");
+  const [selectedSide, setSelectedSide] = useState<Canine3DSide | null>(null);
+  const [highlighted3DPart, setHighlighted3DPart] = useState<{
+    partId: string;
+    objectNames: string[];
+  } | null>(null);
   const [explorePartsState, setExplorePartsState] = useState<{
     open: boolean;
     initialPartId: string | null;
@@ -156,11 +194,12 @@ export function AtlasWorkspace() {
     }
   }, [activeDiagram]);
 
-  // Reset detail panel scroll top when switching selected structure
+  // Reset detail panel scroll top and transient 3D part highlight when switching selected structure
   useEffect(() => {
     if (desktopPanelRef.current) desktopPanelRef.current.scrollTop = 0;
     if (tabletDetailsRef.current) tabletDetailsRef.current.scrollTop = 0;
     if (mobileSheetBodyRef.current) mobileSheetBodyRef.current.scrollTop = 0;
+    setHighlighted3DPart(null);
   }, [selectedStructureId]);
 
   const diagramsInLayer = useMemo(
@@ -175,8 +214,10 @@ export function AtlasWorkspace() {
 
   const clearSelection = useCallback(() => {
     setSelectedStructureId(null);
+    setSelectedSide(null);
+    setHighlighted3DPart(null);
     setExplorePartsState({ open: false, initialPartId: null });
-    setStageMode("plate");
+    setStageMode((prev) => (prev === "specimen" ? "plate" : prev));
   }, []);
 
   const closeSidebar = useCallback(() => {
@@ -213,20 +254,27 @@ export function AtlasWorkspace() {
       if (!nextDiag) return;
 
       setActiveDiagramId(nextDiag.diagramId);
-      setStageMode("plate");
-      if (!selectionAfterDiagramChange(selectedStructureId, nextDiag)) {
-        clearSelection();
+      if (stageMode !== "3d") {
+        setStageMode("plate");
+        if (!selectionAfterDiagramChange(selectedStructureId, nextDiag)) {
+          clearSelection();
+        }
       }
       setSystemFilter((prev) =>
         prev === "all" ? prev : structureTypeForLayer(layer)
       );
     },
-    [activeLayer, dataset.diagrams, selectedStructureId, clearSelection]
+    [activeLayer, dataset.diagrams, selectedStructureId, stageMode, clearSelection]
   );
 
   const handleViewSelectChange = useCallback(
     (nextId: string) => {
-      if (!nextId || nextId === activeDiagramId) return;
+      if (!nextId) return;
+      if (stageMode === "3d") {
+        setActive3DRegionId(nextId as Canine3DRegionId);
+        return;
+      }
+      if (nextId === activeDiagramId) return;
       const nextDiag = diagramsById.get(nextId);
       if (!nextDiag) return;
 
@@ -236,7 +284,124 @@ export function AtlasWorkspace() {
         clearSelection();
       }
     },
-    [activeDiagramId, diagramsById, selectedStructureId, clearSelection]
+    [stageMode, activeDiagramId, diagramsById, selectedStructureId, clearSelection]
+  );
+
+  const inferSideFrom2DContext = useCallback(
+    (structure: AnatomyStructure | null): Canine3DSide | null => {
+      if (!structure) return null;
+      if (structure.paired === false) return "axial";
+      const markerOnActive = activeDiagram?.markers.find(
+        (m) => m.structureId === structure.id
+      );
+      const rawSide = (markerOnActive?.side ?? "").toLowerCase();
+      if (rawSide.includes("right")) return "R";
+      if (rawSide.includes("left")) return "L";
+      const angle = (activeDiagram?.viewingAngle ?? "").toLowerCase();
+      if (angle.includes("right")) return "R";
+      if (structure.paired === true) return "L";
+      return null;
+    },
+    [activeDiagram]
+  );
+
+  const handleSwitchTo3D = useCallback(() => {
+    if (selectedStructure) {
+      const targetLayer = layerForStructureType(selectedStructure.type);
+      if (targetLayer !== activeLayer) {
+        const layerDiag = pickDiagramForLayer(
+          targetLayer,
+          dataset.diagrams,
+          lastDiagramByLayerRef.current,
+          selectedStructure.id
+        );
+        if (layerDiag) setActiveDiagramId(layerDiag.diagramId);
+      }
+      setSelectedSide((prev) => prev ?? inferSideFrom2DContext(selectedStructure));
+      setFocusRequestNonce((n) => n + 1);
+    }
+    setStageMode("3d");
+  }, [selectedStructure, activeLayer, dataset.diagrams, inferSideFrom2DContext]);
+
+  const handleSwitchToPlate = useCallback(() => {
+    if (selectedStructure) {
+      const bestDiag = preferredDiagramForStructure(
+        selectedStructure,
+        activeDiagramId,
+        diagramsById
+      );
+      if (bestDiag && bestDiag !== activeDiagramId) {
+        setActiveDiagramId(bestDiag);
+      } else if (!bestDiag) {
+        const targetLayer = layerForStructureType(selectedStructure.type);
+        const layerDiag = pickDiagramForLayer(
+          targetLayer,
+          dataset.diagrams,
+          lastDiagramByLayerRef.current,
+          selectedStructure.id
+        );
+        if (layerDiag && layerDiag.diagramId !== activeDiagramId) {
+          setActiveDiagramId(layerDiag.diagramId);
+        }
+      }
+      setFocusRequestNonce((n) => n + 1);
+    }
+    setStageMode("plate");
+  }, [selectedStructure, activeDiagramId, diagramsById, dataset.diagrams]);
+
+  const handleSelect3DStructure = useCallback(
+    (
+      structureId: string,
+      side: Canine3DSide | null,
+      fromCanvasOrLabel = false
+    ) => {
+      const st = structuresById.get(structureId);
+      setSelectedStructureId(structureId);
+      setSelectedSide(side);
+      setMobileSheetExpanded(true);
+      setTabletTab("details");
+      setHighlighted3DPart(null);
+
+      if (st) {
+        const bestDiag = preferredDiagramForStructure(
+          st,
+          activeDiagramId,
+          diagramsById
+        );
+        if (bestDiag && bestDiag !== activeDiagramId) {
+          setActiveDiagramId(bestDiag);
+        } else if (!bestDiag) {
+          const targetLayer = layerForStructureType(st.type);
+          const layerDiag = pickDiagramForLayer(
+            targetLayer,
+            dataset.diagrams,
+            lastDiagramByLayerRef.current,
+            st.id
+          );
+          if (layerDiag && layerDiag.diagramId !== activeDiagramId) {
+            setActiveDiagramId(layerDiag.diagramId);
+          }
+        }
+      }
+
+      if (!fromCanvasOrLabel) {
+        setFocusRequestNonce((n) => n + 1);
+      }
+    },
+    [structuresById, activeDiagramId, diagramsById, dataset.diagrams]
+  );
+
+  const handleHighlightCandidatePart = useCallback(
+    (objectNames: string[] | null, partId: string | null) => {
+      if (!objectNames || objectNames.length === 0 || !partId) {
+        setHighlighted3DPart(null);
+        return;
+      }
+      setHighlighted3DPart((prev) =>
+        prev?.partId === partId ? null : { partId, objectNames }
+      );
+    },
+    []
   );
 
   const handleOpenExploreParts = useCallback(
@@ -248,6 +413,10 @@ export function AtlasWorkspace() {
 
   const handleSelectMarker = useCallback((marker: DiagramMarker) => {
     setSelectedStructureId(marker.structureId);
+    const rawSide = (marker.side ?? "").toLowerCase();
+    if (rawSide.includes("right")) setSelectedSide("R");
+    else if (rawSide.includes("left")) setSelectedSide("L");
+    else setSelectedSide(null);
     setMobileSheetExpanded(true);
     setTabletTab("details");
   }, []);
@@ -258,6 +427,42 @@ export function AtlasWorkspace() {
       setMobileDrawerOpen(false);
       setMobileSheetExpanded(true);
       setTabletTab("details");
+      setHighlighted3DPart(null);
+
+      if (stageMode === "3d") {
+        const cov = canine3dCatalog?.coverageById[structure.id];
+        if (cov && cov.representedSides.length === 1) {
+          setSelectedSide(cov.representedSides[0]);
+        } else if (structure.paired === false) {
+          setSelectedSide("axial");
+        } else {
+          setSelectedSide((prev) =>
+            prev === "L" || prev === "R" ? prev : "L"
+          );
+        }
+        // Keep active 3D layer synced to structure type so bones/joints/muscles are immediately visible
+        const targetLayer = layerForStructureType(structure.type);
+        const bestDiag = preferredDiagramForStructure(
+          structure,
+          activeDiagramId,
+          diagramsById
+        );
+        if (bestDiag && diagramsById.get(bestDiag)?.layer === targetLayer) {
+          if (bestDiag !== activeDiagramId) setActiveDiagramId(bestDiag);
+        } else {
+          const layerDiag = pickDiagramForLayer(
+            targetLayer,
+            dataset.diagrams,
+            lastDiagramByLayerRef.current,
+            structure.id
+          );
+          if (layerDiag && layerDiag.diagramId !== activeDiagramId) {
+            setActiveDiagramId(layerDiag.diagramId);
+          }
+        }
+        setFocusRequestNonce((n) => n + 1);
+        return;
+      }
 
       const bestDiag = preferredDiagramForStructure(
         structure,
@@ -269,7 +474,7 @@ export function AtlasWorkspace() {
       }
       setFocusRequestNonce((n) => n + 1);
     },
-    [activeDiagramId, diagramsById]
+    [stageMode, canine3dCatalog, activeDiagramId, diagramsById, dataset.diagrams]
   );
 
   const handleJumpToDiagram = useCallback(
@@ -325,6 +530,42 @@ export function AtlasWorkspace() {
     };
   }, [selectedStructure, activeDiagram, diagramsById]);
 
+  const canine3dContext = useMemo<AnatomyCard3DContext | undefined>(() => {
+    if (!canine3dCatalog && stageMode !== "3d") return undefined;
+    const coverage =
+      selectedStructureId && canine3dCatalog
+        ? canine3dCatalog.coverageById[selectedStructureId] ?? null
+        : null;
+    const landmarkCandidates =
+      selectedStructureId && canine3dCatalog
+        ? canine3dCatalog.landmarkCandidatesByParentId[selectedStructureId] ?? []
+        : [];
+    const unverifiedLandmarkCount =
+      selectedStructureId && canine3dCatalog
+        ? canine3dCatalog.unverifiedLandmarkCountsByParentId[
+            selectedStructureId
+          ] ?? 0
+        : 0;
+    return {
+      activeIn3D: stageMode === "3d",
+      selectedSide,
+      coverage,
+      landmarkCandidates,
+      unverifiedLandmarkCount,
+      activeCandidatePartId: highlighted3DPart?.partId ?? null,
+      onHighlightCandidatePart: handleHighlightCandidatePart,
+      onOpenIn3D: handleSwitchTo3D,
+    };
+  }, [
+    canine3dCatalog,
+    stageMode,
+    selectedStructureId,
+    selectedSide,
+    highlighted3DPart,
+    handleHighlightCandidatePart,
+    handleSwitchTo3D,
+  ]);
+
   const indexProps = useMemo(
     () => ({
       structures: dataset.structures,
@@ -362,9 +603,12 @@ export function AtlasWorkspace() {
         {...(!sidebarOpen ? { inert: true } : {})}
       >
         <div className="ar-panel-header">
-          <span className="ar-panel-header-title">
-            Structures ({dataset.structures.length})
-          </span>
+          <div className="ar-panel-header-group">
+            <span className="ar-panel-header-title">Structures</span>
+            <span className="ar-panel-count ar-tabular">
+              {dataset.structures.length}
+            </span>
+          </div>
           <button
             ref={sidebarHideRef}
             type="button"
@@ -374,7 +618,7 @@ export function AtlasWorkspace() {
             onClick={closeSidebar}
             data-testid="sidebar-hide-btn"
           >
-            <PanelLeftIcon size={15} />
+            <PanelLeftIcon size={14} />
             <span>Hide</span>
           </button>
         </div>
@@ -469,33 +713,59 @@ export function AtlasWorkspace() {
                   whiteSpace: "nowrap",
                 }}
               >
-                View:
+                {stageMode === "3d" ? "3D Model:" : "View:"}
               </span>
-              <select
-                className="ar-view-select"
-                value={activeDiagram?.diagramId ?? ""}
-                onChange={(e) => handleViewSelectChange(e.target.value)}
-                aria-label="Select active canine diagram view"
-                data-testid="diagram-view-select"
-              >
-                <optgroup label={`Current system (${diagramsInLayer.length})`}>
-                  {diagramsInLayer.map((d) => (
-                    <option key={d.diagramId} value={d.diagramId}>
-                      {d.shortTitle} · {d.markers.length} pins
+              {stageMode === "3d" ? (
+                <select
+                  className="ar-view-select"
+                  value={active3DRegionId}
+                  onChange={(e) => handleViewSelectChange(e.target.value)}
+                  aria-label="Select 3D canine overview or regional detail model"
+                  data-testid="canine-3d-region-select"
+                >
+                  {(
+                    canine3dCatalog?.models ?? [
+                      {
+                        id: "overview" as Canine3DRegionId,
+                        label: "Whole Dog (Overview)",
+                        meshObjects: 931,
+                        bytes: 6051528,
+                      },
+                    ]
+                  ).map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.label} · {m.meshObjects} meshes (
+                      {(m.bytes / (1024 * 1024)).toFixed(1)} MB)
                     </option>
                   ))}
-                </optgroup>
-                {otherDiagrams.length > 0 && (
-                  <optgroup label={`Other systems (${otherDiagrams.length})`}>
-                    {otherDiagrams.map((d) => (
-                      <option key={`other-${d.diagramId}`} value={d.diagramId}>
-                        [{d.layer.toUpperCase()}] {d.shortTitle} (
-                        {d.markers.length} pins)
+                </select>
+              ) : (
+                <select
+                  className="ar-view-select"
+                  value={activeDiagram?.diagramId ?? ""}
+                  onChange={(e) => handleViewSelectChange(e.target.value)}
+                  aria-label="Select active canine diagram view"
+                  data-testid="diagram-view-select"
+                >
+                  <optgroup label={`Current system (${diagramsInLayer.length})`}>
+                    {diagramsInLayer.map((d) => (
+                      <option key={d.diagramId} value={d.diagramId}>
+                        {d.shortTitle} · {d.markers.length} pins
                       </option>
                     ))}
                   </optgroup>
-                )}
-              </select>
+                  {otherDiagrams.length > 0 && (
+                    <optgroup label={`Other systems (${otherDiagrams.length})`}>
+                      {otherDiagrams.map((d) => (
+                        <option key={`other-${d.diagramId}`} value={d.diagramId}>
+                          [{d.layer.toUpperCase()}] {d.shortTitle} (
+                          {d.markers.length} pins)
+                        </option>
+                      ))}
+                    </optgroup>
+                  )}
+                </select>
+              )}
             </label>
 
             {activeDiagram && (
@@ -533,10 +803,20 @@ export function AtlasWorkspace() {
                     role="tab"
                     aria-selected={stageMode === "plate"}
                     className={`sp-mode-pill ${stageMode === "plate" ? "is-active" : ""}`}
-                    onClick={() => setStageMode("plate")}
+                    onClick={handleSwitchToPlate}
                     data-testid="atlas-mode-plate"
                   >
                     Original plate
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={stageMode === "3d"}
+                    className={`sp-mode-pill ${stageMode === "3d" ? "is-active" : ""}`}
+                    onClick={handleSwitchTo3D}
+                    data-testid="atlas-mode-3d"
+                  >
+                    3D model
                   </button>
                 </div>
                 <Link href="/body-map" className="ar-btn ar-btn-tint ar-btn-sm">
@@ -554,13 +834,32 @@ export function AtlasWorkspace() {
           </div>
         </div>
 
-        {stageMode === "specimen" && selectedStructure ? (
+        {stageMode === "3d" ? (
+          <LazyCanine3DStage
+            activeLayer={activeLayer}
+            activeRegionId={active3DRegionId}
+            onActiveRegionChange={setActive3DRegionId}
+            selectedStructureId={selectedStructureId}
+            selectedSide={selectedSide}
+            onSelectStructure={handleSelect3DStructure}
+            onLayerChange={handleLayerSwitch}
+            onSwitchTo2D={handleSwitchToPlate}
+            structuresById={structuresById}
+            hideLabels={hideLabels}
+            onToggleHideLabels={toggleHideLabels}
+            focusRequestNonce={focusRequestNonce}
+            compactMobile={Boolean(selectedStructure && mobileSheetExpanded)}
+            catalog={canine3dCatalog}
+            onCatalogLoaded={setCanine3dCatalog}
+            highlightedPartObjectNames={highlighted3DPart?.objectNames ?? null}
+          />
+        ) : stageMode === "specimen" && selectedStructure ? (
           <StructureSpecimenStage
             structure={selectedStructure}
             diagrams={dataset.diagrams}
             activeDiagram={activeDiagram}
             onOpenExploreParts={handleOpenExploreParts}
-            onSwitchToOriginalPlate={() => setStageMode("plate")}
+            onSwitchToOriginalPlate={handleSwitchToPlate}
           />
         ) : activeDiagram ? (
           <DiagramStage
@@ -601,7 +900,7 @@ export function AtlasWorkspace() {
                 }}
               >
                 {selectedStructure
-                  ? `${selectedStructure.type} · ${selectedStructure.diagramMarkers.length > 0 ? "Mapped" : "Card only"}`
+                  ? `${selectedStructure.type}${stageMode === "3d" && formatSideBadge(selectedSide) ? ` · ${formatSideBadge(selectedSide)}` : ` · ${selectedStructure.diagramMarkers.length > 0 ? "Mapped" : "Card only"}`}`
                   : "Anatomy Card"}
               </div>
               <div
@@ -653,6 +952,7 @@ export function AtlasWorkspace() {
                 onSelectDiagram={handleJumpToDiagram}
                 onSelectRelatedStructure={handleSelectRelatedStructure}
                 onExploreParts={handleOpenExploreParts}
+                canine3dContext={canine3dContext}
               />
             </div>
           )}
@@ -709,6 +1009,7 @@ export function AtlasWorkspace() {
             onSelectDiagram={handleJumpToDiagram}
             onSelectRelatedStructure={handleSelectRelatedStructure}
             onExploreParts={handleOpenExploreParts}
+            canine3dContext={canine3dContext}
           />
         </div>
         <div
@@ -738,6 +1039,7 @@ export function AtlasWorkspace() {
           onSelectDiagram={handleJumpToDiagram}
           onSelectRelatedStructure={handleSelectRelatedStructure}
           onExploreParts={handleOpenExploreParts}
+          canine3dContext={canine3dContext}
         />
       </aside>
 

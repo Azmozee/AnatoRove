@@ -231,22 +231,39 @@ export const StructureIndex = React.memo(function StructureIndex({
                   data-structure-id={item.id}
                 >
                   <div className="ar-index-item-top">
-                    <span className="ar-index-item-name">{item.name}</span>
-                    <span
-                      className={`ar-map-tag ${mapped ? "is-mapped" : "is-unmapped"}`}
-                      aria-label={
-                        mapped ? "Mapped on a 2D plate" : "Card only"
-                      }
-                    >
-                      {mapped ? "2D" : "Card"}
+                    <span className="ar-index-item-name">
+                      {isSelected && (
+                        <span className="ar-index-active-dot" aria-hidden="true" />
+                      )}
+                      <span>{item.name}</span>
+                    </span>
+                    <span className="ar-index-item-tags">
+                      {mapped && (
+                        <span
+                          className="ar-map-tag is-mapped"
+                          aria-label="Mapped on a 2D plate"
+                        >
+                          2D
+                        </span>
+                      )}
+                      <span className={`ar-type-tag is-${item.type}`}>
+                        {item.type}
+                      </span>
                     </span>
                   </div>
                   <div className="ar-index-item-sub">
-                    <span className={`ar-type-tag is-${item.type}`}>
-                      {item.type}
+                    <span className="ar-index-item-region">
+                      {item.commonName ? `${item.commonName} · ` : ""}
+                      {item.bodyRegion}
                     </span>
-                    {item.commonName && <span>{item.commonName} ·</span>}
-                    <span>{item.bodyRegion}</span>
+                    {!mapped && (
+                      <span
+                        className="ar-map-tag is-unmapped"
+                        aria-label="Card only"
+                      >
+                        Card
+                      </span>
+                    )}
                   </div>
                 </button>
               </li>

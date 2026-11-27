@@ -6,14 +6,47 @@ const zlib = require("node:zlib");
 const OUT_DIR = path.join(process.cwd(), "public", "icons");
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
-// Write crisp SVG matching Figma's anatoRove teal botanical/anatomical mark
+// anatoRove AR Paw Monogram geometry (100x100 normalized viewBox)
+const TOES = [
+  { cx: 16.5, cy: 40.5, rx: 6.8, ry: 9.8, rot: -24 },
+  { cx: 37.8, cy: 23.5, rx: 7.4, ry: 10.8, rot: -8 },
+  { cx: 62.2, cy: 23.5, rx: 7.4, ry: 10.8, rot: 8 },
+  { cx: 83.5, cy: 40.5, rx: 6.8, ry: 9.8, rot: 24 },
+];
+
+const PAD_OUTER =
+  "M 49.5 39.5 " +
+  "C 59.8 39.5 67.6 45.8 68.0 54.4 " +
+  "C 68.3 60.2 65.8 64.2 63.0 66.4 " +
+  "C 61.6 67.5 61.8 68.3 63.4 69.2 " +
+  "C 69.6 72.6 74.8 77.0 77.6 82.0 " +
+  "C 79.8 86.0 76.6 90.5 71.0 90.5 " +
+  "C 67.0 90.5 64.2 88.2 61.4 84.2 " +
+  "C 57.6 78.8 54.0 75.8 48.5 75.8 " +
+  "C 42.8 75.8 39.0 78.8 35.0 84.2 " +
+  "C 32.2 88.2 29.4 90.5 25.4 90.5 " +
+  "C 19.6 90.5 16.8 85.4 19.4 79.8 " +
+  "C 24.8 68.0 32.8 52.0 40.6 43.8 " +
+  "C 43.2 41.0 46.0 39.5 49.5 39.5 Z";
+
+const PAD_COUNTER =
+  "M 48.6 50.2 " +
+  "C 52.0 50.2 56.2 53.6 56.0 58.0 " +
+  "C 55.8 61.6 53.0 63.6 48.6 63.6 " +
+  "L 42.4 63.6 " +
+  "C 39.2 63.6 38.0 61.4 39.6 58.4 " +
+  "C 41.2 55.4 43.4 52.6 45.2 51.2 " +
+  "C 46.2 50.4 47.4 50.2 48.6 50.2 Z";
+
+// Write crisp SVG app icon with the AR Paw Monogram centered on brand teal #0f766e
 const svgContent = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <rect width="512" height="512" rx="112" fill="#0f766e"/>
-  <g fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M132 380 C142 224 234 134 384 128 C374 274 288 366 132 380 Z"/>
-    <path d="M132 380 L344 168"/>
-    <path d="M214 298 L214 226"/>
-    <path d="M266 246 L336 246"/>
+  <g transform="translate(66 66) scale(3.8)" fill="#ffffff">
+    <ellipse cx="16.5" cy="40.5" rx="6.8" ry="9.8" transform="rotate(-24 16.5 40.5)"/>
+    <ellipse cx="37.8" cy="23.5" rx="7.4" ry="10.8" transform="rotate(-8 37.8 23.5)"/>
+    <ellipse cx="62.2" cy="23.5" rx="7.4" ry="10.8" transform="rotate(8 62.2 23.5)"/>
+    <ellipse cx="83.5" cy="40.5" rx="6.8" ry="9.8" transform="rotate(24 83.5 40.5)"/>
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M49.5 39.5C59.8 39.5 67.6 45.8 68 54.4C68.3 60.2 65.8 64.2 63 66.4C61.6 67.5 61.8 68.3 63.4 69.2C69.6 72.6 74.8 77 77.6 82C79.8 86 76.6 90.5 71 90.5C67 90.5 64.2 88.2 61.4 84.2C57.6 78.8 54 75.8 48.5 75.8C42.8 75.8 39 78.8 35 84.2C32.2 88.2 29.4 90.5 25.4 90.5C19.6 90.5 16.8 85.4 19.4 79.8C24.8 68 32.8 52 40.6 43.8C43.2 41 46 39.5 49.5 39.5ZM48.6 50.2C47.4 50.2 46.2 50.4 45.2 51.2C43.4 52.6 41.2 55.4 39.6 58.4C38 61.4 39.2 63.6 42.4 63.6H48.6C53 63.6 55.8 61.6 56 58C56.2 53.6 52 50.2 48.6 50.2Z"/>
   </g>
 </svg>
 `;
@@ -66,69 +99,121 @@ function encodePng(width, height, rgba) {
   ]);
 }
 
-function distToSegment(px, py, x1, y1, x2, y2) {
-  const dx = x2 - x1;
-  const dy = y2 - y1;
-  const lenSq = dx * dx + dy * dy;
-  if (lenSq === 0) return Math.hypot(px - x1, py - y1);
-  let t = ((px - x1) * dx + (py - y1) * dy) / lenSq;
-  t = Math.max(0, Math.min(1, t));
-  return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+function samplePath(d, steps = 32) {
+  const tokens = d.match(/[a-zA-Z]|[-+]?(?:\d*\.\d+|\d+)/g) || [];
+  let i = 0;
+  const polys = [];
+  let cur = [];
+  let x = 0,
+    y = 0,
+    sx = 0,
+    sy = 0;
+  let cmd = "";
+  const num = () => parseFloat(tokens[i++]);
+
+  while (i < tokens.length) {
+    if (/^[a-zA-Z]$/.test(tokens[i])) {
+      cmd = tokens[i++];
+    }
+    if (cmd === "M") {
+      if (cur.length > 2) polys.push(cur);
+      x = num();
+      y = num();
+      sx = x;
+      sy = y;
+      cur = [[x, y]];
+      cmd = "L";
+    } else if (cmd === "L") {
+      x = num();
+      y = num();
+      cur.push([x, y]);
+    } else if (cmd === "C") {
+      const x1 = num(),
+        y1 = num(),
+        x2 = num(),
+        y2 = num(),
+        x3 = num(),
+        y3 = num();
+      for (let s = 1; s <= steps; s++) {
+        const t = s / steps;
+        const u = 1 - t;
+        const px =
+          u * u * u * x + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t * x3;
+        const py =
+          u * u * u * y + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y3;
+        cur.push([px, py]);
+      }
+      x = x3;
+      y = y3;
+    } else if (cmd === "Z" || cmd === "z") {
+      if (cur.length > 2) polys.push(cur);
+      cur = [];
+      x = sx;
+      y = sy;
+      cmd = "";
+    }
+  }
+  if (cur.length > 2) polys.push(cur);
+  return polys;
+}
+
+function makeEllipsePoly(cx, cy, rx, ry, angleDeg, steps = 48) {
+  const rad = (angleDeg * Math.PI) / 180;
+  const cos = Math.cos(rad);
+  const sin = Math.sin(rad);
+  const poly = [];
+  for (let i = 0; i < steps; i++) {
+    const a = (i / steps) * Math.PI * 2;
+    const lx = rx * Math.cos(a);
+    const ly = ry * Math.sin(a);
+    poly.push([cx + lx * cos - ly * sin, cy + lx * sin + ly * cos]);
+  }
+  return poly;
+}
+
+function pointInPoly(px, py, poly) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const xi = poly[i][0],
+      yi = poly[i][1];
+    const xj = poly[j][0],
+      yj = poly[j][1];
+    const intersect =
+      yi > py !== yj > py && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi;
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+const SHAPES = [
+  ...TOES.map((t) => ({ polys: [makeEllipsePoly(t.cx, t.cy, t.rx, t.ry, t.rot)] })),
+  { polys: [...samplePath(PAD_OUTER, 36), ...samplePath(PAD_COUNTER, 28)] },
+];
+
+function pointInMark(u, v) {
+  for (let s = 0; s < SHAPES.length; s++) {
+    const polys = SHAPES[s].polys;
+    let count = 0;
+    for (let p = 0; p < polys.length; p++) {
+      if (pointInPoly(u, v, polys[p])) count++;
+    }
+    if (count % 2 === 1) return true;
+  }
+  return false;
 }
 
 function renderIcon(size, maskable) {
   const buf = Buffer.alloc(size * size * 4);
-  const bgR = 15, bgG = 118, bgB = 110; // #0f766e
-  const accentR = 230, accentG = 244, accentB = 241; // #e6f4f1
-  const pad = maskable ? 0.16 : 0.0;
-  const radius = maskable ? 0 : size * 0.22;
-
-  // Pre-sample leaf curve points in normalized [0, 1] coordinates
+  const bgR = 15,
+    bgG = 118,
+    bgB = 110; // #0f766e
+  const fgR = 255,
+    fgG = 255,
+    fgB = 255; // #ffffff
+  const pad = maskable ? 0.2 : 0.13;
+  const radius = maskable ? 0 : size * 0.21875; // 112 / 512
   const scale = 1 - pad * 2;
-  const mapCoord = (v) => (pad + v * scale) * size;
-  const upperArc = [];
-  const lowerArc = [];
-  for (let i = 0; i <= 48; i++) {
-    const t = i / 48;
-    // Cubic Bezier upper edge: (0.26,0.74) -> (0.28,0.44), (0.46,0.26) -> (0.75,0.25)
-    const u = 1 - t;
-    const ux =
-      u * u * u * 0.26 +
-      3 * u * u * t * 0.28 +
-      3 * u * t * t * 0.46 +
-      t * t * t * 0.75;
-    const uy =
-      u * u * u * 0.74 +
-      3 * u * u * t * 0.44 +
-      3 * u * t * t * 0.26 +
-      t * t * t * 0.25;
-    upperArc.push([mapCoord(ux), mapCoord(uy)]);
-
-    // Lower edge: (0.75,0.25) -> (0.73,0.54), (0.56,0.72) -> (0.26,0.74)
-    const lx =
-      u * u * u * 0.75 +
-      3 * u * u * t * 0.73 +
-      3 * u * t * t * 0.56 +
-      t * t * t * 0.26;
-    const ly =
-      u * u * u * 0.25 +
-      3 * u * u * t * 0.54 +
-      3 * u * t * t * 0.72 +
-      t * t * t * 0.74;
-    lowerArc.push([mapCoord(lx), mapCoord(ly)]);
-  }
-
-  const segments = [];
-  for (let i = 0; i < upperArc.length - 1; i++) {
-    segments.push([...upperArc[i], ...upperArc[i + 1]]);
-    segments.push([...lowerArc[i], ...lowerArc[i + 1]]);
-  }
-  // Central vein & side veins
-  segments.push([mapCoord(0.26), mapCoord(0.74), mapCoord(0.68), mapCoord(0.32)]);
-  segments.push([mapCoord(0.42), mapCoord(0.58), mapCoord(0.42), mapCoord(0.44)]);
-  segments.push([mapCoord(0.52), mapCoord(0.48), mapCoord(0.65), mapCoord(0.48)]);
-
-  const strokeRadius = size * 0.028 * scale;
+  const samples = 4;
 
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
@@ -141,20 +226,26 @@ function renderIcon(size, maskable) {
         else if (d > radius - 0.5) alphaBg = radius + 0.5 - d;
       }
 
-      let minDist = Infinity;
-      for (let i = 0; i < segments.length; i++) {
-        const s = segments[i];
-        const d = distToSegment(x + 0.5, y + 0.5, s[0], s[1], s[2], s[3]);
-        if (d < minDist) minDist = d;
+      let fg = 0;
+      if (alphaBg > 0) {
+        let hits = 0;
+        for (let sy = 0; sy < samples; sy++) {
+          const py = (y + (sy + 0.5) / samples) / size;
+          const v = ((py - pad) / scale) * 100;
+          if (v < 8 || v > 95) continue;
+          for (let sx = 0; sx < samples; sx++) {
+            const px = (x + (sx + 0.5) / samples) / size;
+            const u = ((px - pad) / scale) * 100;
+            if (u < 6 || u > 94) continue;
+            if (pointInMark(u, v)) hits++;
+          }
+        }
+        fg = hits / (samples * samples);
       }
 
-      let fg = 0;
-      if (minDist <= strokeRadius - 0.75) fg = 1;
-      else if (minDist < strokeRadius + 0.75) fg = (strokeRadius + 0.75 - minDist) / 1.5;
-
-      const r = Math.round(bgR * (1 - fg) + accentR * fg);
-      const g = Math.round(bgG * (1 - fg) + accentG * fg);
-      const b = Math.round(bgB * (1 - fg) + accentB * fg);
+      const r = Math.round(bgR * (1 - fg) + fgR * fg);
+      const g = Math.round(bgG * (1 - fg) + fgG * fg);
+      const b = Math.round(bgB * (1 - fg) + fgB * fg);
       const a = Math.round(alphaBg * 255);
 
       const idx = (y * size + x) * 4;
@@ -171,4 +262,6 @@ function renderIcon(size, maskable) {
 fs.writeFileSync(path.join(OUT_DIR, "icon-192.png"), renderIcon(192, false));
 fs.writeFileSync(path.join(OUT_DIR, "icon-512.png"), renderIcon(512, false));
 fs.writeFileSync(path.join(OUT_DIR, "icon-maskable-512.png"), renderIcon(512, true));
-console.log("Generated PWA icons in public/icons/: icon.svg, icon-192.png, icon-512.png, icon-maskable-512.png");
+console.log(
+  "Generated PWA icons in public/icons/: icon.svg, icon-192.png, icon-512.png, icon-maskable-512.png"
+);

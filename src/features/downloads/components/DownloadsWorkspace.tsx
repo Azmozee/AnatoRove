@@ -38,7 +38,7 @@ export function DownloadsWorkspace() {
   const handleInstallClick = async () => {
     const outcome = await triggerInstallApp();
     if (outcome === "accepted") {
-      setInstallFeedback("Installation prompt accepted. anatoRove will appear on your home screen.");
+      setInstallFeedback("Installation prompt accepted. AnatoRove will appear on your home screen.");
     } else if (outcome === "dismissed") {
       setInstallFeedback("Install prompt dismissed. You can install anytime from this button or your browser menu.");
     } else {
@@ -76,27 +76,17 @@ export function DownloadsWorkspace() {
 
   return (
     <div className="ar-page">
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "flex-end",
-          gap: "12px",
-          flexWrap: "wrap",
-          marginBottom: "18px",
-        }}
-      >
-        <div>
-          <span className="ar-badge ar-badge-teal">
-            Offline Study Packs · Canis lupus familiaris
-          </span>
-          <h1
-            className="ar-home-title"
-            style={{ fontSize: "clamp(26px, 3.5vw, 36px)", marginTop: "6px" }}
-          >
-            Offline Packs &amp; App Install
-          </h1>
-          <p style={{ margin: "6px 0 0", color: "var(--atlas-body)", fontSize: "14.5px" }}>
+      <div className="ar-page-header">
+        <div className="ar-page-header-left">
+          <div className="ar-breadcrumb-mono">
+            <span className="is-accent">SYSTEM STORAGE</span>
+            <span>/</span>
+            <span>LOCAL CACHE CONTROLLER</span>
+            <span>/</span>
+            <span>CANIS LUPUS FAMILIARIS</span>
+          </div>
+          <h1 className="ar-page-title">Offline Packs &amp; App Install</h1>
+          <p className="ar-page-lead">
             Download only the study packs you need for offline reading and practice.
             Installing the app and downloading offline study packs are managed separately.
           </p>
@@ -114,52 +104,50 @@ export function DownloadsWorkspace() {
 
       {/* SECTION 1: Storage Summary */}
       <section className="ar-storage-card" aria-label="Offline storage usage">
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            gap: "10px",
-            flexWrap: "wrap",
-          }}
-        >
+        <div className="ar-storage-head">
           <div>
-            <h2
-              style={{
-                margin: 0,
-                fontFamily: "var(--font-jakarta), sans-serif",
-                fontSize: "18px",
-              }}
-              data-testid="storage-summary-heading"
-            >
-              {formatBytes(storageOverview.verifiedPacksBytes)} stored offline ·{" "}
-              {storageOverview.verifiedPacksCount} verified{" "}
-              {storageOverview.verifiedPacksCount === 1 ? "pack" : "packs"}
-            </h2>
-            <p style={{ margin: "3px 0 0", fontSize: "12.5px", color: "var(--atlas-muted)" }}>
+            <div className="ar-storage-title-row">
+              <h2 className="ar-storage-heading ar-tabular" data-testid="storage-summary-heading">
+                {formatBytes(storageOverview.verifiedPacksBytes)} stored offline ·{" "}
+                {storageOverview.verifiedPacksCount} verified{" "}
+                {storageOverview.verifiedPacksCount === 1 ? "pack" : "packs"}
+              </h2>
+              <span className="ar-badge ar-badge-teal">INDEXEDDB + CACHESTORAGE</span>
+            </div>
+            <p className="ar-storage-sub ar-tabular">
               {storageOverview.supported && storageOverview.browserQuotaBytes
-                ? `Browser origin usage: ${formatBytes(storageOverview.browserUsageBytes ?? 0)} of ${formatBytes(storageOverview.browserQuotaBytes)} quota`
+                ? `Origin allocations: ${formatBytes(storageOverview.browserUsageBytes ?? 0)} of ${formatBytes(storageOverview.browserQuotaBytes)} persistent quota`
                 : "Storage quota telemetry depends on browser support."}
             </p>
           </div>
 
           <span className={`ar-badge ${swRegistered ? "ar-badge-ok" : "ar-badge-draft"}`}>
-            {swRegistered ? "Offline Shell Active" : "Shell Requires HTTPS / Localhost"}
+            {swRegistered ? "OFFLINE SHELL ACTIVE" : "SHELL REQUIRES HTTPS / LOCALHOST"}
           </span>
         </div>
 
+        <div className="ar-quota-row">
+          <span className="ar-mono-meta">QUOTA PARTITIONING</span>
+          <span className="ar-mono-meta ar-tabular">{storagePercent}% UTILIZED</span>
+        </div>
         <div className="ar-progress-track">
           <div className="ar-progress-fill" style={{ width: `${storagePercent}%` }} />
         </div>
 
-        <p style={{ margin: 0, fontSize: "12px", color: "var(--atlas-muted)" }}>
+        <p className="ar-storage-policy">
           {swStatusMessage} Only packs whose diagrams and JSON records pass cache
           verification display &ldquo;Available offline&rdquo;.
         </p>
       </section>
 
       {/* SECTION 2: Download for Offline Study (Separate from Install App!) */}
-      <h2 className="ar-section-heading">Download for offline study</h2>
+      <div className="ar-section-bar">
+        <div className="ar-section-title-group">
+          <h2 className="ar-section-heading">Download for offline study</h2>
+          <span className="ar-badge ar-badge-slate">{dataset.packs.length} MODULES</span>
+        </div>
+        <span className="ar-section-count">1:1 Vector Plates &amp; NAV Nomina Records</span>
+      </div>
       <div className="ar-packs-grid" data-testid="study-packs-grid">
         {dataset.packs.map((pack) => {
           const audit = packStates.get(pack.packId);
@@ -193,67 +181,59 @@ export function DownloadsWorkspace() {
               data-pack-id={pack.packId}
               data-pack-status={isDownloading ? "downloading" : audit?.status ?? "not_downloaded"}
             >
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  gap: "8px",
-                  flexWrap: "wrap",
-                }}
-              >
-                <span className="ar-badge ar-badge-teal">{pack.badge}</span>
+              <div className="ar-pack-card-head">
+                <span className="ar-pack-kicker">{pack.badge}</span>
                 {isDownloading ? (
-                  <span className="ar-badge ar-badge-slate">Downloading {pct}%</span>
+                  <span className="ar-badge ar-badge-slate ar-tabular">Downloading {pct}%</span>
                 ) : isAvailableOffline ? (
                   <span className="ar-badge ar-badge-ok" data-testid="pack-offline-badge">
-                    <CheckCircleIcon size={13} />
+                    <CheckCircleIcon size={12} />
                     <span>Available offline</span>
                   </span>
                 ) : isIncomplete || isIncompatible ? (
                   <span className="ar-badge ar-badge-err">
-                    <AlertTriangleIcon size={13} />
+                    <AlertTriangleIcon size={12} />
                     <span>{isIncomplete ? "Incomplete" : "Outdated schema"}</span>
                   </span>
                 ) : (
-                  <span className="ar-badge ar-badge-slate">
+                  <span className="ar-badge ar-badge-slate ar-tabular">
                     {formatBytes(pack.totalBytes)}
                   </span>
                 )}
               </div>
 
               <h3 className="ar-pack-title">{pack.title}</h3>
-              <p style={{ margin: 0, fontSize: "13px", color: "var(--atlas-body)", lineHeight: 1.48 }}>
-                {pack.description}
-              </p>
+              <p className="ar-pack-desc">{pack.description}</p>
 
-              <div className="ar-pack-meta">
-                <span>
-                  <strong>{pack.structureCount}</strong> structures
-                </span>
-                <span>
-                  · <strong>{pack.diagramIds.length}</strong>{" "}
-                  {pack.diagramIds.length === 1 ? "view" : "views"}
-                </span>
-                <span>
-                  · <strong>{pack.markerPlacementCount}</strong> pins
-                </span>
-                <span>
-                  · <strong>{pack.eligiblePracticeCount}</strong> practice targets
-                </span>
-                <span>
-                  · Size: <strong>{formatBytes(pack.totalBytes)}</strong> (
-                  {pack.requiredAssets.length}{" "}
-                  {pack.requiredAssets.length === 1 ? "file" : "files"})
-                </span>
-              </div>
+              <dl className="ar-pack-specs ar-tabular">
+                <div className="ar-pack-spec-row">
+                  <dt>Structures / Pins</dt>
+                  <dd>
+                    {pack.structureCount} structures · {pack.markerPlacementCount} pins
+                  </dd>
+                </div>
+                <div className="ar-pack-spec-row">
+                  <dt>Plates / Prompts</dt>
+                  <dd>
+                    {pack.diagramIds.length} {pack.diagramIds.length === 1 ? "view" : "views"} ·{" "}
+                    {pack.eligiblePracticeCount} targets
+                  </dd>
+                </div>
+                <div className="ar-pack-spec-row">
+                  <dt>Package Payload</dt>
+                  <dd>
+                    {formatBytes(pack.totalBytes)} ({pack.requiredAssets.length}{" "}
+                    {pack.requiredAssets.length === 1 ? "file" : "files"})
+                  </dd>
+                </div>
+              </dl>
 
               {isDownloading && progress && (
-                <div style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
+                <div className="ar-pack-progress">
                   <div className="ar-progress-track">
                     <div className="ar-progress-fill" style={{ width: `${pct}%` }} />
                   </div>
-                  <span style={{ fontSize: "11.5px", color: "var(--atlas-teal)", fontWeight: 600 }}>
+                  <span className="ar-pack-progress-text">
                     {progress.phase === "fetching_manifest"
                       ? "Fetching pack manifest..."
                       : progress.phase === "verifying"
@@ -264,7 +244,7 @@ export function DownloadsWorkspace() {
               )}
 
               {hasUpdate && !isDownloading && (
-                <div className="ar-flag-box" style={{ padding: "8px 10px" }}>
+                <div className="ar-flag-box">
                   <span>
                     An updated pack version is available online. Updating verifies
                     the new files first so your current offline copy stays intact if
@@ -274,8 +254,8 @@ export function DownloadsWorkspace() {
               )}
 
               {errorMsg && !isDownloading && (
-                <div className="ar-feedback-box is-wrong" style={{ padding: "8px 10px" }} role="alert">
-                  <div className="ar-feedback-title" style={{ fontSize: "12.5px" }}>
+                <div className="ar-feedback-box is-wrong" role="alert">
+                  <div className="ar-feedback-title">
                     <XCircleIcon size={15} />
                     <span>{errorMsg}</span>
                   </div>
@@ -286,12 +266,12 @@ export function DownloadsWorkspace() {
                 {!isAvailableOffline ? (
                   <button
                     type="button"
-                    className="ar-btn ar-btn-primary ar-btn-sm"
+                    className="ar-btn ar-btn-primary ar-btn-sm ar-btn-block"
                     onClick={() => downloadPack(pack.packId)}
                     disabled={isDownloading || !isOnline}
                     data-testid={`download-pack-${pack.packId}`}
                   >
-                    <DownloadsIcon size={15} />
+                    <DownloadsIcon size={14} />
                     <span>
                       {isIncomplete || isIncompatible || errorMsg
                         ? "Retry download"
@@ -348,28 +328,19 @@ export function DownloadsWorkspace() {
       </div>
 
       {/* SECTION 3: Separate "Install app" PWA Section */}
-      <section className="ar-install-card" aria-label="Install anatoRove app">
-        <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-          <span className="ar-badge ar-badge-slate" style={{ alignSelf: "flex-start" }}>
-            Progressive Web App · Separate from Study Packs
+      <section className="ar-install-card" aria-label="Install AnatoRove app">
+        <div className="ar-install-left">
+          <span className="ar-badge ar-badge-teal">
+            PWA MANIFEST · STANDALONE MODE
           </span>
-          <h2
-            style={{
-              margin: 0,
-              fontFamily: "var(--font-lora), Georgia, serif",
-              fontSize: "26px",
-              fontWeight: 500,
-            }}
-          >
-            Install app on your device
-          </h2>
-          <p style={{ margin: 0, fontSize: "14px", color: "var(--atlas-body)" }}>
-            Installing adds anatoRove as a standalone app icon on your Android home
+          <h2 className="ar-install-title">Install app on your device</h2>
+          <p className="ar-install-desc">
+            Installing adds AnatoRove as a standalone app icon on your Android home
             screen or desktop without requiring an app store. Ordinary browser access
             always remains available.
           </p>
 
-          <div style={{ display: "flex", gap: "10px", alignItems: "center", flexWrap: "wrap" }}>
+          <div className="ar-install-cta-row">
             {isStandaloneInstalled ? (
               <span className="ar-badge ar-badge-ok">
                 <CheckCircleIcon size={14} />
@@ -382,49 +353,53 @@ export function DownloadsWorkspace() {
                 onClick={handleInstallClick}
                 data-testid="install-app-btn"
               >
-                <DownloadsIcon size={16} />
+                <DownloadsIcon size={15} />
                 <span>
                   {installPromptAvailable
                     ? "Install app"
-                    : "Install app (check browser support)"}
+                    : "Install app (check compatibility)"}
                 </span>
               </button>
             )}
           </div>
 
           {installFeedback && (
-            <p
-              role="status"
-              style={{ margin: 0, fontSize: "12.5px", color: "var(--atlas-teal)", fontWeight: 600 }}
-            >
+            <p role="status" className="ar-install-feedback">
               {installFeedback}
             </p>
           )}
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-          <div>
-            <strong style={{ fontSize: "13.5px" }}>Android Chrome</strong>
-            <ol className="ar-steps-list">
-              <li>Open anatoRove in Chrome over HTTPS (or via USB port forwarding to localhost).</li>
-              <li>Tap <strong>Install app</strong> above, or open Chrome&rsquo;s <strong>⋮ menu → Install app / Add to Home screen</strong>.</li>
-            </ol>
+        <div className="ar-install-right">
+          <div className="ar-install-guides-grid">
+            <div className="ar-install-guide-box">
+              <div className="ar-install-guide-head">
+                <strong>ANDROID CHROME</strong>
+                <span className="ar-mono-meta">CHROMIUM</span>
+              </div>
+              <ol className="ar-steps-list">
+                <li>Open AnatoRove in Chrome over HTTPS (or via USB port forwarding to localhost).</li>
+                <li>Tap <strong>Install app</strong>, or open Chrome&rsquo;s <strong>⋮ menu → Install app</strong>.</li>
+              </ol>
+            </div>
+
+            <div className="ar-install-guide-box">
+              <div className="ar-install-guide-head">
+                <strong>IPHONE / IPAD SAFARI</strong>
+                <span className="ar-mono-meta">WEBKIT</span>
+              </div>
+              <ol className="ar-steps-list">
+                <li>Tap Safari&rsquo;s <strong>Share</strong> button in the browser toolbar.</li>
+                <li>Scroll the action list and select <strong>Add to Home Screen</strong>.</li>
+              </ol>
+            </div>
           </div>
 
-          <div>
-            <strong style={{ fontSize: "13.5px" }}>iPhone / iPad Safari</strong>
-            <ol className="ar-steps-list">
-              <li>Tap Safari&rsquo;s <strong>Share</strong> button and choose <strong>Add to Home Screen</strong>.</li>
-            </ol>
-          </div>
-
-          <div className="ar-flag-box" style={{ padding: "10px 12px" }}>
-            <strong>Note for testing from an Android phone on local Wi-Fi:</strong>
+          <div className="ar-flag-box">
+            <strong>LOCAL DEVELOPMENT &amp; USB REVERSE PROXY NOTICE:</strong>
             <span>
-              Opening a plain <code>http://&lt;your-PC-IP&gt;:3000</code> URL lets you test
-              responsive browsing, but Android Chrome requires a{" "}
-              <strong>secure context (HTTPS or localhost)</strong> for Service Workers,
-              Cache Storage, and PWA installation. Use USB{" "}
+              Android Chrome requires a <strong>secure context (HTTPS or localhost)</strong> for
+              Service Workers, Cache Storage, and PWA installation. Use USB{" "}
               <code>adb reverse tcp:3000 tcp:3000</code> (then open{" "}
               <code>http://localhost:3000</code> on the phone) or a local HTTPS tunnel.
             </span>
@@ -433,12 +408,14 @@ export function DownloadsWorkspace() {
       </section>
 
       {/* SECTION 4: Live Data Integrity & Provenance Diagnostics */}
-      <details className="ar-details-accordion" style={{ marginTop: "20px", background: "var(--atlas-white)" }}>
+      <details className="ar-details-accordion ar-provenance-bar">
         <summary>
-          Atlas Data Integrity &amp; Provenance Summary (
-          {dataset.validation.passed ? "0 validation errors" : `${dataset.validation.errorCount} errors`})
+          <span>ATLAS DATA INTEGRITY &amp; PROVENANCE SUMMARY</span>
+          <span className={`ar-badge ${dataset.validation.passed ? "ar-badge-ok" : "ar-badge-err"}`}>
+            {dataset.validation.passed ? "0 VALIDATION ERRORS" : `${dataset.validation.errorCount} ERRORS`}
+          </span>
         </summary>
-        <div style={{ marginTop: "12px", fontSize: "13px", color: "var(--atlas-body)", display: "flex", flexDirection: "column", gap: "8px" }}>
+        <div className="ar-provenance-body">
           <div>
             <strong>Loaded unique structures:</strong> {dataset.inventory.totalUniqueStructures} (
             {dataset.inventory.bonesCount} bones, {dataset.inventory.jointsCount} joints,{" "}

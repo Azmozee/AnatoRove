@@ -1,0 +1,75 @@
+﻿label,side,comparison,object_a,object_b,min_sampled_surface_distance_mm
+shoulder,L,articulating pair,Scapula [L],Humerus [L],2.228
+shoulder,R,articulating pair,Scapula [R],Humerus [R],2.228
+elbow,L,articulating pair,Humerus [L],Ulna [L],0.042
+elbow,R,articulating pair,Humerus [R],Ulna [R],0.042
+elbow,L,articulating pair,Humerus [L],Radius [L],1.133
+elbow,R,articulating pair,Humerus [R],Radius [R],1.133
+hip,L,articulating pair,Os coxae [L],Femur [L],1.108
+hip,R,articulating pair,Os coxae [R],Femur [R],1.108
+stifle,L,articulating pair,Femur [L],Tibia [L],3.585
+stifle,R,articulating pair,Femur [R],Tibia [R],3.585
+stifle,L,articulating pair,Femur [L],Patella [L],0.031
+stifle,R,articulating pair,Femur [R],Patella [R],0.031
+tarsal,L,articulating pair,Tibia [L],Talus [L],0.002
+tarsal,R,articulating pair,Tibia [R],Talus [R],0.002
+carpal,L,articulating pair,Radius [L],Intermedioradial carpal [L],0.443
+carpal,R,articulating pair,Radius [R],Intermedioradial carpal [R],0.443
+temporalis,L,insertion vicinity,Temporalis [L],Mandible,0.029
+temporalis,R,insertion vicinity,Temporalis [R],Mandible,0.029
+masseter,L,insertion vicinity,Masseter [L],Mandible,0.004
+masseter,R,insertion vicinity,Masseter [R],Mandible,0.004
+infraspinatus,L,origin vicinity,Infraspinatus [L],Scapula [L],0.0
+infraspinatus,R,origin vicinity,Infraspinatus [R],Scapula [R],0.0
+infraspinatus,L,insertion vicinity,Infraspinatus [L],Humerus [L],0.034
+infraspinatus,R,insertion vicinity,Infraspinatus [R],Humerus [R],0.034
+popliteus,L,insertion vicinity,Popliteus [L],Tibia [L],0.006
+popliteus,R,insertion vicinity,Popliteus [R],Tibia [R],0.006
+gastrocnemius,L,origin vicinity,Gastrocnemius [L],Femur [L],0.028
+gastrocnemius,R,origin vicinity,Gastrocnemius [R],Femur [R],0.028
+sternohyoideus,L,insertion vicinity,Sternohyoideus [L],Basihyoid,0.015
+sternohyoideus,R,insertion vicinity,Sternohyoideus [R],Basihyoid,0.015
+atlanto_occipital,L,candidate condylar region,C1,Occipital condylar region (partial),0.011
+atlanto_occipital,R,candidate condylar region,C1,Occipital condylar region (partial),0.011
+ceratohyoideus,L,draft origin,Ceratohyoideus  (draft) [L],Thyrohyoid [L],0.0
+ceratohyoideus,R,draft origin,Ceratohyoideus  (draft) [R],Thyrohyoid [R],0.0
+ceratohyoideus,L,draft insertion,Ceratohyoideus  (draft) [L],Ceratohyoid [L],0.0
+ceratohyoideus,R,draft insertion,Ceratohyoideus  (draft) [R],Ceratohyoid [R],0.0
+stylohyoideus,L,draft origin,Stylohyoideus  (draft) [L],Stylohyoid [L],0.0
+stylohyoideus,R,draft origin,Stylohyoideus  (draft) [R],Stylohyoid [R],0.0
+stylohyoideus,L,draft insertion,Stylohyoideus  (draft) [L],Basihyoid,0.0
+stylohyoideus,R,draft insertion,Stylohyoideus  (draft) [R],Basihyoid,0.0
+brachioradialis,L,draft origin,Brachioradialis variant (draft) [L],Humerus [L],0.0
+brachioradialis,R,draft origin,Brachioradialis variant (draft) [R],Humerus [R],0.0
+brachioradialis,L,draft insertion,Brachioradialis variant (draft) [L],Radius [L],0.0
+brachioradialis,R,draft insertion,Brachioradialis variant (draft) [R],Radius [R],0.0
+piriformis,L,draft origin,Piriformis  (draft) [L],Sacrum,0.0
+piriformis,R,draft origin,Piriformis  (draft) [R],Sacrum,0.0
+piriformis,L,draft insertion,Piriformis  (draft) [L],Femur [L],0.0
+piriformis,R,draft insertion,Piriformis  (draft) [R],Femur [R],0.0
+articularis_genus,L,draft origin,Articularis genus lateral slip (draft) [L],Femur [L],0.0
+articularis_genus,R,draft origin,Articularis genus lateral slip (draft) [R],Femur [R],0.0
+articularis_genus,L,draft insertion,Articularis genus lateral slip (draft) [L],Patella [L],0.0
+articularis_genus,R,draft insertion,Articularis genus lateral slip (draft) [R],Patella [R],0.0
+malleus and incus,L,segmented CT interface,Malleus (CT) [L],Incus (CT) [L],0.0
+malleus and incus,R,segmented CT interface,Malleus (CT) [R],Incus (CT) [R],0.0
+genioglossus,L,draft symphyseal origin,Genioglossus rostral fan (draft) [L],Mandible,0.018
+genioglossus,R,draft symphyseal origin,Genioglossus rostral fan (draft) [R],Mandible,0.018
+hyoglossus,L,draft lingual origin,Hyoglossus (draft) [L],Basihyoid,0.0
+hyoglossus,R,draft lingual origin,Hyoglossus (draft) [R],Basihyoid,0.0
+styloglossus,L,draft hyoid origin,Styloglossus long portion (draft) [L],Stylohyoid [L],0.0
+styloglossus,R,draft hyoid origin,Styloglossus long portion (draft) [R],Stylohyoid [R],0.0
+thyrohyoideus,L,draft hyoid attachment,Thyrohyoideus (draft) [L],Thyrohyoid [L],0.0
+thyrohyoideus,R,draft hyoid attachment,Thyrohyoideus (draft) [R],Thyrohyoid [R],0.0
+popliteal sesamoid,L,modeled variant in tendon vicinity,Popliteal sesamoid (variant draft) [L],Popliteus [L],0.003
+popliteal sesamoid,R,modeled variant in tendon vicinity,Popliteal sesamoid (variant draft) [R],Popliteus [R],0.003
+incus and stapes,L,partial CT crura vicinity,Incus (CT) [L],"Stapes (CT, partial crura) [L]",0.213
+incus and stapes,R,partial CT crura vicinity,Incus (CT) [R],"Stapes (CT, partial crura) [R]",0.213
+articulated hind dewclaw variant,L,tarsal I to MT I,Tarsal 1 [L],Metatarsal I (hind dewclaw variant) [L],0.004
+articulated hind dewclaw variant,L,metatarsophalangeal,Metatarsal I (hind dewclaw variant) [L],Digit I proximal phalanx (hind dewclaw variant) [L],0.181
+articulated hind dewclaw variant,L,interphalangeal,Digit I proximal phalanx (hind dewclaw variant) [L],Digit I distal phalanx (hind dewclaw variant) [L],0.006
+articulated hind dewclaw variant,L,short flexor insertion vicinity,Flexor hallucis brevis (hind dewclaw variant) [L],Digit I proximal phalanx (hind dewclaw variant) [L],0.009
+articulated hind dewclaw variant,R,tarsal I to MT I,Tarsal 1 [R],Metatarsal I (hind dewclaw variant) [R],0.004
+articulated hind dewclaw variant,R,metatarsophalangeal,Metatarsal I (hind dewclaw variant) [R],Digit I proximal phalanx (hind dewclaw variant) [R],0.181
+articulated hind dewclaw variant,R,interphalangeal,Digit I proximal phalanx (hind dewclaw variant) [R],Digit I distal phalanx (hind dewclaw variant) [R],0.006
+articulated hind dewclaw variant,R,short flexor insertion vicinity,Flexor hallucis brevis (hind dewclaw variant) [R],Digit I proximal phalanx (hind dewclaw variant) [R],0.009

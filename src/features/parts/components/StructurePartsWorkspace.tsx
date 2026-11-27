@@ -221,21 +221,34 @@ export function StructurePartsWorkspace() {
           </p>
 
           {plateSiblings.length > 1 && (
-            <div style={{ marginTop: "12px" }}>
-              <p className="bm-inspector-kicker" style={{ marginBottom: "6px" }}>
-                ALSO ON PLATE {activePlate?.code} ({plateSiblings.length} STRUCTURES)
-              </p>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "5px" }}>
-                {plateSiblings.map((sib) => (
-                  <Link
-                    key={sib.id}
-                    href={`/parts?structure=${encodeURIComponent(sib.id)}${regionObj ? `&region=${encodeURIComponent(regionObj.id)}` : ""}`}
-                    className={`ar-chip ${sib.id === structure.id ? "is-active" : ""}`}
-                    style={{ fontSize: "11px", minHeight: "26px" }}
-                  >
-                    {sib.name}
-                  </Link>
-                ))}
+            <div className="parts-siblings-block">
+              <div className="bm-kicker-row" style={{ marginBottom: "6px" }}>
+                <p className="bm-inspector-kicker" style={{ margin: 0 }}>
+                  PLATE {activePlate?.code} SIBLING STRUCTURES
+                </p>
+                <span className="bm-kicker-count">
+                  {String(plateSiblings.length).padStart(2, "0")}
+                </span>
+              </div>
+              <div className="parts-siblings-list">
+                {plateSiblings.map((sib) => {
+                  const isCurrent = sib.id === structure.id;
+                  return (
+                    <Link
+                      key={sib.id}
+                      href={`/parts?structure=${encodeURIComponent(sib.id)}${regionObj ? `&region=${encodeURIComponent(regionObj.id)}` : ""}`}
+                      className={`parts-sibling-row ${isCurrent ? "is-active" : ""}`}
+                    >
+                      <span className="parts-sibling-name">
+                        {isCurrent && <span className="bm-status-dot" aria-hidden="true" />}
+                        <span>{sib.name}</span>
+                      </span>
+                      <span className="ar-mono-meta">
+                        {isCurrent ? "SELECTED" : activePlate?.code ?? ""}
+                      </span>
+                    </Link>
+                  );
+                })}
               </div>
             </div>
           )}
@@ -387,9 +400,14 @@ export function StructurePartsWorkspace() {
                 </button>
               </div>
 
-              <p className="bm-inspector-kicker" style={{ marginTop: "16px" }}>
-                ALL {structure.specificParts.length} {structure.name.toUpperCase()} LANDMARKS
-              </p>
+              <div className="bm-kicker-row" style={{ marginTop: "16px", marginBottom: "8px" }}>
+                <p className="bm-inspector-kicker" style={{ margin: 0 }}>
+                  ALL {structure.specificParts.length} {structure.name.toUpperCase()} LANDMARKS
+                </p>
+                <span className="ar-badge ar-badge-slate ar-tabular">
+                  {structure.specificParts.length} TOTAL
+                </span>
+              </div>
 
               <div className="bm-quick-list">
                 {structure.specificParts.map((part, i) => {
@@ -411,6 +429,7 @@ export function StructurePartsWorkspace() {
                           {part.attachmentsOrContents || part.description || part.latinName || "Named subpart"}
                         </span>
                       </span>
+                      {isActive && <span className="ar-badge ar-badge-teal">ACTIVE</span>}
                     </button>
                   );
                 })}

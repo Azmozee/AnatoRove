@@ -1,0 +1,271 @@
+﻿parent_id,field,entry,description,status
+canis.bone.clavicle,keyLandmarks,1,Embedded within the clavicular intersection of brachiocephalicus,unverified
+canis.bone.radius,keyLandmarks,1,Head of radius with fovea capitis (capitular fovea articulating with humeral capitulum) and articular circumference,unverified
+canis.bone.radius,keyLandmarks,2,Neck and radial tuberosity (medial border distal to neck),unverified
+canis.bone.radius,keyLandmarks,3,Body (shaft) and interosseous border,unverified
+canis.bone.radius,keyLandmarks,4,Trochlea (distal articular extremity),unverified
+canis.bone.radius,keyLandmarks,5,Ulnar notch (distolateral concave facet for ulna),unverified
+canis.bone.radius,keyLandmarks,6,Medial styloid process (pointed distomedial projection),unverified
+canis.bone.radius,keyLandmarks,7,"Three distal dorsal extensor grooves: medial oblique groove for abductor digiti I longus, middle longest groove for extensor carpi radialis, lateral wide groove for common digital extensor",unverified
+canis.bone.carpus,keyLandmarks,1,"Proximal row (3 bones in dogs): intermedioradial (fused radial + intermediate), ulnar, accessory",unverified
+canis.bone.carpus,keyLandmarks,2,"Distal row (4 bones): 1st, 2nd, 3rd, and 4th carpal bones",unverified
+canis.bone.carpus,keyLandmarks,3,Sesamoid bone in the tendon of abductor digiti I longus (medial carpus),unverified
+canis.bone.carpus,keyLandmarks,4,"Carpal canal (bounded dorsally by carpal bones, laterally by accessory carpal bone, palmarly by flexor retinaculum)",unverified
+canis.bone.intermedioradial_carpal,keyLandmarks,1,Medial position in proximal row; articulates with radius proximally,unverified
+canis.bone.ulnar_carpal,keyLandmarks,1,Lateral aspect of proximal carpal row,unverified
+canis.bone.accessory_carpal,keyLandmarks,1,Caudal/palmar projection on lateral carpus,unverified
+canis.bone.accessory_carpal,keyLandmarks,2,Forms lateral wall of carpal canal,unverified
+canis.bone.carpal_1,keyLandmarks,1,Smallest carpal bone; medial-most in distal row,unverified
+canis.bone.carpal_2,keyLandmarks,1,Wedge-shaped; between C1 and C3,unverified
+canis.bone.carpal_3,keyLandmarks,1,Larger than 2nd carpal bone; proximal to MC III,unverified
+canis.bone.carpal_4,keyLandmarks,1,Most lateral and largest bone of the distal carpal row,unverified
+canis.bone.metacarpals,keyLandmarks,1,Base (proximal extremity articulating with distal carpal row),unverified
+canis.bone.metacarpals,keyLandmarks,2,Body (shaft),unverified
+canis.bone.metacarpals,keyLandmarks,3,Head (distal extremity articulating with proximal phalanx and palmar proximal sesamoid bones),unverified
+canis.bone.metacarpals,keyLandmarks,4,"Metacarpal I: shortest, positioned medially/palmarly",unverified
+canis.bone.phalanges_manus,keyLandmarks,1,Proximal (1st) phalanx: articulates with metacarpal head,unverified
+canis.bone.phalanges_manus,keyLandmarks,2,Middle (2nd) phalanx: articulates between proximal and distal phalanges (absent in digit I),unverified
+canis.bone.phalanges_manus,keyLandmarks,3,"Distal (3rd) phalanx: bears flexor tubercle (deep digital flexor tendon insertion), extensor process (common digital extensor insertion), ungual crest (crescent-shaped shelf), and ungual process (laterally compressed cone covered by horny claw)",unverified
+canis.bone.phalanges_manus,keyLandmarks,4,Sesamoids: 1 dorsal sesamoid per weight-bearing digit and 2 palmar proximal sesamoid bones at each metacarpophalangeal joint,unverified
+canis.bone.os_coxae,keyLandmarks,1,Acetabulum (deep cotyloid socket articulating with femoral head; includes early-fusing acetabular bone),unverified
+canis.bone.os_coxae,keyLandmarks,2,Obturator foramen (large opening in floor of os coxae),unverified
+canis.bone.os_coxae,keyLandmarks,3,Pelvic symphysis (ventral midline union of right and left pubic and ischial bones),unverified
+canis.bone.ilium,keyLandmarks,1,Wing of ilium and iliac crest,unverified
+canis.bone.ilium,keyLandmarks,2,Tuber sacrale (cranial & caudal dorsal iliac spines; medial process next to sacrum),unverified
+canis.bone.ilium,keyLandmarks,3,Tuber coxae (cranial ventral iliac spine; palpable lateral prominence),unverified
+canis.bone.ilium,keyLandmarks,4,Gluteal surface (lateral) and sacropelvic/auricular surface (medial),unverified
+canis.bone.ilium,keyLandmarks,5,"Body (shaft) of ilium, arcuate line, and greater ischiatic notch",unverified
+canis.bone.ischium,keyLandmarks,1,Ischiatic tuberosity / pinbone (thick caudal prominence for caudal thigh muscle origin),unverified
+canis.bone.ischium,keyLandmarks,2,Ischiatic arch (caudal midline indentation between right and left ischiatic tuberosities),unverified
+canis.bone.ischium,keyLandmarks,3,Ischiatic spine and lesser ischiatic notch,unverified
+canis.bone.ischium,keyLandmarks,4,Ischiatic table and symphysis ischii,unverified
+canis.bone.pubis,keyLandmarks,1,"Body, cranial ramus, and caudal ramus",unverified
+canis.bone.pubis,keyLandmarks,2,Pecten of pubic bone (sharp cranial border),unverified
+canis.bone.pubis,keyLandmarks,3,Iliopubic eminence and pubic tubercle,unverified
+canis.bone.pubis,keyLandmarks,4,Symphysis pubis (cranial part of pelvic symphysis),unverified
+canis.bone.patella,keyLandmarks,1,Articulates with femoral trochlea (femoropatellar joint),unverified
+canis.bone.patella,keyLandmarks,2,Continues distally to tibial tuberosity via the patellar ligament,unverified
+canis.bone.patella,keyLandmarks,3,Clinical significance: Patellar luxation (medial or lateral displacement out of femoral trochlea),unverified
+canis.bone.fabellae,keyLandmarks,1,Medial and lateral fabellae (caudal to femoral condyles),unverified
+canis.bone.fabellae,keyLandmarks,2,Related radiographic note (p. 65): the sesamoid bone in the popliteus tendon (popliteal sesamoid) must not be mistaken for a chip fracture on stifle radiographs,unverified
+canis.bone.popliteal_sesamoid,keyLandmarks,1,Embedded in popliteus tendon of origin; articulates with caudolateral tibial condyle,unverified
+canis.bone.fibula,keyLandmarks,1,Head of fibula (articulates with lateral condyle of tibia),unverified
+canis.bone.fibula,keyLandmarks,2,Slender shaft separated from tibia by interosseous space,unverified
+canis.bone.fibula,keyLandmarks,3,Lateral malleolus (distal extremity stabilizing lateral hock),unverified
+canis.bone.tarsus,keyLandmarks,1,Proximal row: talus (tibial tarsal) and calcaneus (fibular tarsal),unverified
+canis.bone.tarsus,keyLandmarks,2,Central tarsal bone (middle row between proximal and distal rows),unverified
+canis.bone.tarsus,keyLandmarks,3,"Distal row: 1st, 2nd, 3rd, and 4th tarsal bones",unverified
+canis.bone.talus,keyLandmarks,1,Trochlea of talus (articulates with tibial cochlea),unverified
+canis.bone.calcaneus,keyLandmarks,1,Calcanean tuberosity (tuber calcanei / point of hock — insertion of common calcanean tendon),unverified
+canis.bone.calcaneus,keyLandmarks,2,Sustentaculum tali (medial bony shelf supporting deep digital flexor tendon),unverified
+canis.bone.calcaneus,keyLandmarks,3,Long plantar ligament attachment,unverified
+canis.bone.central_tarsal,keyLandmarks,1,"Interposed between talus and tarsals I, II, III",unverified
+canis.bone.tarsal_1,keyLandmarks,1,"Medialmost distal tarsal; articulates with central tarsal, T2, and metatarsal I",unverified
+canis.bone.tarsal_2,keyLandmarks,1,"Smallest bone of the distal tarsal row, wedged between T1 and T3",unverified
+canis.bone.tarsal_3,keyLandmarks,1,Wedge-shaped distal tarsal supporting metatarsal III,unverified
+canis.bone.tarsal_4,keyLandmarks,1,Spans full height of middle + distal tarsal rows laterally,unverified
+canis.bone.tarsal_4,keyLandmarks,2,Groove for tendon of fibularis longus (Sulcus tendinis m. fibularis longi) on lateral/plantar aspect,unverified
+canis.bone.metatarsals,keyLandmarks,1,"Base (proximal), body (shaft), head (distal)",unverified
+canis.bone.metatarsals,keyLandmarks,2,"Metatarsal I: frequently rudimentary, divided, or absent",unverified
+canis.bone.phalanges_pes,keyLandmarks,1,"Proximal, middle, and distal phalanges on digits II–V",unverified
+canis.bone.phalanges_pes,keyLandmarks,2,Hallux / hind dewclaw (1st digit): frequently absent in dogs,unverified
+canis.bone.atlas,keyLandmarks,1,Wings of the atlas (broad modified transverse processes; palpable landmark),unverified
+canis.bone.atlas,keyLandmarks,2,Ventral arch (replaces vertebral body; articulates with dens),unverified
+canis.bone.atlas,keyLandmarks,3,Dorsal arch,unverified
+canis.bone.atlas,keyLandmarks,4,Transverse foramen (passes through wing),unverified
+canis.bone.atlas,keyLandmarks,5,Lateral vertebral foramen,unverified
+canis.bone.atlas,keyLandmarks,6,Atlanto-occipital space (clinical landmark for cerebellomedullary CSF tap),unverified
+canis.bone.axis,keyLandmarks,1,Dens / odontoid process (peg-like cranial projection),unverified
+canis.bone.axis,keyLandmarks,2,Elongated blade-like spinous process (nuchal ligament attachment),unverified
+canis.bone.axis,keyLandmarks,3,Transverse foramen,unverified
+canis.bone.axis,keyLandmarks,4,Transverse processes and caudal articular processes,unverified
+canis.bone.cervical_vertebrae,keyLandmarks,1,"Transverse foramen (present in C1–C6, forming the transverse canal; absent in C7)",unverified
+canis.bone.cervical_vertebrae,keyLandmarks,2,C6 transverse processes: large ventral plate-like projections ('sleds' / ventral lamina),unverified
+canis.bone.cervical_vertebrae,keyLandmarks,3,C7: taller spinous process and no transverse foramen,unverified
+canis.bone.cervical_vertebrae,keyLandmarks,4,"Clinical significance: Wobbler syndrome (cervical spondylomyelopathy — narrowing of cervical vertebral canal compressing spinal cord; predisposed breeds noted include Doberman Pinschers, Great Danes, Basset Hounds, Borzois)",unverified
+canis.bone.thoracic_vertebrae,keyLandmarks,1,Costal foveae (cranial and caudal facets on body forming synovial joints with rib heads),unverified
+canis.bone.thoracic_vertebrae,keyLandmarks,2,Transverse fovea (costal fovea on transverse process articulating with rib tubercle),unverified
+canis.bone.thoracic_vertebrae,keyLandmarks,3,Tall spinous processes (longest cranially),unverified
+canis.bone.thoracic_vertebrae,keyLandmarks,4,Anticlinal vertebra (T11 in dogs): vertebra with the most vertically oriented spinous process; spines cranial to T11 incline caudally and spines caudal to T11 incline cranially (key radiographic landmark),unverified
+canis.bone.thoracic_vertebrae,keyLandmarks,5,Mamillary processes and accessory processes (present from mid-thoracic through lumbar vertebrae),unverified
+canis.bone.lumbar_vertebrae,keyLandmarks,1,Long plate-like transverse processes directed cranioventrally,unverified
+canis.bone.lumbar_vertebrae,keyLandmarks,2,No costal facets (distinguishes L1 from T13),unverified
+canis.bone.lumbar_vertebrae,keyLandmarks,3,Mamillary processes (on cranial articular processes),unverified
+canis.bone.lumbar_vertebrae,keyLandmarks,4,Accessory processes (caudal projections at pedicle/notch; mid-thoracic to lumbar),unverified
+canis.bone.lumbar_vertebrae,keyLandmarks,5,Clinical significance: Intervertebral Disc Disease (IVDD / prolapsed or slipped disc — rupture of annulus fibrosus allowing nucleus pulposus protrusion into spinal canal),unverified
+canis.bone.sacrum,keyLandmarks,1,Wings of the sacrum (articulate with ilium at sacroiliac joint),unverified
+canis.bone.sacrum,keyLandmarks,2,Sacral canal (continuation of vertebral canal),unverified
+canis.bone.sacrum,keyLandmarks,3,Dorsal and ventral sacral foramina (passageways for sacral spinal nerves),unverified
+canis.bone.sacrum,keyLandmarks,4,"Median sacral crest (fused dorsal spinous processes), intermediate sacral crest, lateral sacral crest",unverified
+canis.bone.sacrum,keyLandmarks,5,Promontory (transverse ridge at cranioventral base margin — note slide p. 33 says 'craniolateral part of the base'),unverified
+canis.bone.sacrum,keyLandmarks,6,Base (cranial end) and apex (caudal end),unverified
+canis.bone.caudal_vertebrae,keyLandmarks,1,"Proximal caudal vertebrae retain vertebral foramen, spinous and transverse processes",unverified
+canis.bone.caudal_vertebrae,keyLandmarks,2,Distal caudal vertebrae simplify to rod-like bodies,unverified
+canis.bone.caudal_vertebrae,keyLandmarks,3,"Hemal arches (separate V/Y-shaped bones articulating with the ventral surface of Cd4, Cd5, and Cd6)",unverified
+canis.bone.ribs,keyLandmarks,1,True / sternal ribs (pairs 1–9): articulate directly with the sternum via costal cartilage,unverified
+canis.bone.ribs,keyLandmarks,2,False / asternal / respiratory ribs (pairs 10–12): costal cartilages attach to adjacent cranial cartilage to form the costal arch,unverified
+canis.bone.ribs,keyLandmarks,3,Floating ribs (pair 13): cartilaginous ends lie free in abdominal wall muscles,unverified
+canis.bone.ribs,keyLandmarks,4,Head of rib (articulates with costal facets of adjacent thoracic vertebrae & disc),unverified
+canis.bone.ribs,keyLandmarks,5,Neck and angle of rib,unverified
+canis.bone.ribs,keyLandmarks,6,Tubercle of rib (articulates with transverse process costal fovea of same-numbered vertebra),unverified
+canis.bone.ribs,keyLandmarks,7,Body (shaft) of rib and intercostal spaces (filled by intercostal muscles),unverified
+canis.bone.costal_cartilage,keyLandmarks,1,Costochondral junction (union of bony rib and costal cartilage; not a synovial joint),unverified
+canis.bone.costal_cartilage,keyLandmarks,2,Costal arch (curved caudoventral margin formed by the united costal cartilages of the false/asternal ribs),unverified
+canis.bone.sternum,keyLandmarks,1,Manubrium of sternum (1st / cranial-most sternebra projecting cranial to 1st ribs; forms ventral boundary of thoracic inlet),unverified
+canis.bone.sternum,keyLandmarks,2,Body of sternum (sternebrae 2–7 joined by intersternebral cartilages),unverified
+canis.bone.sternum,keyLandmarks,3,Xiphoid process (8th / last sternebra; longer and dorsoventrally flattened) and xiphoid cartilage,unverified
+canis.bone.os_penis,keyLandmarks,1,Counted as 1 splanchnic bone in the male dog skeleton table (total average 321 bones),unverified
+canis.bone.occipital,keyLandmarks,1,Foramen magnum: large opening into cranial cavity where brainstem/spinal cord passes,unverified
+canis.bone.occipital,keyLandmarks,2,Nuchal crest: transverse ridge transitioning from dorsal to caudal skull surface,unverified
+canis.bone.occipital,keyLandmarks,3,External occipital protuberance: caudal midline process,unverified
+canis.bone.occipital,keyLandmarks,4,Occipital condyles: paired prominences articulating with the atlas,unverified
+canis.bone.occipital,keyLandmarks,5,Paracondylar processes: ventral projections lateral to the occipital condyles,unverified
+canis.bone.frontal,keyLandmarks,1,Zygomatic process of frontal bone (forms dorsolateral orbital margin),unverified
+canis.bone.frontal,keyLandmarks,2,Frontal sinus (shown on p37–p38),unverified
+canis.bone.frontal,keyLandmarks,3,Temporal line,unverified
+canis.bone.parietal,keyLandmarks,1,External sagittal crest (median ridge formed by parietal and interparietal bones),unverified
+canis.bone.parietal,keyLandmarks,2,Temporal fossa (formed with temporal bone),unverified
+canis.bone.interparietal,keyLandmarks,1,External sagittal crest / interparietal process,unverified
+canis.bone.temporal,keyLandmarks,1,"Squamous part: ventral temporal fossa, zygomatic process of temporal bone (forms caudal zygomatic arch), mandibular fossa & retroarticular process (articulates with mandible for TMJ)",unverified
+canis.bone.temporal,keyLandmarks,2,"Tympanic part: tympanic bulla (ventral bulbous enlargement enclosing middle ear cavity and ossicles — malleus, incus, stapes) and external acoustic meatus (lateral ear opening)",unverified
+canis.bone.temporal,keyLandmarks,3,"Petrosal part: houses membranous and bony labyrinths of inner ear, promontory (cochlear window), vestibular window (footplate of stapes), and mastoid process (only part of petrosal visible externally)",unverified
+canis.bone.malleus,keyLandmarks,1,Manubrium of malleus (embedded in tympanic membrane),unverified
+canis.bone.malleus,keyLandmarks,2,Head and neck of malleus,unverified
+canis.bone.malleus,keyLandmarks,3,Muscular process (insertion of m. tensor tympani),unverified
+canis.bone.incus,keyLandmarks,1,Body of incus (Corpus incudis — articulates with head of malleus),unverified
+canis.bone.incus,keyLandmarks,2,Short crus (Crus breve — anchored in fossa incudis),unverified
+canis.bone.incus,keyLandmarks,3,Long crus & lenticular process (Crus longum & Processus lenticularis — articulates with head of stapes),unverified
+canis.bone.stapes,keyLandmarks,1,Head of stapes (Caput stapedis — articulates with lenticular process of incus),unverified
+canis.bone.stapes,keyLandmarks,2,Rostral and caudal crura (Crus rostrale et caudale),unverified
+canis.bone.stapes,keyLandmarks,3,Base / footplate (Basis stapedis — seated in fenestra vestibuli / oval window),unverified
+canis.bone.ethmoid,keyLandmarks,1,Cribriform plate: sieve-like plate perforated by foramina transmitting olfactory nerves from nasal mucosa to olfactory bulbs,unverified
+canis.bone.ethmoid,keyLandmarks,2,Perpendicular plate of ethmoid (shown on p16),unverified
+canis.bone.ethmoid,keyLandmarks,3,Ethmoidal foramina (situated caudal to trochlear fovea on orbital surface of frontal bone),unverified
+canis.bone.ethmoid,keyLandmarks,4,Ethmoturbinates (including dorsal nasal concha),unverified
+canis.bone.ethmoid,keyLandmarks,5,Middle nasal concha (endoturbinate II): largest caudal ethmoidal turbinate projecting into the caudal nasal cavity,unverified
+canis.bone.presphenoid,keyLandmarks,1,Body of presphenoid (rostral ventral midline between choanae and cranial floor),unverified
+canis.bone.presphenoid,keyLandmarks,2,Orbital wings (Alae ossis presphenoidalis) perforated by paired optic canals (Canalis opticus),unverified
+canis.bone.presphenoid,keyLandmarks,3,Contributes rostral border to the orbital fissure (Fissura orbitalis),unverified
+canis.bone.basisphenoid,keyLandmarks,1,Body of basisphenoid with dorsal sella turcica / hypophyseal fossa (houses pituitary gland) and dorsum sellae,unverified
+canis.bone.basisphenoid,keyLandmarks,2,Temporal wings (Alae ossis basisphenoidalis),unverified
+canis.bone.basisphenoid,keyLandmarks,3,Alar canal (Canalis alaris) and round foramen (Foramen rotundum),unverified
+canis.bone.basisphenoid,keyLandmarks,4,Oval foramen (Foramen ovale) transmitting mandibular nerve (CN V3),unverified
+canis.bone.maxilla,keyLandmarks,1,Infraorbital foramen: rostral opening of the infraorbital canal on lateral maxilla,unverified
+canis.bone.maxilla,keyLandmarks,2,Maxillary foramen: caudal opening of the infraorbital canal,unverified
+canis.bone.maxilla,keyLandmarks,3,Palatine process of maxilla (forms major middle portion of hard palate),unverified
+canis.bone.maxilla,keyLandmarks,4,"Maxillary recess (entrance shown on p16, p37)",unverified
+canis.bone.incisive,keyLandmarks,1,Alveoli for upper incisor teeth,unverified
+canis.bone.incisive,keyLandmarks,2,Palatine fissure: paired opening on each side of the midline between the canine teeth,unverified
+canis.bone.incisive,keyLandmarks,3,Palatine process of incisive bone,unverified
+canis.bone.palatine,keyLandmarks,1,Horizontal plate forming caudal part of hard palate,unverified
+canis.bone.palatine,keyLandmarks,2,Major palatine foramen: medial to 4th cheek tooth between maxilla and palatine bone,unverified
+canis.bone.palatine,keyLandmarks,3,Minor palatine foramen: small paired caudal foramen,unverified
+canis.bone.palatine,keyLandmarks,4,Sphenopalatine & caudal palatine foramina (Fig. 5-4 p25),unverified
+canis.bone.nasal,keyLandmarks,1,Nasal aperture: rostral bony opening into the nasal cavity,unverified
+canis.bone.nasal,keyLandmarks,2,Related caudal openings: Choanae ('caudal nares') at caudal hard palate where vomer meets palatine bone,unverified
+canis.bone.zygomatic,keyLandmarks,1,"Temporal process of zygomatic bone (projects caudally to meet zygomatic process of temporal bone, forming zygomatic arch)",unverified
+canis.bone.zygomatic,keyLandmarks,2,Frontal process of zygomatic bone (Fig. 5-1 p7),unverified
+canis.bone.lacrimal,keyLandmarks,1,Lacrimal fossa (fossa for lacrimal sac): depression in medial margin of the orbit,unverified
+canis.bone.pterygoid,keyLandmarks,1,Hamulus of pterygoid: hook-like ventral projection (pulley for tensor veli palatini),unverified
+canis.bone.pterygoid,keyLandmarks,2,"Adjacent pterygopalatine fossa (ventral to orbit, where pterygoid muscles arise)",unverified
+canis.bone.vomer,keyLandmarks,1,"Articulates with presphenoid, palatine, maxilla, and ethmoid",unverified
+canis.bone.mandible,keyLandmarks,1,"Body: horizontal tooth-bearing part holding lower incisors, canines, premolars, and molars",unverified
+canis.bone.mandible,keyLandmarks,2,"Mental foramina (rostral, middle, caudal): rostral openings of the mandibular canal on lateral body",unverified
+canis.bone.mandible,keyLandmarks,3,Ramus: vertical non-tooth-bearing caudal part,unverified
+canis.bone.mandible,keyLandmarks,4,Coronoid process: tall dorsal process of ramus (temporalis insertion),unverified
+canis.bone.mandible,keyLandmarks,5,Condylar (articular) process: smooth process articulating with mandibular fossa of temporal bone to form the temporomandibular joint (TMJ),unverified
+canis.bone.mandible,keyLandmarks,6,Angular process: caudoventral process,unverified
+canis.bone.mandible,keyLandmarks,7,Masseteric fossa: lateral depression on ramus (masseter insertion),unverified
+canis.bone.mandible,keyLandmarks,8,Mandibular foramen: caudal opening of mandibular canal on medial ramus,unverified
+canis.bone.mandible,keyLandmarks,9,"Temporomandibular joint (TMJ): condylar joint between mandibular condyle and temporal mandibular fossa, with loose lateral capsule, lateral ligament, and thin articular disc (meniscus)",unverified
+canis.bone.stylohyoid,keyLandmarks,1,Articulates dorsocaudally with temporal bone via tympanohyoid cartilage (syndesmosis / fibrous joint) and rostroventrally with epihyoid bone,unverified
+canis.bone.thyrohyoid,keyLandmarks,1,Articulates caudally via synovial joint with the cranial (rostral) cornua of the thyroid cartilage of the larynx,unverified
+canis.joint.temporomandibular,keyLigamentsAndFeatures,1,Articular disc (meniscus),unverified
+canis.joint.temporomandibular,keyLigamentsAndFeatures,2,Retroarticular process supporting caudal margin,unverified
+canis.joint.skull_sutures_and_gomphosis,keyLigamentsAndFeatures,1,Sutural ligaments (often ossify with maturity),unverified
+canis.joint.skull_sutures_and_gomphosis,keyLigamentsAndFeatures,2,Periodontium / periodontal ligaments,unverified
+canis.joint.atlanto_occipital,keyLigamentsAndFeatures,1,Spacious joint capsule,unverified
+canis.joint.atlanto_occipital,keyLigamentsAndFeatures,2,Lateral atlanto-occipital ligaments,unverified
+canis.joint.atlanto_occipital,keyLigamentsAndFeatures,3,Dorsal/ventral atlanto-occipital membranes,unverified
+canis.joint.atlanto_axial,keyLigamentsAndFeatures,1,Loose joint capsule,unverified
+canis.joint.atlanto_axial,keyLigamentsAndFeatures,2,Transverse ligament of the atlas (holds dens against ventral arch of atlas),unverified
+canis.joint.atlanto_axial,keyLigamentsAndFeatures,3,Apical ligament of the dens and paired alar ligaments (connect dens to ventral foramen magnum / occipital bone),unverified
+canis.joint.atlanto_axial,keyLigamentsAndFeatures,4,Dorsal atlantoaxial ligament,unverified
+canis.joint.intervertebral,keyLigamentsAndFeatures,1,Nuchal ligament: paired yellow elastic cord in dogs connecting axis (C2) spine to T1 spinous process (note p. 41 generally mentions 'upper cervical vertebrae or skull'; Fig. 2-8 p. 19 shows dog nuchal ligament from C2 to T1),unverified
+canis.joint.intervertebral,keyLigamentsAndFeatures,2,Supraspinous ligament: heavy band over spinous processes from T1 to caudal vertebrae,unverified
+canis.joint.intervertebral,keyLigamentsAndFeatures,3,Interspinous ligaments: fibers between adjacent spinous processes,unverified
+canis.joint.intervertebral,keyLigamentsAndFeatures,4,Interarcuate (yellow) ligaments: elastic ligaments filling dorsal spaces between adjacent vertebral arches,unverified
+canis.joint.intervertebral,keyLigamentsAndFeatures,5,Ventral longitudinal ligament: ventral surface of vertebral bodies from axis to sacrum,unverified
+canis.joint.intervertebral,keyLigamentsAndFeatures,6,Dorsal longitudinal ligament: floor of vertebral canal from axis to sacrum/caudal vertebrae (flagged p. 42 typo),unverified
+canis.joint.costovertebral,keyLigamentsAndFeatures,1,Costotransverse ligament (between rib neck and transverse process),unverified
+canis.joint.costovertebral,keyLigamentsAndFeatures,2,"Intercapital ligament: connects opposite rib heads through the intervertebral foramen across the floor of the vertebral canal (absent on 1st rib pair and last two pairs of ribs — pairs 1, 12, 13)",unverified
+canis.joint.sternocostal,keyLigamentsAndFeatures,1,"Sternocostal radiate ligaments, costoxiphoid ligaments, and sternal ligaments",unverified
+canis.joint.sternocostal,keyLigamentsAndFeatures,2,Interchondral joints (slightly movable fibrous joints / syndesmoses forming costal arch),unverified
+canis.joint.sternocostal,keyLigamentsAndFeatures,3,Intersternal joints (immovable cartilaginous joints between sternebrae),unverified
+canis.joint.sternocostal,keyLigamentsAndFeatures,4,Costochondral junctions (non-synovial unions between bony ribs and costal cartilages),unverified
+canis.joint.shoulder,keyLigamentsAndFeatures,1,Loose humeral joint capsule (no true collateral ligaments; thickened locally into medial and lateral glenohumeral ligaments; cuff muscles provide main stability),unverified
+canis.joint.shoulder,keyLigamentsAndFeatures,2,Joint capsule surrounds the biceps brachii tendon of origin in the intertubercular groove to form its tendon sheath,unverified
+canis.joint.shoulder,keyLigamentsAndFeatures,3,Transverse humeral retinaculum (collagenous band retaining the biceps brachii tendon in the intertubercular groove),unverified
+canis.joint.elbow,keyLigamentsAndFeatures,1,Lateral and medial collateral ligaments (cranial and caudal crura),unverified
+canis.joint.elbow,keyLigamentsAndFeatures,2,Annular ligament (stabilizes radial head within radial notch of ulna),unverified
+canis.joint.elbow,keyLigamentsAndFeatures,3,Interosseous ligament and interosseous membrane uniting radius and ulna (plus distal radioulnar joint distally),unverified
+canis.joint.elbow,keyLigamentsAndFeatures,4,Oblique ligament,unverified
+canis.joint.carpal,keyLigamentsAndFeatures,1,Antebrachiocarpal joint (distal radius/ulna with proximal carpal row),unverified
+canis.joint.carpal,keyLigamentsAndFeatures,2,Middle carpal joint (between proximal and distal carpal rows),unverified
+canis.joint.carpal,keyLigamentsAndFeatures,3,"Carpometacarpal, intercarpal, and intermetacarpal joints",unverified
+canis.joint.carpal,keyLigamentsAndFeatures,4,"Medial and lateral collateral ligaments, palmar carpal ligament, and flexor retinaculum (enclosing the carpal canal)",unverified
+canis.joint.metacarpophalangeal,keyLigamentsAndFeatures,1,Collateral ligaments,unverified
+canis.joint.metacarpophalangeal,keyLigamentsAndFeatures,2,Paired palmar proximal sesamoid bones and dorsal sesamoid bone,unverified
+canis.joint.interphalangeal_manus,keyLigamentsAndFeatures,1,Collateral ligaments,unverified
+canis.joint.interphalangeal_manus,keyLigamentsAndFeatures,2,Dorsal elastic ligaments (at DIP),unverified
+canis.joint.sacroiliac,keyLigamentsAndFeatures,1,Dorsal and ventral sacroiliac ligaments,unverified
+canis.joint.sacroiliac,keyLigamentsAndFeatures,2,Sacrotuberous ligament (strong fibrous cord in dogs extending from caudal sacrum and 1st caudal vertebra to the ischiatic tuberosity),unverified
+canis.joint.pelvic_symphysis,keyLigamentsAndFeatures,1,Symphysis pubis + Symphysis ischii,unverified
+canis.joint.hip,keyLigamentsAndFeatures,1,No collateral ligaments,unverified
+canis.joint.hip,keyLigamentsAndFeatures,2,Ligament of the head of the femur (round ligament): short intracapsular ligament connecting the acetabular fossa to the fovea capitis femoris,unverified
+canis.joint.hip,keyLigamentsAndFeatures,3,Transverse acetabular ligament (bridges acetabular notch),unverified
+canis.joint.hip,keyLigamentsAndFeatures,4,Articular capsule,unverified
+canis.joint.stifle,keyLigamentsAndFeatures,1,Medial and lateral menisci (crescentic fibrocartilaginous discs cushioning femoral and tibial condyles),unverified
+canis.joint.stifle,keyLigamentsAndFeatures,2,Patellar ligament (continuation of quadriceps tendon from patella to tibial tuberosity) and femoropatellar ligaments,unverified
+canis.joint.stifle,keyLigamentsAndFeatures,3,Medial and lateral collateral ligaments (lateral connects lateral femoral epicondyle to fibular head),unverified
+canis.joint.stifle,keyLigamentsAndFeatures,4,Cranial cruciate ligament (intracapsular: caudolateral intercondylar femur to cranial tibia — prevents cranial tibial thrust/drawer),unverified
+canis.joint.stifle,keyLigamentsAndFeatures,5,Caudal cruciate ligament (intracapsular: caudomedial femur to caudal tibia),unverified
+canis.joint.stifle,keyLigamentsAndFeatures,6,Meniscofemoral ligament (femoral ligament of lateral meniscus — connects lateral meniscus to femur) and transverse ligament of menisci,unverified
+canis.joint.tibiofibular,keyLigamentsAndFeatures,1,Cranial ligament of fibular head,unverified
+canis.joint.tibiofibular,keyLigamentsAndFeatures,2,Caudal fibular ligament,unverified
+canis.joint.tibiofibular,keyLigamentsAndFeatures,3,Interosseous membrane,unverified
+canis.joint.tarsal,keyLigamentsAndFeatures,1,Tibiotarsal (tarsocrural) joint: distal tibia/fibula with talus and calcaneus,unverified
+canis.joint.tarsal,keyLigamentsAndFeatures,2,"Proximal intertarsal joint (proximal row with central & 4th tarsals), Distal intertarsal joint (central tarsal with tarsals I–III), Intertarsal plane joints, and Tarsometatarsal joint (distal row with MT I–V)",unverified
+canis.joint.tarsal,keyLigamentsAndFeatures,3,Medial and lateral collateral ligaments and intertarsal ligaments,unverified
+canis.joint.tarsal,keyLigamentsAndFeatures,4,Proximal extensor retinaculum (across distal tibia) and Distal extensor retinaculum (loop holding long digital extensor tendon),unverified
+canis.joint.tarsal,keyLigamentsAndFeatures,5,Long plantar ligament (plantar calcaneus to metatarsus),unverified
+canis.joint.metatarsophalangeal,keyLigamentsAndFeatures,1,Collateral ligaments,unverified
+canis.joint.metatarsophalangeal,keyLigamentsAndFeatures,2,Plantar proximal sesamoid bones,unverified
+canis.joint.interphalangeal_pes,keyLigamentsAndFeatures,1,Collateral ligaments,unverified
+canis.joint.interphalangeal_pes,keyLigamentsAndFeatures,2,Dorsal elastic ligaments,unverified
+canis.bone.scapula,keyLandmarks,1,Spine of scapula dividing lateral surface into supraspinous and infraspinous fossae,unverified
+canis.bone.scapula,keyLandmarks,2,Acromion (hamate process; note: feline suprahamate process is absent in dogs),unverified
+canis.bone.scapula,keyLandmarks,3,"Supraspinous fossa, infraspinous fossa, and medial subscapular fossa",unverified
+canis.bone.scapula,keyLandmarks,4,Serrated face (facies serrata) on dorsomedial surface for serratus ventralis,unverified
+canis.bone.scapula,keyLandmarks,5,"Glenoid cavity, supraglenoid tubercle, coracoid process, and infraglenoid tubercle",unverified
+canis.bone.scapula,keyLandmarks,6,"Cranial, dorsal (with scapular cartilage), and caudal borders; scapular notch",unverified
+canis.bone.humerus,keyLandmarks,1,"Humeral head, neck, greater tubercle (cranial/caudal parts), lesser tubercle, and intertubercular (bicipital) groove",unverified
+canis.bone.humerus,keyLandmarks,2,"Deltoid tuberosity, tricipital line, teres minor tuberosity, and medial teres major tuberosity",unverified
+canis.bone.humerus,keyLandmarks,3,Brachialis (musculospiral) groove and lateral supracondylar crest,unverified
+canis.bone.humerus,keyLandmarks,4,"Humeral condyle (medial trochlea and lateral capitulum), medial and lateral epicondyles",unverified
+canis.bone.humerus,keyLandmarks,5,"Radial fossa, olecranon fossa, and canine-characteristic supratrochlear foramen (no feline supracondylar foramen)",unverified
+canis.bone.ulna,keyLandmarks,1,Olecranon and olecranon tuber (point of the elbow),unverified
+canis.bone.ulna,keyLandmarks,2,Anconeal process and trochlear (semilunar) notch,unverified
+canis.bone.ulna,keyLandmarks,3,Medial and lateral coronoid processes (medial larger) and radial notch,unverified
+canis.bone.ulna,keyLandmarks,4,Ulnar tuberosity and interosseous crest,unverified
+canis.bone.ulna,keyLandmarks,5,Distal head of ulna (articular circumference) and lateral styloid process,unverified
+canis.bone.femur,keyLandmarks,1,Femoral head with fovea capitis (ligament of femoral head) and femoral neck,unverified
+canis.bone.femur,keyLandmarks,2,"Greater trochanter, trochanteric fossa, intertrochanteric crest, lesser trochanter, and low third trochanter",unverified
+canis.bone.femur,keyLandmarks,3,Body (shaft) with caudal facies aspera (medial and lateral lips) and popliteal surface,unverified
+canis.bone.femur,keyLandmarks,4,Medial and lateral supracondylar tuberosities,unverified
+canis.bone.femur,keyLandmarks,5,"Femoral trochlea, medial and lateral condyles, intercondylar fossa, fabellar facets, medial/lateral epicondyles, extensor fossa, and popliteal fossa",unverified
+canis.bone.tibia,keyLandmarks,1,Medial and lateral tibial condyles (with caudolateral fibular facet) and intercondylar eminence/areas,unverified
+canis.bone.tibia,keyLandmarks,2,Popliteal notch and cranial extensor groove (sulcus extensorius),unverified
+canis.bone.tibia,keyLandmarks,3,Tibial tuberosity and cranial border (tibial crest),unverified
+canis.bone.tibia,keyLandmarks,4,"Triangular proximal shaft, popliteal line, and interosseous border",unverified
+canis.bone.tibia,keyLandmarks,5,"Distal tibial cochlea, medial malleolus, and lateral fibular notch",unverified

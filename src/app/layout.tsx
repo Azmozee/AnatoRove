@@ -8,17 +8,17 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "anatoRove — Canine Veterinary Anatomy Atlas",
-    template: "%s | anatoRove",
+    default: "AnatoRove — Canine Veterinary Anatomy Atlas",
+    template: "%s | AnatoRove",
   },
   description:
     "Responsive, installable 2D canine veterinary anatomy atlas and offline identification study web app.",
-  applicationName: "anatoRove",
+  applicationName: "AnatoRove",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "anatoRove",
+    title: "AnatoRove",
   },
   icons: {
     icon: [
@@ -32,8 +32,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#0d746d" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a1012" },
+    { media: "(prefers-color-scheme: light)", color: "#0f5b54" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1116" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -52,6 +52,16 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+          rel="stylesheet"
+        />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body>

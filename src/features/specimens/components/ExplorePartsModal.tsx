@@ -429,16 +429,32 @@ export function ExplorePartsModal({
                 </p>
               </div>
 
-              {/* Description & Attachments Box (teal left border) */}
-              <div className="epm-note-box">
-                <p className="epm-note-desc">{activePart.description}</p>
+              {/* Clinical Tabular Specification (Definition / Relations / Taxonomy) */}
+              <dl className="epm-spec-table">
+                <div className="epm-spec-row">
+                  <dt>DEFINITION</dt>
+                  <dd className="epm-note-desc">{activePart.description}</dd>
+                </div>
                 {activePart.attachmentsOrRelations && (
-                  <p className="epm-note-attach">
-                    <strong>Attachments &amp; relations:</strong>{" "}
-                    {activePart.attachmentsOrRelations}
-                  </p>
+                  <div className="epm-spec-row">
+                    <dt>RELATIONS</dt>
+                    <dd className="epm-note-attach">
+                      {activePart.attachmentsOrRelations}
+                    </dd>
+                  </div>
                 )}
-              </div>
+                <div className="epm-spec-row">
+                  <dt>TAXONOMY</dt>
+                  <dd className="epm-spec-taxon">
+                    <span>
+                      {structure.name}
+                      {structure.latinName ? ` (${structure.latinName})` : ""} ·{" "}
+                      {structure.bodyRegion}
+                    </span>
+                    <span className="ar-mono-meta">NAV 6th Ed.</span>
+                  </dd>
+                </div>
+              </dl>
             </div>
 
             <footer className="epm-detail-footer">

@@ -2,9 +2,29 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import type {
+  Canine3DCoverageRecord,
+  Canine3DLandmarkCandidate,
+  Canine3DSide,
+} from "@/domain/anatomy/canine3dTypes";
 import type { AnatomyDiagram, AnatomyStructure } from "@/domain/anatomy/types";
 import { useOfflineAtlas } from "@/features/offline/useOfflineAtlas";
+import { formatSideBadge } from "../canine3dLogic";
 import { PracticeIcon } from "./BrandIcons";
+
+export interface AnatomyCard3DContext {
+  activeIn3D: boolean;
+  selectedSide: Canine3DSide | null;
+  coverage: Canine3DCoverageRecord | null;
+  landmarkCandidates: Canine3DLandmarkCandidate[];
+  unverifiedLandmarkCount: number;
+  activeCandidatePartId: string | null;
+  onHighlightCandidatePart?: (
+    objectNames: string[] | null,
+    partId: string | null
+  ) => void;
+  onOpenIn3D?: () => void;
+}
 
 interface AnatomyCardProps {
   structure: AnatomyStructure | null;
@@ -14,6 +34,7 @@ interface AnatomyCardProps {
   onSelectDiagram: (diagramId: string, structureId: string) => void;
   onSelectRelatedStructure: (structureId: string) => void;
   onExploreParts?: (initialPartId?: string | null) => void;
+  canine3dContext?: AnatomyCard3DContext;
 }
 
 export const AnatomyCard = React.memo(function AnatomyCard({
@@ -24,6 +45,7 @@ export const AnatomyCard = React.memo(function AnatomyCard({
   onSelectDiagram,
   onSelectRelatedStructure,
   onExploreParts,
+  canine3dContext,
 }: AnatomyCardProps) {
   const { submitLocalIssueReport } = useOfflineAtlas();
   const [reportOpen, setReportOpen] = useState(false);
@@ -31,24 +53,36 @@ export const AnatomyCard = React.memo(function AnatomyCard({
   const [reportSaved, setReportSaved] = useState(false);
 
   if (!structure) {
+    const in3D = Boolean(canine3dContext?.activeIn3D);
     return (
       <div className="ar-card-empty" data-testid="anatomy-card-empty">
-        <span className="ar-badge ar-badge-teal">Canine 2D Atlas</span>
+        <span className="ar-badge ar-badge-teal">
+          {in3D ? "Canine 3D Atlas" : "Canine 2D Atlas"}
+        </span>
         <h2 className="ar-card-title" style={{ fontSize: "22px" }}>
           Select a structure to inspect
         </h2>
         <p className="ar-card-text">
-          Tap any marker on the anatomical illustration or search the structure
-          index to read its classification, location, definition, and function
-          or attachments.
+          {in3D
+            ? "Click any mesh or callout label on the 3D dog, or search the structure index to inspect its anatomy, sidedness, and 3D review scope."
+            : "Tap any marker on the anatomical illustration or search the structure index to read its classification, location, definition, and function or attachments."}
         </p>
         <p style={{ margin: 0, fontSize: "12.5px", color: "var(--atlas-muted)" }}>
-          Tip: You can zoom in on dense areas like the ulna, carpus, or head
-          muscles, or switch between all {diagramsById.size} active plates above.
+          {in3D
+            ? "Tip: Drag to orbit 360°, scroll or pinch to zoom, switch Bones/Joints/Muscles above, or load a regional detail model."
+            : `Tip: You can zoom in on dense areas like the ulna, carpus, or head muscles, or switch between all ${diagramsById.size} active plates above.`}
         </p>
       </div>
     );
   }
+
+  const sideBadge = canine3dContext?.activeIn3D
+    ? formatSideBadge(canine3dContext.selectedSide)
+    : null;
+  const reviewStatusLabel =
+    structure.reviewStatus === "reviewed"
+      ? "Veterinary reviewed"
+      : "Draft · awaiting veterinary review";
 
   const isMapped = structure.diagramMarkers.length > 0;
   const uniqueMappedDiagramIds = Array.from(
@@ -80,15 +114,26 @@ export const AnatomyCard = React.memo(function AnatomyCard({
       data-structure-id={structure.id}
     >
       <header className="ar-card-header">
-        <div className="ar-card-badges">
-          <span className={`ar-type-tag is-${structure.type}`}>
-            {structure.type}
-          </span>
-          {structure.paired !== null && (
-            <span className="ar-badge ar-badge-slate">
-              {structure.paired ? "Paired" : "Unpaired"}
+        <div className="ar-card-top-row">
+          <div className="ar-card-badges">
+            <span className={`ar-type-tag is-${structure.type}`}>
+              {structure.type}
             </span>
-          )}
+            {sideBadge && (
+              <span
+                className="ar-badge ar-badge-teal"
+                data-testid="anatomy-card-side-badge"
+              >
+                {sideBadge}
+              </span>
+            )}
+            {structure.paired !== null && (
+              <span className="ar-badge ar-badge-slate">
+                {structure.paired ? "Paired" : "Unpaired"}
+              </span>
+            )}
+          </div>
+          <span className="ar-mono-id">{structure.id}</span>
         </div>
 
         <h2 className="ar-card-title">{structure.name}</h2>
@@ -181,7 +226,7 @@ export const AnatomyCard = React.memo(function AnatomyCard({
             Shown on {uniqueMappedDiagramIds.length}{" "}
             {uniqueMappedDiagramIds.length === 1 ? "plate" : "plates"}
           </p>
-          <div className="ar-pill-list">
+          <div className="ar-plate-jump-list">
             {uniqueMappedDiagramIds.map((diagId) => {
               const diag = diagramsById.get(diagId);
               if (!diag) return null;
@@ -193,11 +238,87 @@ export const AnatomyCard = React.memo(function AnatomyCard({
                   className={`ar-view-jump-btn ${isCurrent ? "is-current" : ""}`}
                   onClick={() => onSelectDiagram(diagId, structure.id)}
                 >
-                  {diag.shortTitle}
+                  <span className="ar-view-jump-title">{diag.shortTitle}</span>
+                  <span className="ar-view-jump-state">
+                    {isCurrent ? "Active" : "↗"}
+                  </span>
                 </button>
               );
             })}
           </div>
+        </div>
+      )}
+
+      {canine3dContext?.coverage && (
+        <div
+          className="ar-card-section ar-3d-review-box"
+          data-testid="anatomy-card-3d-review"
+        >
+          <div className="ar-3d-review-head">
+            <p className="ar-card-label" style={{ margin: 0 }}>
+              3D Model &amp; Review Status
+            </p>
+            <span
+              className={`ar-badge ${
+                structure.isVeterinaryReviewed
+                  ? "ar-badge-ok"
+                  : "ar-badge-draft"
+              }`}
+            >
+              <span className="ar-badge-dot" aria-hidden="true" />
+              {reviewStatusLabel}
+            </span>
+          </div>
+          <p className="ar-card-meta-line" style={{ margin: 0 }}>
+            <strong>3D mesh status:</strong> {canine3dContext.coverage.status}
+            {canine3dContext.coverage.representedSides.length > 0
+              ? ` · Sides: ${canine3dContext.coverage.representedSides.join(", ")}`
+              : ""}
+          </p>
+          {canine3dContext.coverage.scopeOrNeededEvidence && (
+            <p className="ar-card-text" style={{ fontSize: "12px" }}>
+              {canine3dContext.coverage.scopeOrNeededEvidence}
+            </p>
+          )}
+          {canine3dContext.landmarkCandidates.length > 0 && (
+            <div className="ar-3d-candidate-parts">
+              <p className="ar-card-label" style={{ margin: "4px 0 2px" }}>
+                3D candidate mesh parts (awaiting review · no 3D landmark pins)
+              </p>
+              <div className="ar-pill-list">
+                {canine3dContext.landmarkCandidates.map((cand) => {
+                  const isActive =
+                    canine3dContext.activeCandidatePartId === cand.partId;
+                  return (
+                    <button
+                      key={cand.partId}
+                      type="button"
+                      className={`ar-chip ar-chip-xs ${isActive ? "is-active" : ""}`}
+                      onClick={() =>
+                        canine3dContext.onHighlightCandidatePart?.(
+                          cand.candidateObjects,
+                          cand.partId
+                        )
+                      }
+                      title={`${cand.status} — ${cand.evidenceNeeded}`}
+                    >
+                      {cand.name}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+          {canine3dContext.unverifiedLandmarkCount > 0 &&
+            structure.specificParts.length > 0 && (
+              <p className="ar-card-meta-line" style={{ margin: 0 }}>
+                {canine3dContext.unverifiedLandmarkCount} specific{" "}
+                {canine3dContext.unverifiedLandmarkCount === 1 ? "part has" : "parts have"}{" "}
+                no verified 3D surface landmark pin yet — use{" "}
+                <strong>Explore parts</strong> or{" "}
+                <strong>4× landmark detail</strong> above for 2D landmark views.
+              </p>
+            )}
         </div>
       )}
 
@@ -208,8 +329,8 @@ export const AnatomyCard = React.memo(function AnatomyCard({
         </div>
       )}
 
-      <div className="ar-card-section">
-        <p className="ar-card-label">Location</p>
+      <div className="ar-card-section ar-card-location-box">
+        <p className="ar-card-label">Location &amp; Region</p>
         <p className="ar-card-text">
           {structure.classification && (
             <>
@@ -221,13 +342,7 @@ export const AnatomyCard = React.memo(function AnatomyCard({
           {structure.skeletonDivision ? ` (${structure.skeletonDivision})` : ""}
         </p>
         {structure.group && (
-          <p
-            style={{
-              margin: 0,
-              fontSize: "12.5px",
-              color: "var(--atlas-muted)",
-            }}
-          >
+          <p className="ar-card-meta-line">
             Group: {structure.group}
             {structure.laterality ? ` · ${structure.laterality}` : ""}
           </p>
@@ -236,7 +351,7 @@ export const AnatomyCard = React.memo(function AnatomyCard({
 
       {structure.functionText && (
         <div className="ar-card-section">
-          <p className="ar-card-label">Function</p>
+          <p className="ar-card-label">Biomechanics &amp; Function</p>
           <p className="ar-card-text">{structure.functionText}</p>
         </div>
       )}

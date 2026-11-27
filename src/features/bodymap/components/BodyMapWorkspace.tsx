@@ -335,10 +335,13 @@ export function BodyMapWorkspace() {
 
   return (
     <div className="bm-shell">
-      {/* LEFT SIDEBAR: Body Regions List (exact Figma 133:54311) */}
+      {/* LEFT SIDEBAR: Topographic Body Regions Index */}
       <aside className="bm-sidebar" aria-label="Anatomical body regions">
         <div className="bm-sidebar-top">
-          <p className="bm-kicker">{layerConfig.sidebarKicker}</p>
+          <div className="bm-kicker-row">
+            <p className="bm-kicker">{layerConfig.sidebarKicker}</p>
+            <span className="bm-kicker-count">{regions.length} INDEXED</span>
+          </div>
           <h1 className="bm-sidebar-title">{layerConfig.sidebarTitle}</h1>
 
           <button
@@ -346,13 +349,22 @@ export function BodyMapWorkspace() {
             className={`bm-overview-pill ${!activeRegion ? "is-active" : ""}`}
             onClick={handleResetOverview}
           >
-            {activeRegion ? `← ${layerConfig.overviewPill}` : `● ${layerConfig.overviewPill}`}
+            <span className="bm-overview-left">
+              {!activeRegion && <span className="bm-status-dot" aria-hidden="true" />}
+              <span>
+                {activeRegion
+                  ? `← ${layerConfig.overviewPill.replace(/\s*\(1\.0×\)$/, "")}`
+                  : layerConfig.overviewPill.replace(/\s*\(1\.0×\)$/, "")}
+              </span>
+            </span>
+            <span className="bm-mono-zoom">1.0×</span>
           </button>
         </div>
 
         <div className="bm-region-list">
           {regions.map((reg) => {
             const isActive = activeRegion?.id === reg.id;
+            const paddedNum = String(reg.number).padStart(2, "0");
             return (
               <button
                 key={reg.id}
@@ -362,14 +374,12 @@ export function BodyMapWorkspace() {
                 aria-pressed={isActive}
                 data-testid={`bm-region-${reg.id}`}
               >
-                <span className="bm-region-num">{reg.number}</span>
+                <span className="bm-region-num">{paddedNum}</span>
                 <span className="bm-region-body">
                   <span className="bm-region-title">{reg.title}</span>
                   <span className="bm-region-sub">{reg.subtitle}</span>
-                  <span className="bm-region-zoom">
-                    {isActive ? `Zoomed ${reg.zoom}×` : `Zoom ${reg.zoom}× →`}
-                  </span>
                 </span>
+                <span className="bm-region-zoom ar-tabular">{reg.zoom}×</span>
               </button>
             );
           })}
@@ -378,7 +388,8 @@ export function BodyMapWorkspace() {
         <div className="bm-sidebar-footer">
           {layer === "bones" ? (
             <Link href="/atlas" className="bm-footer-btn">
-              Browse all {dataset.inventory.totalUniqueStructures} structures →
+              <span>Browse {dataset.inventory.totalUniqueStructures} structures</span>
+              <span aria-hidden="true">→</span>
             </Link>
           ) : (
             <>
@@ -387,13 +398,17 @@ export function BodyMapWorkspace() {
                 className="bm-footer-btn"
                 onClick={() => handleLayerSwitch("bones")}
               >
-                Switch to Bones Body Map →
+                <span>Switch to Bones Body Map</span>
+                <span aria-hidden="true">→</span>
               </button>
               <Link
                 href={`/atlas?diagram=${encodeURIComponent(layerConfig.plateDiagramId)}`}
                 className="bm-footer-btn is-tint"
               >
-                {layer === "joints" ? "Open Full Joints 2D Plate →" : "Open 8 Muscle 2D Plates →"}
+                <span>
+                  {layer === "joints" ? "Open Full Joints 2D Plate" : "Open 8 Muscle 2D Plates"}
+                </span>
+                <span aria-hidden="true">→</span>
               </Link>
             </>
           )}
@@ -701,15 +716,23 @@ export function BodyMapWorkspace() {
         {!activeRegion ? (
           <>
             <div className="bm-inspector-body">
-              <span className="ar-badge ar-badge-teal">Canis lupus familiaris</span>
+              <div className="bm-inspector-top-meta">
+                <span className="ar-badge ar-badge-teal bm-taxon-badge">
+                  Canis lupus familiaris
+                </span>
+                <span className="ar-mono-meta">NOMINA VET.</span>
+              </div>
               <h2 className="bm-inspector-title">{layerConfig.rightTitle}</h2>
               <p className="bm-inspector-desc">{layerConfig.rightDescription}</p>
 
-              <p className="bm-inspector-kicker">
-                {layer === "bones"
-                  ? "QUICK-JUMP FEATURED REGIONS"
-                  : `ALL ${regions.length} REGIONS · CLICK TO ZOOM`}
-              </p>
+              <div className="bm-kicker-row" style={{ marginBottom: "8px" }}>
+                <p className="bm-inspector-kicker" style={{ margin: 0 }}>
+                  {layer === "bones"
+                    ? "QUICK-JUMP REGIONS"
+                    : `ALL ${regions.length} REGIONS`}
+                </p>
+                <span className="bm-kicker-count">MAGNIFICATION</span>
+              </div>
 
               <div className="bm-quick-list">
                 {regions
@@ -723,12 +746,12 @@ export function BodyMapWorkspace() {
                     >
                       <div className="bm-quick-card-text">
                         <span className="bm-quick-card-title">
-                          {reg.number} · {reg.title} ({reg.zoom}×)
+                          {reg.number} · {reg.title}
                         </span>
                         <span className="bm-quick-card-sub">{reg.subtitle}</span>
                       </div>
-                      <span className="bm-chevron" aria-hidden="true">
-                        ›
+                      <span className="bm-quick-zoom ar-tabular" aria-hidden="true">
+                        {reg.zoom}× →
                       </span>
                     </button>
                   ))}

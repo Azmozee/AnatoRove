@@ -96,7 +96,12 @@ export function StructureSpecimenStage({
 
       {/* Structure Title + Plate Credit + Primary Practice Action */}
       <div className="sp-title-block">
-        <h2 className="sp-structure-name">{structure.name}</h2>
+        <div className="sp-title-row">
+          <h2 className="sp-structure-name">{structure.name}</h2>
+          {structure.latinName && (
+            <span className="sp-structure-latin">{structure.latinName}</span>
+          )}
+        </div>
         <p className="sp-plate-credit">{plateCredit}</p>
       </div>
 
@@ -172,8 +177,10 @@ export function StructureSpecimenStage({
                 className="sp-part-chip"
                 onClick={() => onOpenExploreParts(part.partId)}
               >
-                <span className="sp-part-chip-num">{idx + 1}</span>
-                <span>{part.name}</span>
+                <span className="sp-part-chip-num ar-tabular">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <span className="sp-part-chip-label">{part.name}</span>
               </button>
             ))}
           </div>

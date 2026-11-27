@@ -84,14 +84,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       <header className="ar-topbar">
         <div className="ar-topbar-inner">
-          <Link href="/" className="ar-brand" aria-label="anatoRove home">
-            <BrandMarkIcon size={26} />
-            <span className="ar-wordmark">anatoRove</span>
-          </Link>
+          <div className="ar-topbar-left">
+            <Link href="/" className="ar-brand" aria-label="AnatoRove home">
+              <span className="ar-brand-badge" aria-hidden="true">
+                <BrandMarkIcon size={17} />
+              </span>
+              <span className="ar-wordmark">AnatoRove</span>
+              <span className="ar-brand-edition">NAV 6th Ed.</span>
+            </Link>
+          </div>
 
           <nav className="ar-desktop-nav" aria-label="Primary navigation">
             {NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
               const active =
                 item.href === "/"
                   ? pathname === "/"
@@ -103,7 +107,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   className={`ar-nav-pill ${active ? "is-active" : ""}`}
                   aria-current={active ? "page" : undefined}
                 >
-                  <Icon size={14} />
                   <span>{item.label}</span>
                 </Link>
               );
@@ -117,7 +120,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               onClick={() => setQuickSearchOpen(true)}
               aria-label={`Search ${dataset.inventory.totalUniqueStructures} canine structures`}
             >
-              <SearchIcon size={14} />
+              <SearchIcon size={13} />
               <span className="ar-quicksearch-label">
                 Search {dataset.inventory.totalUniqueStructures} structures...
               </span>
@@ -139,7 +142,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 title="Light mode"
                 data-testid="theme-light-btn"
               >
-                <SunIcon size={15} />
+                <SunIcon size={13} />
                 <span className="ar-theme-btn-text">Light</span>
               </button>
               <button
@@ -151,7 +154,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 title="Dark mode"
                 data-testid="theme-dark-btn"
               >
-                <MoonIcon size={15} />
+                <MoonIcon size={13} />
                 <span className="ar-theme-btn-text">Dark</span>
               </button>
             </div>
@@ -240,35 +243,44 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         className="ar-quicksearch-row"
                         onClick={() => handleSelectQuickResult(item.id)}
                       >
-                        <div className="ar-quicksearch-row-main">
-                          <span className="ar-quicksearch-name">{item.name}</span>
-                          {item.commonName && (
-                            <span className="ar-quicksearch-common">
-                              {item.commonName}
+                        <div className="ar-quicksearch-row-left">
+                          <div className="ar-quicksearch-row-main">
+                            <span className={`ar-type-tag is-${item.type}`}>
+                              {item.type}
                             </span>
-                          )}
-                        </div>
-                        <div className="ar-quicksearch-meta">
-                          <span className={`ar-type-tag is-${item.type}`}>
-                            {item.type}
-                          </span>
-                          <span className="ar-quicksearch-region">
+                            <span className="ar-quicksearch-name">{item.name}</span>
+                            {item.commonName && (
+                              <span className="ar-quicksearch-common">
+                                {item.commonName}
+                              </span>
+                            )}
+                          </div>
+                          <div className="ar-quicksearch-region">
                             {item.bodyRegion}
-                          </span>
-                          <span
-                            className={`ar-map-tag ${mapped ? "is-mapped" : "is-unmapped"}`}
-                          >
-                            {mapped
-                              ? `${item.diagramMarkers.length} view${item.diagramMarkers.length === 1 ? "" : "s"}`
-                              : "Card only"}
-                          </span>
+                          </div>
                         </div>
+                        <span
+                          className={`ar-map-tag ${mapped ? "is-mapped" : "is-unmapped"}`}
+                        >
+                          {mapped
+                            ? `${item.diagramMarkers.length} view${item.diagramMarkers.length === 1 ? "" : "s"}`
+                            : "Card only"}
+                        </span>
                       </button>
                     </li>
                   );
                 })
               )}
             </ul>
+            <div className="ar-quicksearch-footer">
+              <span>
+                Showing {quickResults.length} matching anatomical{" "}
+                {quickResults.length === 1 ? "structure" : "structures"}
+              </span>
+              <span className="ar-quicksearch-hints">
+                Esc to close · Select to inspect
+              </span>
+            </div>
           </div>
         </div>
       )}

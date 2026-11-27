@@ -1,0 +1,10 @@
+﻿file,bytes,triangles,mesh_objects,total_objects,materials,max_roundtrip_bounds_error_mm,max_sampled_LOD_error_mm,independent_selection,name_ids_material_pose,sha256
+overview.glb,6051528,276693,931,931,9,0.001029,1.4298,passed for every mesh,passed,b54dc8a93024a719e4bd281c7c85cc56c4ddc0a578b82eca957d7666211f471f
+forelimbs.glb,1221512,61866,89,89,6,0.0,0.211,passed for every mesh,passed,a86dfd7715441cbd1468079ebf8c8d0bb9d3746d3d6b9a16b3f57eec254a8521
+forepaws.glb,866408,45128,86,86,5,0.0,0.0,passed for every mesh,passed,e625c63851f586bf05ad3cc850446f2a0e67a7f6f25ec411a3046a672712916c
+head.glb,4482648,242926,248,248,7,3.6e-05,0.1123,passed for every mesh,passed,2d721bf30766f7f6048ffcaec7e58279abd2b49b12317a0c90518d8aaadf0fc5
+hindlimbs.glb,1130328,56350,104,104,7,0.0,0.3209,passed for every mesh,passed,c2b65f22505357fc310ac47045c05d703218391791a5e22f6617117f8c265b7c
+hindpaws.glb,891032,47968,76,76,5,0.0,0.0,passed for every mesh,passed,28c606b1477a8fa336b17b4b8dd35f83c5b2d0c88d8fc93554b987632b1a1d39
+neck-and-back.glb,1737620,97640,146,146,6,2.2e-05,0.0871,passed for every mesh,passed,e90635261130ba49c1c36720159584410f55ad32318ab81f35aa9bb41386bf1c
+tail.glb,634936,33028,35,35,5,0.001029,0.0667,passed for every mesh,passed,710a3fa1b6c4c3664dbb26e7d397b7848401a28d50f9b1a719a5e894890d53fe
+trunk.glb,2451544,130339,147,147,7,0.000874,0.149,passed for every mesh,passed,515fd8d1841f91cbfb65d8f39d727dd17b743ab5a77d87dfbd7122b59b9b2391
