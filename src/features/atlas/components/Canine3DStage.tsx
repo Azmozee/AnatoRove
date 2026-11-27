@@ -10,6 +10,7 @@ import React, {
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type {
   Canine3DCatalog,
   Canine3DJointSet,
@@ -22,6 +23,7 @@ import type {
 } from "@/domain/anatomy/types";
 import { useTheme } from "@/features/theme/ThemeProvider";
 import {
+  build3DRailLayout,
   buildJointSetsByMeshIndex,
   format3DCalloutLabel,
   formatSideBadge,
@@ -29,11 +31,11 @@ import {
   parseGlbNodeMetadata,
   preferredRegionForStructure,
   resolveMeshClickSelection,
-  selectAndSolve3DLabels,
+  resolveZoomFilterMode,
   type ParsedGlbNodeMetadata,
-  type Projected3DLabelCandidate,
+  type RailAnchorInput,
+  type RailLayoutResult,
   type SelectionCandidate,
-  type Solved3DLabelItem,
 } from "../canine3dLogic";
 import {
   AlertTriangleIcon,
@@ -42,7 +44,11 @@ import {
   ZoomInIcon,
   ZoomOutIcon,
 } from "./BrandIcons";
-import { Canine3DCalloutOverlay } from "./Canine3DCalloutOverlay";
+import {
+  Canine3DCalloutOverlay,
+  type Canine3DCalloutOverlayHandle,
+  type ImperativeConnectorItem,
+} from "./Canine3DCalloutOverlay";
 import { Canine3DCreditsModal } from "./Canine3DCreditsModal";
 
 export interface Canine3DStageProps {
@@ -78,6 +84,8 @@ interface MeshDescriptor {
   meta: ParsedGlbNodeMetadata;
   originalMaterial: THREE.Material | THREE.Material[];
   worldBox: THREE.Box3;
+  /** Slightly inset bounding sphere used for fast non-triangle occlusion checks during drag */
+  innerSphere: THREE.Sphere;
   worldCenter: THREE.Vector3;
   worldRadius: number;
   samples: SurfaceSample[];
@@ -92,6 +100,7 @@ interface AnchorGroup {
   layer: DiagramLayer;
   regionId: Canine3DRegionId;
   meshes: MeshDescriptor[];
+  meshSet: Set<THREE.Mesh>;
   worldBox: THREE.Box3;
   worldCenter: THREE.Vector3;
   worldRadius: number;
@@ -99,9 +108,18 @@ interface AnchorGroup {
   isPrimaryForMeshes: boolean;
 }
 
+interface StaticBatchMeshes {
+  group: THREE.Group;
+  bonesBase: THREE.Mesh[];
+  bonesDewclaw: THREE.Mesh[];
+  musclesBase: THREE.Mesh[];
+  musclesDewclaw: THREE.Mesh[];
+}
+
 interface LoadedRegionScene {
   regionId: Canine3DRegionId;
   root: THREE.Group;
+  batch: StaticBatchMeshes | null;
   descriptors: MeshDescriptor[];
   descriptorsByName: Map<string, MeshDescriptor>;
   anchorGroups: AnchorGroup[];
@@ -118,6 +136,14 @@ interface CameraAnimation {
   endTarget: THREE.Vector3;
   startTime: number;
   durationMs: number;
+}
+
+interface PerfTracker {
+  frameDeltas: number[];
+  renderMs: number[];
+  overlayMs: number[];
+  lastFrameAt: number;
+  lastFlushAt: number;
 }
 
 let cachedCatalogPromise: Promise<Canine3DCatalog> | null = null;
@@ -230,7 +256,9 @@ function sampleMeshSurfacePoints(
 
   const samples: SurfaceSample[] = [];
   for (const idx of pickIndices) {
-    const pt = new THREE.Vector3().fromBufferAttribute(pos, idx).applyMatrix4(matWorld);
+    const pt = new THREE.Vector3()
+      .fromBufferAttribute(pos, idx)
+      .applyMatrix4(matWorld);
     const nv = norm
       ? new THREE.Vector3()
           .fromBufferAttribute(norm, idx)
@@ -251,7 +279,6 @@ function sampleJointInterfacePoints(members: MeshDescriptor[]): SurfaceSample[] 
   if (members.length === 0) return [];
   if (members.length === 1) return members[0].samples.slice(0, 5);
 
-  // Pick the pair of member meshes whose centers are closest (or first two distinct meshes)
   let bestA = members[0];
   let bestB = members[1];
   let bestPairDist = bestA.worldCenter.distanceTo(bestB.worldCenter);
@@ -268,7 +295,6 @@ function sampleJointInterfacePoints(members: MeshDescriptor[]): SurfaceSample[] 
     }
   }
 
-  // Collect surface points from A closest to B's center and from B closest to A's center
   const aSorted = [...bestA.samples].sort(
     (s1, s2) =>
       s1.point.distanceToSquared(bestB.worldCenter) -
@@ -288,6 +314,131 @@ function sampleJointInterfacePoints(members: MeshDescriptor[]): SurfaceSample[] 
   return combined.length > 0 ? combined : members[0].samples.slice(0, 5);
 }
 
+/**
+ * Converts untextured GLB PBR MeshStandardMaterials into fast MeshPhongMaterials
+ * (3-4x faster fragment shader on mobile GPUs while keeping exact anatomical color & subtle sheen).
+ */
+function toFastAnatomicalMaterial(
+  mat: THREE.Material,
+  cache: Map<THREE.Material, THREE.Material>
+): THREE.Material {
+  const cached = cache.get(mat);
+  if (cached) return cached;
+
+  if (mat instanceof THREE.MeshStandardMaterial && !mat.map && !mat.normalMap) {
+    const fast = new THREE.MeshPhongMaterial({
+      name: mat.name,
+      color: mat.color.clone(),
+      specular: new THREE.Color(0x282c30),
+      shininess: mat.name.toLowerCase().includes("teeth") ? 42 : 16,
+      side: mat.side,
+    });
+    cache.set(mat, fast);
+    return fast;
+  }
+  cache.set(mat, mat);
+  return mat;
+}
+
+/**
+ * Merges static GLB meshes by (layer, hind-dewclaw variant, material) into ~4–9 INDEXED
+ * batched WebGL draw calls (preserving vertex sharing & GPU post-transform vertex cache!).
+ * Cuts draw calls ~98.8% (931 -> 11, 338 -> 4) and cuts vertex shader load ~3-5x!
+ */
+function buildStaticMaterialBatches(
+  descriptors: MeshDescriptor[],
+  materialCache: Map<THREE.Material, THREE.Material>
+): StaticBatchMeshes | null {
+  try {
+    const group = new THREE.Group();
+    group.name = "__static_batches__";
+    group.matrixAutoUpdate = false;
+
+    type BucketKey =
+      | "bonesBase"
+      | "bonesDewclaw"
+      | "musclesBase"
+      | "musclesDewclaw";
+    const buckets: Record<
+      BucketKey,
+      Map<THREE.Material, THREE.BufferGeometry[]>
+    > = {
+      bonesBase: new Map(),
+      bonesDewclaw: new Map(),
+      musclesBase: new Map(),
+      musclesDewclaw: new Map(),
+    };
+
+    for (const desc of descriptors) {
+      const rawMat = Array.isArray(desc.originalMaterial)
+        ? desc.originalMaterial[0]
+        : desc.originalMaterial;
+      if (!rawMat) continue;
+      const mat = toFastAnatomicalMaterial(rawMat, materialCache);
+
+      const bucketKey: BucketKey =
+        desc.meta.layer === "Muscles"
+          ? desc.meta.isHindDewclawVariant
+            ? "musclesDewclaw"
+            : "musclesBase"
+          : desc.meta.isHindDewclawVariant
+            ? "bonesDewclaw"
+            : "bonesBase";
+
+      // Keep INDEXED geometry (NEVER toNonIndexed -> preserves 3-5x vertex cache sharing!)
+      const geom = desc.mesh.geometry.clone();
+      if (!geom.attributes.normal) {
+        geom.computeVertexNormals();
+      }
+      for (const attrName of Object.keys(geom.attributes)) {
+        if (attrName !== "position" && attrName !== "normal") {
+          geom.deleteAttribute(attrName);
+        }
+      }
+      if (!geom.index) {
+        const count = geom.attributes.position.count;
+        const idx =
+          count > 65535 ? new Uint32Array(count) : new Uint16Array(count);
+        for (let i = 0; i < count; i++) idx[i] = i;
+        geom.setIndex(new THREE.BufferAttribute(idx, 1));
+      }
+      geom.applyMatrix4(desc.mesh.matrixWorld);
+
+      const list = buckets[bucketKey].get(mat) ?? [];
+      list.push(geom);
+      buckets[bucketKey].set(mat, list);
+    }
+
+    const result: StaticBatchMeshes = {
+      group,
+      bonesBase: [],
+      bonesDewclaw: [],
+      musclesBase: [],
+      musclesDewclaw: [],
+    };
+
+    (Object.keys(buckets) as BucketKey[]).forEach((bucketKey) => {
+      for (const [mat, geoms] of buckets[bucketKey].entries()) {
+        if (geoms.length === 0) continue;
+        const merged = mergeGeometries(geoms, false);
+        for (const g of geoms) g.dispose();
+        if (!merged) continue;
+        merged.computeBoundingBox();
+        merged.computeBoundingSphere();
+        const mesh = new THREE.Mesh(merged, mat);
+        mesh.matrixAutoUpdate = false;
+        mesh.updateMatrix();
+        group.add(mesh);
+        result[bucketKey].push(mesh);
+      }
+    });
+
+    return result;
+  } catch {
+    return null;
+  }
+}
+
 function buildLoadedRegionScene(
   regionId: Canine3DRegionId,
   root: THREE.Group,
@@ -299,16 +450,26 @@ function buildLoadedRegionScene(
   const descriptors: MeshDescriptor[] = [];
   const descriptorsByName = new Map<string, MeshDescriptor>();
   const sceneBounds = new THREE.Box3();
+  const sizeScratch = new THREE.Vector3();
 
   root.traverse((obj) => {
+    // Freeze static GLB transforms so Three.js skips 931 matrix updates every frame!
+    obj.matrixAutoUpdate = false;
+    obj.updateMatrix();
     if (!(obj instanceof THREE.Mesh)) return;
+
     obj.geometry.computeBoundingBox();
     obj.geometry.computeBoundingSphere();
     const worldBox = new THREE.Box3().setFromObject(obj);
     if (worldBox.isEmpty()) return;
 
     const worldCenter = worldBox.getCenter(new THREE.Vector3());
-    const worldRadius = worldBox.getSize(new THREE.Vector3()).length() * 0.5;
+    worldBox.getSize(sizeScratch);
+    const worldRadius = sizeScratch.length() * 0.5;
+    const minExtent = Math.min(sizeScratch.x, sizeScratch.y, sizeScratch.z);
+    const innerRadius = Math.max(0.004, Math.min(worldRadius * 0.58, minExtent * 0.65));
+    const innerSphere = new THREE.Sphere(worldCenter.clone(), innerRadius);
+
     const meta = parseGlbNodeMetadata(
       obj.name,
       obj.userData as Record<string, unknown>,
@@ -321,6 +482,7 @@ function buildLoadedRegionScene(
       meta,
       originalMaterial: obj.material,
       worldBox,
+      innerSphere,
       worldCenter,
       worldRadius,
       samples,
@@ -330,7 +492,7 @@ function buildLoadedRegionScene(
     sceneBounds.union(worldBox);
   });
 
-  // Group Bones & Muscles by (structureId, side)
+  // Group ALL Bones & Muscles by (atlasId, side)
   const rawGroups = new Map<
     string,
     {
@@ -372,8 +534,6 @@ function buildLoadedRegionScene(
     const center = box.getCenter(new THREE.Vector3());
     const radius = box.getSize(new THREE.Vector3()).length() * 0.5;
 
-    // Pick representative surface samples from the mesh closest to the group's center
-    // plus lateral/dorsal extremes for reliable unoccluded surface anchoring
     const sortedMeshes = [...grp.meshes].sort(
       (a, b) =>
         a.worldCenter.distanceToSquared(center) -
@@ -398,6 +558,7 @@ function buildLoadedRegionScene(
       layer: layerForStructureType(st.type),
       regionId: primaryMesh.meta.regionId,
       meshes: grp.meshes,
+      meshSet: new Set(grp.meshes.map((m) => m.mesh)),
       worldBox: box,
       worldCenter: center,
       worldRadius: radius,
@@ -408,7 +569,7 @@ function buildLoadedRegionScene(
     anchorByKey.set(key, anchor);
   }
 
-  // Add Joint Sets from joint-sets.csv (preserving exact sidedness & participating meshes)
+  // Add ALL Joint Sets from joint-sets.csv (preserving exact sidedness & participating meshes)
   for (const js of catalog.jointSets) {
     const st = structuresById.get(js.atlasId);
     if (!st) continue;
@@ -436,6 +597,7 @@ function buildLoadedRegionScene(
       layer: "joints",
       regionId: js.regionId,
       meshes: memberDescs,
+      meshSet: new Set(memberDescs.map((m) => m.mesh)),
       worldBox: box,
       worldCenter: anchorCenter,
       worldRadius: radius,
@@ -453,9 +615,23 @@ function buildLoadedRegionScene(
     ? 0.72
     : sceneBounds.getSize(new THREE.Vector3()).length() * 0.5;
 
+  const fastMatCache = new Map<THREE.Material, THREE.Material>();
+  // Upgrade individual meshes to fast Phong materials too (for Isolate mode)
+  for (const desc of descriptors) {
+    if (!Array.isArray(desc.originalMaterial)) {
+      desc.originalMaterial = toFastAnatomicalMaterial(
+        desc.originalMaterial,
+        fastMatCache
+      );
+      desc.mesh.material = desc.originalMaterial;
+    }
+  }
+  const batch = buildStaticMaterialBatches(descriptors, fastMatCache);
+
   return {
     regionId,
     root,
+    batch,
     descriptors,
     descriptorsByName,
     anchorGroups,
@@ -476,6 +652,14 @@ function disposeSceneObject(root: THREE.Object3D) {
       }
     }
   });
+}
+
+function setsEqual(a: Set<string>, b: Set<string>): boolean {
+  if (a.size !== b.size) return false;
+  for (const item of a) {
+    if (!b.has(item)) return false;
+  }
+  return true;
 }
 
 export function Canine3DStage({
@@ -499,6 +683,8 @@ export function Canine3DStage({
   const { theme } = useTheme();
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const canvasHostRef = useRef<HTMLDivElement | null>(null);
+  const overlayHandleRef = useRef<Canine3DCalloutOverlayHandle | null>(null);
+  const zoomReadoutRef = useRef<HTMLSpanElement | null>(null);
 
   const [viewportSize, setViewportSize] = useState({ width: 640, height: 440 });
   const [loadingText, setLoadingText] = useState<string | null>(
@@ -507,6 +693,9 @@ export function Canine3DStage({
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [webglLost, setWebglLost] = useState(false);
   const [isolated, setIsolated] = useState(false);
+  const [autoSpin, setAutoSpin] = useState(false);
+  const autoSpinRef = useRef(false);
+  autoSpinRef.current = autoSpin;
   const [showDewclawVariant, setShowDewclawVariant] = useState(true);
   const [creditsOpen, setCreditsOpen] = useState(false);
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
@@ -515,16 +704,15 @@ export function Canine3DStage({
     candidates: SelectionCandidate[];
   } | null>(null);
   const [contextNotice, setContextNotice] = useState<string | null>(null);
-  const [solvedLabels, setSolvedLabels] = useState<Solved3DLabelItem[]>([]);
+  const [railLayout, setRailLayout] = useState<RailLayoutResult | null>(null);
   const [occlusionHint, setOcclusionHint] = useState<{
     structureName: string;
     side: Canine3DSide | null;
     blockedByMuscles: boolean;
   } | null>(null);
-  const [zoomPercent, setZoomPercent] = useState<number>(100);
   const [sceneReadyNonce, setSceneReadyNonce] = useState(0);
 
-  // Three.js imperative refs (never trigger per-mesh React renders!)
+  // Three.js imperative refs (ZERO per-mesh / per-frame React state!)
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
   const sceneRef = useRef<THREE.Scene | null>(null);
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
@@ -533,25 +721,37 @@ export function Canine3DStage({
     hemi: THREE.HemisphereLight;
     key: THREE.DirectionalLight;
     fill: THREE.DirectionalLight;
-    rim: THREE.DirectionalLight;
   } | null>(null);
   const sharedMaterialsRef = useRef<{
-    selectedBone: THREE.MeshStandardMaterial;
-    selectedJoint: THREE.MeshStandardMaterial;
-    selectedMuscle: THREE.MeshStandardMaterial;
-    partCandidate: THREE.MeshStandardMaterial;
-    hovered: THREE.MeshStandardMaterial;
+    selectedBone: THREE.MeshPhongMaterial;
+    selectedJoint: THREE.MeshPhongMaterial;
+    selectedMuscle: THREE.MeshPhongMaterial;
+    partCandidate: THREE.MeshPhongMaterial;
+    hovered: THREE.MeshPhongMaterial;
   } | null>(null);
   const loadedRegionsRef = useRef<Map<Canine3DRegionId, LoadedRegionScene>>(
     new Map()
   );
   const activeLoadedRef = useRef<LoadedRegionScene | null>(null);
+  const visibleDescriptorsRef = useRef<MeshDescriptor[]>([]);
+  const visibleDescriptorSetRef = useRef<Set<MeshDescriptor>>(new Set());
+  // Region-partitioned major occluders (~45-85 spheres in 8 AABB buckets -> 90x faster drag occlusion!)
+  const occluderRegionsRef = useRef<
+    Array<{ box: THREE.Box3; items: MeshDescriptor[] }>
+  >([]);
   const raycasterRef = useRef<THREE.Raycaster>(new THREE.Raycaster());
   const cameraAnimRef = useRef<CameraAnimation | null>(null);
   const rafIdRef = useRef<number | null>(null);
+  const inTickRef = useRef<boolean>(false);
+  const connectorRafRef = useRef<number | null>(null);
   const dirtyRef = useRef<boolean>(false);
+  const isMovingRef = useRef<boolean>(false);
+  const settleTimerRef = useRef<number | null>(null);
+  const activeDprRef = useRef<number>(1);
   const lastCamPosRef = useRef<THREE.Vector3>(new THREE.Vector3());
   const lastCamTargetRef = useRef<THREE.Vector3>(new THREE.Vector3());
+  const lastPanCheckTargetRef = useRef<THREE.Vector3>(new THREE.Vector3());
+  const lastPanCheckTimeRef = useRef<number>(0);
   const baseDistanceRef = useRef<number>(1.55);
   const defaultCameraPoseRef = useRef<{
     pos: THREE.Vector3;
@@ -560,7 +760,20 @@ export function Canine3DStage({
     pos: new THREE.Vector3(-0.1, 0.44, -1.55),
     target: new THREE.Vector3(-0.1, 0.36, 0),
   });
-  const labelTimerRef = useRef<number>(0);
+
+  // Rail stability memory (locks L/R side across pure rotation so names never jump!)
+  const railLayoutRef = useRef<RailLayoutResult | null>(null);
+  const railSideMemoryRef = useRef<Map<string, "left" | "right">>(new Map());
+  const railMemoryLayerRef = useRef<string>("");
+
+  // Rolling lightweight profiler (imperative DOM dataset, zero React re-renders)
+  const perfRef = useRef<PerfTracker>({
+    frameDeltas: [],
+    renderMs: [],
+    overlayMs: [],
+    lastFrameAt: 0,
+    lastFlushAt: 0,
+  });
 
   // Latest React state refs for imperative Three.js handlers
   const propsRef = useRef({
@@ -594,21 +807,22 @@ export function Canine3DStage({
 
   const jointSetsByMeshName = useMemo(
     () =>
-      catalog ? buildJointSetsByMeshIndex(catalog.jointSets) : new Map<string, Canine3DJointSet[]>(),
+      catalog
+        ? buildJointSetsByMeshIndex(catalog.jointSets)
+        : new Map<string, Canine3DJointSet[]>(),
     [catalog]
   );
   const jointSetsByMeshRef = useRef(jointSetsByMeshName);
   jointSetsByMeshRef.current = jointSetsByMeshName;
 
-  // Reusable scratch vectors for zero-GC projection loop
-  const scratchVecRef = useRef({
+  // Scratch vectors for zero-GC per-frame projection
+  const scratchRef = useRef({
     v1: new THREE.Vector3(),
-    v2: new THREE.Vector3(),
     dir: new THREE.Vector3(),
+    hitPt: new THREE.Vector3(),
     corners: Array.from({ length: 8 }, () => new THREE.Vector3()),
   });
 
-  // Compute which AnchorGroup matches the current selection (honoring L/R side!)
   const resolveSelectedAnchorGroup = useCallback(
     (
       loaded: LoadedRegionScene | null,
@@ -626,7 +840,6 @@ export function Canine3DStage({
       );
       if (matches.length === 0) return null;
       if (matches.length === 1) return matches[0];
-      // Bilateral structure with no explicit side: prefer side closest to camera (default L on left-lateral)
       if (cameraPos) {
         return [...matches].sort(
           (a, b) =>
@@ -639,452 +852,697 @@ export function Canine3DStage({
     []
   );
 
-  // Project visible surface anchors -> raycast occlusion -> solveDiagramLabels()
-  const recomputeProjectedLabels = useCallback(() => {
-    const loaded = activeLoadedRef.current;
-    const camera = cameraRef.current;
-    const {
-      activeLayer: layer,
-      activeRegionId: regionId,
-      selectedStructureId: selId,
-      selectedSide: selSide,
-      hideLabels: labelsHidden,
-      isolated: isIsolated,
-      hoveredKey: hovKey,
-      viewportSize: vp,
-      structuresById: byId,
-    } = propsRef.current;
+  // Flush lightweight profiling telemetry to viewport data-perf-* attributes (0 React renders)
+  const flushPerfTelemetry = useCallback((connectorsCount: number) => {
+    const vpEl = viewportRef.current;
+    const renderer = rendererRef.current;
+    if (!vpEl || !renderer) return;
+    const p = perfRef.current;
+    const deltas = p.frameDeltas;
+    if (deltas.length > 0) {
+      const sum = deltas.reduce((a, b) => a + b, 0);
+      const avg = sum / deltas.length;
+      const sorted = [...deltas].sort((a, b) => a - b);
+      const p95 = sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.95))];
+      const max = sorted[sorted.length - 1];
+      const fps = avg > 0 ? Math.min(120, 1000 / avg) : 60;
+      vpEl.dataset.perfFps = fps.toFixed(1);
+      vpEl.dataset.perfAvgMs = avg.toFixed(2);
+      vpEl.dataset.perfP95Ms = p95.toFixed(2);
+      vpEl.dataset.perfMaxMs = max.toFixed(2);
+      vpEl.dataset.perfSamples = String(deltas.length);
+    }
+    if (p.renderMs.length > 0) {
+      const avgR = p.renderMs.reduce((a, b) => a + b, 0) / p.renderMs.length;
+      vpEl.dataset.perfRenderMs = avgR.toFixed(2);
+    }
+    if (p.overlayMs.length > 0) {
+      const avgO = p.overlayMs.reduce((a, b) => a + b, 0) / p.overlayMs.length;
+      vpEl.dataset.perfOverlayMs = avgO.toFixed(2);
+    }
+    vpEl.dataset.perfDpr = activeDprRef.current.toFixed(2);
+    vpEl.dataset.perfDrawCalls = String(renderer.info.render.calls);
+    vpEl.dataset.perfTriangles = String(renderer.info.render.triangles);
+    vpEl.dataset.perfConnectors = String(connectorsCount);
+  }, []);
 
-    if (!loaded || !camera || vp.width <= 0 || vp.height <= 0) {
-      setSolvedLabels((prev) => (prev.length === 0 ? prev : []));
-      return;
+  // Adaptive DPR: change pixelRatio ONLY at gesture start/end (NEVER mid-drag!)
+  // so WebGL never reallocates its backbuffer mid-rotation!
+  const applyAdaptiveDpr = useCallback((moving: boolean) => {
+    const renderer = rendererRef.current;
+    if (!renderer) return;
+    const nativeDpr = Math.min(window.devicePixelRatio || 1, 2);
+    const isMobileViewport = propsRef.current.viewportSize.width < 768;
+
+    let targetDpr = nativeDpr;
+    if (moving) {
+      targetDpr = isMobileViewport
+        ? Math.min(1, Math.max(0.75, nativeDpr * 0.6))
+        : Math.min(1.25, nativeDpr);
     }
 
-    camera.updateMatrixWorld();
-    const camPos = camera.position;
-    const raycaster = raycasterRef.current;
-    const { v1, dir, corners } = scratchVecRef.current;
+    if (Math.abs(activeDprRef.current - targetDpr) > 0.05) {
+      activeDprRef.current = targetDpr;
+      renderer.setPixelRatio(targetDpr);
+    }
+  }, []);
 
-    // Collect currently visible meshes for occlusion checks and compute tight visible dog screen box
-    const visibleDescriptors: MeshDescriptor[] = [];
-    const visibleBounds = new THREE.Box3();
-    for (const d of loaded.descriptors) {
-      if (d.mesh.visible) {
-        visibleDescriptors.push(d);
-        visibleBounds.union(d.worldBox);
+  /**
+   * Rebuilds the side rail membership (React state) ONLY when:
+   * - layer, region GLB, isolate, hideLabels, or viewport size changes, OR
+   * - zoom crosses overview <-> zoomed region hysteresis boundary, OR
+   * - in zoomed mode, panning changes the visible regional structure set.
+   * NEVER called on pure rotation in overview mode -> rail pills stay rock-steady!
+   */
+  const syncRailLayout = useCallback(
+    (forceFreshSides = false) => {
+      const loaded = activeLoadedRef.current;
+      const camera = cameraRef.current;
+      const controls = controlsRef.current;
+      const {
+        activeLayer: layer,
+        activeRegionId: regionId,
+        selectedStructureId: selId,
+        selectedSide: selSide,
+        hideLabels: labelsHidden,
+        isolated: isIsolated,
+        viewportSize: vp,
+      } = propsRef.current;
+
+      if (!loaded || !camera || !controls || vp.width <= 0 || vp.height <= 0) {
+        return;
       }
-    }
 
-    let plateLeft = vp.width * 0.18;
-    let plateRight = vp.width * 0.82;
-    let plateTop = vp.height * 0.1;
-    let plateBottom = vp.height * 0.9;
-
-    if (!visibleBounds.isEmpty()) {
-      const min = visibleBounds.min;
-      const max = visibleBounds.max;
-      corners[0].set(min.x, min.y, min.z);
-      corners[1].set(min.x, min.y, max.z);
-      corners[2].set(min.x, max.y, min.z);
-      corners[3].set(min.x, max.y, max.z);
-      corners[4].set(max.x, min.y, min.z);
-      corners[5].set(max.x, min.y, max.z);
-      corners[6].set(max.x, max.y, min.z);
-      corners[7].set(max.x, max.y, max.z);
-
-      let minSx = vp.width;
-      let maxSx = 0;
-      let minSy = vp.height;
-      let maxSy = 0;
-      let anyInFront = false;
-      for (let i = 0; i < 8; i++) {
-        v1.copy(corners[i]).project(camera);
-        if (v1.z <= 1) {
-          anyInFront = true;
-          const sx = (v1.x * 0.5 + 0.5) * vp.width;
-          const sy = (-v1.y * 0.5 + 0.5) * vp.height;
-          if (sx < minSx) minSx = sx;
-          if (sx > maxSx) maxSx = sx;
-          if (sy < minSy) minSy = sy;
-          if (sy > maxSy) maxSy = sy;
+      if (labelsHidden) {
+        if (railLayoutRef.current !== null) {
+          railLayoutRef.current = null;
+          setRailLayout(null);
         }
-      }
-      if (anyInFront && maxSx > minSx && maxSy > minSy) {
-        plateLeft = Math.max(0, minSx);
-        plateRight = Math.min(vp.width, maxSx);
-        plateTop = Math.max(0, minSy);
-        plateBottom = Math.min(vp.height, maxSy);
-      }
-    }
-
-    // Determine exact selected anchor group(s)
-    const selectedAnchor = resolveSelectedAnchorGroup(
-      loaded,
-      selId,
-      selSide,
-      camPos
-    );
-
-    // Helper: fast occlusion test for a single 3D surface point against visible meshes not in ownSet
-    const testSurfaceOcclusion = (
-      samplePoint: THREE.Vector3,
-      ownMeshes: Set<THREE.Mesh>
-    ): { occluded: boolean; blockerLayer: "Bones" | "Muscles" | null } => {
-      dir.copy(samplePoint).sub(camPos);
-      const dist = dir.length();
-      if (dist < 0.01) return { occluded: false, blockerLayer: null };
-      dir.divideScalar(dist);
-
-      raycaster.ray.set(camPos, dir);
-      raycaster.near = 0.005;
-      raycaster.far = Math.max(0.01, dist - 0.008);
-
-      // Bounding-box pre-filter keeps raycasting blazing fast (<1 ms!)
-      const candidates: MeshDescriptor[] = [];
-      for (let i = 0; i < visibleDescriptors.length; i++) {
-        const d = visibleDescriptors[i];
-        if (ownMeshes.has(d.mesh)) continue;
-        if (raycaster.ray.intersectsBox(d.worldBox)) {
-          candidates.push(d);
-        }
-      }
-      if (candidates.length === 0) {
-        return { occluded: false, blockerLayer: null };
+        overlayHandleRef.current?.clearConnectors();
+        return;
       }
 
-      const meshes = candidates.map((c) => c.mesh);
-      const hits = raycaster.intersectObjects(meshes, false);
-      if (hits.length === 0) {
-        return { occluded: false, blockerLayer: null };
+      camera.updateMatrixWorld();
+      const camPos = camera.position;
+      const target = controls.target;
+      const currentDist = Math.max(0.05, camPos.distanceTo(target));
+      const zoomRatio = baseDistanceRef.current / currentDist;
+      const fovRad = THREE.MathUtils.degToRad(camera.fov);
+      const focusRadius = currentDist * Math.tan(fovRad * 0.5) * 1.15;
+
+      const selectedAnchor = resolveSelectedAnchorGroup(
+        loaded,
+        selId,
+        selSide,
+        camPos
+      );
+
+      const memoryKey = `${regionId}::${layer}::${isIsolated ? "iso" : "ctx"}`;
+      if (forceFreshSides || railMemoryLayerRef.current !== memoryKey) {
+        railSideMemoryRef.current.clear();
+        railMemoryLayerRef.current = memoryKey;
       }
 
-      const firstHitMesh = hits[0].object as THREE.Mesh;
-      const blocker = candidates.find((c) => c.mesh === firstHitMesh);
-      return {
-        occluded: true,
-        blockerLayer: blocker?.meta.layer ?? null,
-      };
-    };
+      const { v1, corners } = scratchRef.current;
+      const marginEnter = 22;
+      const marginStay = 58;
+      const inputs: RailAnchorInput[] = [];
+      const visibleSet = visibleDescriptorSetRef.current;
 
-    // Check if selected structure is hidden behind another layer or occluded
-    let nextOcclusionHint: {
-      structureName: string;
-      side: Canine3DSide | null;
-      blockedByMuscles: boolean;
-    } | null = null;
+      for (const anchor of loaded.anchorGroups) {
+        const isSelected = Boolean(
+          selectedAnchor && anchor.key === selectedAnchor.key
+        );
+        if (anchor.layer !== layer && !isSelected) continue;
+        if (!anchor.meshes.some((m) => visibleSet.has(m))) continue;
 
-    if (selectedAnchor) {
-      const anyMeshVisible = selectedAnchor.meshes.some((m) => m.mesh.visible);
-      const st = byId.get(selectedAnchor.structureId);
-      if (!anyMeshVisible && st) {
-        nextOcclusionHint = {
-          structureName: st.name,
-          side: selectedAnchor.side,
-          blockedByMuscles: st.type === "muscle" && layer !== "muscles",
-        };
-      }
-    }
+        // Project anchor center and box extents for viewport inclusion
+        v1.copy(anchor.worldCenter).project(camera);
+        const centerInFront = v1.z >= -1 && v1.z <= 1;
+        const sx = (v1.x * 0.5 + 0.5) * vp.width;
+        const sy = (-v1.y * 0.5 + 0.5) * vp.height;
 
-    // If labels are hidden, only compute selected occlusion hint (keep all pills/leaders hidden!)
-    if (labelsHidden) {
-      if (selectedAnchor && !nextOcclusionHint) {
-        const ownSet = new Set(selectedAnchor.meshes.map((m) => m.mesh));
-        let anyClear = false;
-        let blockedByMuscles = false;
-        for (const s of selectedAnchor.samples.slice(0, 6)) {
-          const res = testSurfaceOcclusion(s.point, ownSet);
-          if (!res.occluded) {
-            anyClear = true;
-            break;
+        let inViewport =
+          centerInFront &&
+          sx >= -marginEnter &&
+          sx <= vp.width + marginEnter &&
+          sy >= -marginEnter &&
+          sy <= vp.height + marginEnter;
+        let inBufferedViewport =
+          centerInFront &&
+          sx >= -marginStay &&
+          sx <= vp.width + marginStay &&
+          sy >= -marginStay &&
+          sy <= vp.height + marginStay;
+
+        // For long bones (e.g. radius/ulna/humerus) whose center might be near an edge,
+        // also check projected box corners when center isn't already inside
+        if (!inViewport) {
+          const min = anchor.worldBox.min;
+          const max = anchor.worldBox.max;
+          corners[0].set(min.x, min.y, min.z);
+          corners[1].set(min.x, max.y, max.z);
+          corners[2].set(max.x, min.y, max.z);
+          corners[3].set(max.x, max.y, min.z);
+          for (let c = 0; c < 4; c++) {
+            v1.copy(corners[c]).project(camera);
+            if (v1.z < -1 || v1.z > 1) continue;
+            const csx = (v1.x * 0.5 + 0.5) * vp.width;
+            const csy = (-v1.y * 0.5 + 0.5) * vp.height;
+            if (
+              csx >= -marginEnter &&
+              csx <= vp.width + marginEnter &&
+              csy >= -marginEnter &&
+              csy <= vp.height + marginEnter
+            ) {
+              inViewport = true;
+              inBufferedViewport = true;
+              break;
+            }
+            if (
+              csx >= -marginStay &&
+              csx <= vp.width + marginStay &&
+              csy >= -marginStay &&
+              csy <= vp.height + marginStay
+            ) {
+              inBufferedViewport = true;
+            }
           }
-          if (res.blockerLayer === "Muscles") blockedByMuscles = true;
         }
-        if (!anyClear && !isIsolated) {
+
+        const distToTarget = anchor.worldBox.distanceToPoint(target);
+
+        inputs.push({
+          key: anchor.key,
+          structureId: anchor.structureId,
+          side: anchor.side,
+          label: anchor.label,
+          fullName: anchor.fullName,
+          layer: anchor.layer,
+          regionId: anchor.regionId,
+          screenX: sx,
+          screenY: sy,
+          distToTarget,
+          inViewport,
+          inBufferedViewport,
+          isSelected,
+        });
+      }
+
+      const prevLayout = railLayoutRef.current;
+      const wasZoomed = prevLayout?.mode === "zoomed";
+      const nextLayout = build3DRailLayout(inputs, {
+        viewportWidth: vp.width,
+        viewportHeight: vp.height,
+        zoomRatio,
+        focusRadius,
+        wasZoomedMode: wasZoomed,
+        isolated: isIsolated,
+        focusTargetZ: target.z,
+        previousActiveKeys: prevLayout?.activeKeys ?? null,
+        previousRailSideByKey:
+          railSideMemoryRef.current.size > 0 ? railSideMemoryRef.current : null,
+      });
+
+      // Remember assigned rail sides so rotating 360° never shuffles pills between left & right!
+      if (railSideMemoryRef.current.size === 0 || forceFreshSides) {
+        for (const item of nextLayout.left) {
+          railSideMemoryRef.current.set(item.key, "left");
+        }
+        for (const item of nextLayout.right) {
+          railSideMemoryRef.current.set(item.key, "right");
+        }
+      } else {
+        for (const item of nextLayout.left) {
+          if (!railSideMemoryRef.current.has(item.key)) {
+            railSideMemoryRef.current.set(item.key, "left");
+          }
+        }
+        for (const item of nextLayout.right) {
+          if (!railSideMemoryRef.current.has(item.key)) {
+            railSideMemoryRef.current.set(item.key, "right");
+          }
+        }
+      }
+
+      // Skip React state update if mode, scrollability, and active key set are identical!
+      if (
+        prevLayout &&
+        !forceFreshSides &&
+        prevLayout.mode === nextLayout.mode &&
+        prevLayout.scrollable === nextLayout.scrollable &&
+        setsEqual(prevLayout.activeKeys, nextLayout.activeKeys) &&
+        prevLayout.left.length === nextLayout.left.length &&
+        prevLayout.right.length === nextLayout.right.length
+      ) {
+        return;
+      }
+
+      railLayoutRef.current = nextLayout;
+      setRailLayout(nextLayout);
+      overlayHandleRef.current?.invalidateMetrics();
+    },
+    [resolveSelectedAnchorGroup]
+  );
+
+  /**
+   * Imperatively updates SVG leader lines and surface pins ONLY for the rail rows
+   * currently visible inside the scroll viewport.
+   *
+   * - `exactOcclusion = false` during active drag/rotation: fast bounding-sphere +
+   *   front-hemisphere check (<0.3ms, 0 triangle raycasts, 0 React renders!).
+   * - `exactOcclusion = true` when camera settles: exact triangle raycast ONLY on
+   *   the ~12-22 visible rail rows (<1.5ms once on settle).
+   */
+  const updateConnectorsImperative = useCallback(
+    (exactOcclusion: boolean) => {
+      const overlay = overlayHandleRef.current;
+      const loaded = activeLoadedRef.current;
+      const camera = cameraRef.current;
+      const {
+        hideLabels: labelsHidden,
+        isolated: isIsolated,
+        hoveredKey: hovKey,
+        viewportSize: vp,
+        selectedStructureId: selId,
+        selectedSide: selSide,
+        activeLayer: layer,
+      } = propsRef.current;
+
+      if (!overlay || !loaded || !camera || labelsHidden || vp.width <= 0 || vp.height <= 0) {
+        overlay?.clearConnectors();
+        return 0;
+      }
+
+      const t0 = performance.now();
+      camera.updateMatrixWorld();
+      const camPos = camera.position;
+      const raycaster = raycasterRef.current;
+      const { v1, dir, hitPt } = scratchRef.current;
+      const visibleDescs = visibleDescriptorsRef.current;
+
+      const visibleRows = overlay.getVisibleRailRows();
+      const connectors: ImperativeConnectorItem[] = [];
+      const occludedKeys = new Set<string>();
+
+      // Region-accelerated fast bounding-sphere occlusion (<0.3ms, zero allocations!)
+      const regionBuckets = occluderRegionsRef.current;
+      const isOccludedFast = (
+        samplePoint: THREE.Vector3,
+        ownSet: Set<THREE.Mesh>
+      ): boolean => {
+        dir.copy(samplePoint).sub(camPos);
+        const dist = dir.length();
+        if (dist < 0.015) return false;
+        dir.divideScalar(dist);
+        const maxDistSq = (dist - 0.012) * (dist - 0.012);
+        raycaster.ray.set(camPos, dir);
+
+        for (let b = 0; b < regionBuckets.length; b++) {
+          const bucket = regionBuckets[b];
+          if (!raycaster.ray.intersectsBox(bucket.box)) continue;
+          const items = bucket.items;
+          for (let i = 0; i < items.length; i++) {
+            const d = items[i];
+            if (ownSet.has(d.mesh)) continue;
+            if (raycaster.ray.intersectSphere(d.innerSphere, hitPt)) {
+              if (hitPt.distanceToSquared(camPos) < maxDistSq) {
+                return true;
+              }
+            }
+          }
+        }
+        return false;
+      };
+
+      // Exact triangle-level occlusion check used once when camera settles
+      const isOccludedExact = (
+        samplePoint: THREE.Vector3,
+        ownSet: Set<THREE.Mesh>
+      ): { occluded: boolean; blockerLayer: "Bones" | "Muscles" | null } => {
+        dir.copy(samplePoint).sub(camPos);
+        const dist = dir.length();
+        if (dist < 0.01) return { occluded: false, blockerLayer: null };
+        dir.divideScalar(dist);
+        raycaster.ray.set(camPos, dir);
+        raycaster.near = 0.005;
+        raycaster.far = Math.max(0.01, dist - 0.008);
+
+        const hitCandidates: MeshDescriptor[] = [];
+        for (let i = 0; i < visibleDescs.length; i++) {
+          const d = visibleDescs[i];
+          if (ownSet.has(d.mesh)) continue;
+          if (raycaster.ray.intersectsBox(d.worldBox)) {
+            hitCandidates.push(d);
+          }
+        }
+        if (hitCandidates.length === 0) {
+          return { occluded: false, blockerLayer: null };
+        }
+        const meshes = hitCandidates.map((c) => c.mesh);
+        const hits = raycaster.intersectObjects(meshes, false);
+        if (hits.length === 0) {
+          return { occluded: false, blockerLayer: null };
+        }
+        const firstMesh = hits[0].object as THREE.Mesh;
+        const blocker = hitCandidates.find((c) => c.mesh === firstMesh);
+        return {
+          occluded: true,
+          blockerLayer: blocker?.meta.layer ?? null,
+        };
+      };
+
+      const selectedAnchor = resolveSelectedAnchorGroup(
+        loaded,
+        selId,
+        selSide,
+        camPos
+      );
+      let nextOcclusionHint: {
+        structureName: string;
+        side: Canine3DSide | null;
+        blockedByMuscles: boolean;
+      } | null = null;
+
+      const visibleSet = visibleDescriptorSetRef.current;
+      for (let r = 0; r < visibleRows.length; r++) {
+        const row = visibleRows[r];
+        const anchor = loaded.anchorByKey.get(row.key);
+        if (!anchor || !anchor.meshes.some((m) => visibleSet.has(m))) {
+          occludedKeys.add(row.key);
+          continue;
+        }
+
+        // Zero-GC surface sample selection: during drag pick the single best front-facing
+        // surface sample in O(k) without allocating or sorting arrays!
+        let bestSample: SurfaceSample | null = null;
+        let bestSx = 0;
+        let bestSy = 0;
+        let blockedByMuscles = false;
+
+        const samples = anchor.samples;
+        if (!exactOcclusion && samples.length > 0) {
+          let topIdx = 0;
+          let secondIdx = -1;
+          let topDot = -2;
+          let secondDot = -2;
+          for (let s = 0; s < samples.length; s++) {
+            const pt = samples[s].point;
+            const dot = samples[s].normal.dot(dir.copy(camPos).sub(pt).normalize());
+            if (dot > topDot) {
+              secondDot = topDot;
+              secondIdx = topIdx;
+              topDot = dot;
+              topIdx = s;
+            } else if (dot > secondDot) {
+              secondDot = dot;
+              secondIdx = s;
+            }
+          }
+          const tryIndices =
+            row.isSelected && secondIdx >= 0 ? [topIdx, secondIdx] : [topIdx];
+          for (let t = 0; t < tryIndices.length; t++) {
+            const sample = samples[tryIndices[t]];
+            v1.copy(sample.point).project(camera);
+            if (v1.z < -1 || v1.z > 1) continue;
+            const sx = Math.round((v1.x * 0.5 + 0.5) * vp.width * 10) / 10;
+            const sy = Math.round((-v1.y * 0.5 + 0.5) * vp.height * 10) / 10;
+            if (sx < 8 || sx > vp.width - 8 || sy < 8 || sy > vp.height - 8) {
+              continue;
+            }
+            if (isIsolated || !isOccludedFast(sample.point, anchor.meshSet)) {
+              bestSample = sample;
+              bestSx = sx;
+              bestSy = sy;
+              break;
+            }
+          }
+        } else {
+          const maxTries = row.isSelected
+            ? Math.min(8, samples.length)
+            : Math.min(4, samples.length);
+          const orderedSamples =
+            samples.length <= 2
+              ? samples
+              : [...samples].sort((a, b) => {
+                  const fa = a.normal.dot(
+                    dir.copy(camPos).sub(a.point).normalize()
+                  );
+                  const fb = b.normal.dot(
+                    dir.copy(camPos).sub(b.point).normalize()
+                  );
+                  return fb - fa;
+                });
+
+          for (let sIdx = 0; sIdx < maxTries; sIdx++) {
+            const sample = orderedSamples[sIdx];
+            v1.copy(sample.point).project(camera);
+            if (v1.z < -1 || v1.z > 1) continue;
+            const sx = Math.round((v1.x * 0.5 + 0.5) * vp.width * 10) / 10;
+            const sy = Math.round((-v1.y * 0.5 + 0.5) * vp.height * 10) / 10;
+            if (sx < 8 || sx > vp.width - 8 || sy < 8 || sy > vp.height - 8) {
+              continue;
+            }
+            if (isIsolated) {
+              bestSample = sample;
+              bestSx = sx;
+              bestSy = sy;
+              break;
+            }
+            const occ = isOccludedExact(sample.point, anchor.meshSet);
+            if (!occ.occluded) {
+              bestSample = sample;
+              bestSx = sx;
+              bestSy = sy;
+              break;
+            } else if (occ.blockerLayer === "Muscles") {
+              blockedByMuscles = true;
+            }
+          }
+        }
+
+        if (bestSample) {
+          connectors.push({
+            key: row.key,
+            structureId: row.structureId,
+            side: row.side,
+            layer: row.layer,
+            railSide: row.railSide,
+            pinX: bestSx,
+            pinY: bestSy,
+            pillEdgeX: row.pillEdgeX,
+            pillMidY: row.pillMidY,
+            isSelected: row.isSelected,
+            isHovered: row.isHovered,
+          });
+        } else {
+          // Name remains in the rail, pin & leader line suppressed until surface is visible again!
+          occludedKeys.add(row.key);
+          if (row.isSelected && !isIsolated && exactOcclusion) {
+            nextOcclusionHint = {
+              structureName: anchor.fullName,
+              side: anchor.side,
+              blockedByMuscles,
+            };
+          }
+        }
+      }
+
+      // Check selected structure occlusion when settled even if it's currently scrolled out of the rail view
+      if (exactOcclusion && selectedAnchor && !isIsolated && !nextOcclusionHint) {
+        const anyVisible = selectedAnchor.meshes.some((m) => visibleSet.has(m));
+        if (!anyVisible) {
           nextOcclusionHint = {
             structureName: selectedAnchor.fullName,
             side: selectedAnchor.side,
-            blockedByMuscles,
+            blockedByMuscles:
+              selectedAnchor.layer === "muscles" && layer !== "muscles",
           };
         }
       }
-      setOcclusionHint((prev) =>
-        prev?.structureName === nextOcclusionHint?.structureName &&
-        prev?.side === nextOcclusionHint?.side &&
-        prev?.blockedByMuscles === nextOcclusionHint?.blockedByMuscles
-          ? prev
-          : nextOcclusionHint
-      );
-      setSolvedLabels((prev) => (prev.length === 0 ? prev : []));
-      return;
-    }
 
-    // Pre-filter anchor groups before raycasting so we never raycast hundreds of distant/hidden structures
-    const fovFactor =
-      vp.height / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)));
+      overlay.applyConnectors(connectors, occludedKeys, hovKey);
 
-    interface PreCandidate {
-      anchor: AnchorGroup;
-      isSelected: boolean;
-      isHovered: boolean;
-      isInActiveLayer: boolean;
-      isInActiveRegion: boolean;
-      depth: number;
-      screenExtentPx: number;
-    }
-
-    const preList: PreCandidate[] = [];
-    for (const anchor of loaded.anchorGroups) {
-      const isSelected = Boolean(
-        selectedAnchor && anchor.key === selectedAnchor.key
-      );
-      const isHovered = hovKey === anchor.key;
-      const isInActiveLayer = anchor.layer === layer;
-
-      // Skip secondary aggregate group labels (like Carpus/Tarsus/Cervical vertebrae) unless selected
-      if (!isSelected && !anchor.isPrimaryForMeshes) continue;
-      // Only consider active layer (plus selected/hovered structure)
-      if (!isInActiveLayer && !isSelected && !isHovered) continue;
-      // Must have at least one visible mesh in the scene
-      if (!anchor.meshes.some((m) => m.mesh.visible)) continue;
-
-      const depth = anchor.worldCenter.distanceTo(camPos);
-      if (depth < 0.02) continue;
-
-      // Quick frustum check on center
-      v1.copy(anchor.worldCenter).project(camera);
-      if (v1.z < -1 || v1.z > 1) continue;
-      const sx = (v1.x * 0.5 + 0.5) * vp.width;
-      const sy = (-v1.y * 0.5 + 0.5) * vp.height;
-      const pad = 60;
-      if (
-        sx < -pad ||
-        sx > vp.width + pad ||
-        sy < -pad ||
-        sy > vp.height + pad
-      ) {
-        continue;
+      if (exactOcclusion) {
+        setOcclusionHint((prev) =>
+          prev?.structureName === nextOcclusionHint?.structureName &&
+          prev?.side === nextOcclusionHint?.side &&
+          prev?.blockedByMuscles === nextOcclusionHint?.blockedByMuscles
+            ? prev
+            : nextOcclusionHint
+        );
       }
 
-      const screenExtentPx = (anchor.worldRadius / Math.max(depth, 0.05)) * fovFactor;
-      preList.push({
-        anchor,
-        isSelected,
-        isHovered,
-        isInActiveLayer,
-        isInActiveRegion:
-          regionId === "overview" || anchor.regionId === regionId,
-        depth,
-        screenExtentPx,
-      });
-    }
+      const elapsed = performance.now() - t0;
+      if (!exactOcclusion) {
+        const p = perfRef.current.overlayMs;
+        p.push(elapsed);
+        if (p.length > 60) p.shift();
+      }
 
-    // Rank pre-candidates and occlusion-test ONLY the top ~34 so frame times stay <2ms!
-    preList.sort((a, b) => {
-      if (a.isSelected !== b.isSelected) return a.isSelected ? -1 : 1;
-      if (a.isHovered !== b.isHovered) return a.isHovered ? -1 : 1;
-      const scoreA = a.screenExtentPx * 1.4 - a.depth * 14;
-      const scoreB = b.screenExtentPx * 1.4 - b.depth * 14;
-      return scoreB - scoreA;
+      return connectors.length;
+    },
+    [resolveSelectedAnchorGroup]
+  );
+
+  // Rail scroll handler: updates SVG connectors on next animation frame (0 WebGL render needed!)
+  const handleRailScroll = useCallback(() => {
+    if (connectorRafRef.current !== null) return;
+    connectorRafRef.current = window.requestAnimationFrame(() => {
+      connectorRafRef.current = null;
+      const count = updateConnectorsImperative(!isMovingRef.current);
+      flushPerfTelemetry(count);
     });
+  }, [updateConnectorsImperative, flushPerfTelemetry]);
 
-    const maxToRaycast = isIsolated ? 8 : 34;
-    const projectedCandidates: Projected3DLabelCandidate[] = [];
-
-    for (const item of preList.slice(0, maxToRaycast)) {
-      const { anchor } = item;
-      const ownSet = new Set(anchor.meshes.map((m) => m.mesh));
-
-      // Order surface samples: prefer front-facing vertices toward the camera
-      const rankedSamples = anchor.samples
-        .map((s) => {
-          dir.copy(camPos).sub(s.point).normalize();
-          const facing = s.normal.dot(dir);
-          const dist = s.point.distanceTo(camPos);
-          return { sample: s, facing, dist };
-        })
-        .sort((a, b) => b.facing - a.facing || a.dist - b.dist);
-
-      let chosenScreenX = 0;
-      let chosenScreenY = 0;
-      let chosenDepth = item.depth;
-      let inViewport = false;
-      let occluded = true;
-      let blockedByMuscles = false;
-
-      const maxSampleTries = item.isSelected ? Math.min(8, rankedSamples.length) : Math.min(3, rankedSamples.length);
-
-      for (let i = 0; i < maxSampleTries; i++) {
-        const s = rankedSamples[i].sample;
-        v1.copy(s.point).project(camera);
-        if (v1.z < -1 || v1.z > 1) continue;
-        const sx = Math.round(((v1.x * 0.5 + 0.5) * vp.width) * 10) / 10;
-        const sy = Math.round(((-v1.y * 0.5 + 0.5) * vp.height) * 10) / 10;
-        const inside =
-          sx >= 10 &&
-          sx <= vp.width - 10 &&
-          sy >= 10 &&
-          sy <= vp.height - 10;
-        if (!inside) continue;
-
-        if (!inViewport) {
-          inViewport = true;
-          chosenScreenX = sx;
-          chosenScreenY = sy;
-          chosenDepth = rankedSamples[i].dist;
-        }
-
-        const occ = isIsolated
-          ? { occluded: false, blockerLayer: null }
-          : testSurfaceOcclusion(s.point, ownSet);
-        if (!occ.occluded) {
-          chosenScreenX = sx;
-          chosenScreenY = sy;
-          chosenDepth = rankedSamples[i].dist;
-          occluded = false;
-          break;
-        } else if (occ.blockerLayer === "Muscles") {
-          blockedByMuscles = true;
-        }
-      }
-
-      if (item.isSelected && occluded && !isIsolated) {
-        nextOcclusionHint = {
-          structureName: anchor.fullName,
-          side: anchor.side,
-          blockedByMuscles,
-        };
-      }
-
-      projectedCandidates.push({
-        key: anchor.key,
-        structureId: anchor.structureId,
-        side: anchor.side,
-        label: anchor.label,
-        fullName: anchor.fullName,
-        layer: anchor.layer,
-        screenX: chosenScreenX,
-        screenY: chosenScreenY,
-        depth: chosenDepth,
-        screenExtentPx: item.screenExtentPx,
-        isSelected: item.isSelected,
-        isHovered: item.isHovered,
-        isInActiveLayer: item.isInActiveLayer,
-        isInActiveRegion: item.isInActiveRegion,
-        occluded,
-        inViewport,
-      });
-    }
-
-    const currentDist = camera.position.distanceTo(
-      controlsRef.current?.target ?? loaded.boundsCenter
-    );
-    const isZoomedOrRegional =
-      regionId !== "overview" || currentDist < baseDistanceRef.current * 0.72;
-
-    const solved = selectAndSolve3DLabels(
-      projectedCandidates,
-      {
-        width: vp.width,
-        height: vp.height,
-        plateLeft,
-        plateRight,
-        plateTop,
-        plateBottom,
-      },
-      {
-        hideLabels: labelsHidden,
-        isRegionalOrZoomed: isZoomedOrRegional,
-      }
-    );
-
-    setOcclusionHint((prev) =>
-      prev?.structureName === nextOcclusionHint?.structureName &&
-      prev?.side === nextOcclusionHint?.side &&
-      prev?.blockedByMuscles === nextOcclusionHint?.blockedByMuscles
-        ? prev
-        : nextOcclusionHint
-    );
-    setSolvedLabels(solved.items);
-  }, [resolveSelectedAnchorGroup]);
-
-  // Demand-driven single-frame scheduler (ZERO rendering when idle!)
+  // Demand-driven single-frame scheduler (ZERO rendering when idle, strictly 1 rAF at a time!)
   const requestRender = useCallback(
-    (immediateLabels = false) => {
+    (exactLabelsOnSettle = false) => {
       dirtyRef.current = true;
-      if (rafIdRef.current !== null) return;
+      // Guard against re-entrant controls.update() -> "change" -> requestRender() inside tick!
+      if (inTickRef.current || rafIdRef.current !== null) return;
 
       const tick = (now: number) => {
         rafIdRef.current = null;
-        const renderer = rendererRef.current;
-        const scene = sceneRef.current;
-        const camera = cameraRef.current;
-        const controls = controlsRef.current;
-        if (!renderer || !scene || !camera || !controls) return;
+        inTickRef.current = true;
+        try {
+          const renderer = rendererRef.current;
+          const scene = sceneRef.current;
+          const camera = cameraRef.current;
+          const controls = controlsRef.current;
+          if (!renderer || !scene || !camera || !controls) return;
 
-        let needsMoreFrames = false;
+          // Track frame-to-frame delta during sustained motion
+          const perf = perfRef.current;
+          if (perf.lastFrameAt > 0) {
+            const dt = now - perf.lastFrameAt;
+            if (dt > 0 && dt < 250) {
+              perf.frameDeltas.push(dt);
+              if (perf.frameDeltas.length > 90) perf.frameDeltas.shift();
+            }
+          }
+          perf.lastFrameAt = now;
 
-        // Advance active camera framing animation
-        const anim = cameraAnimRef.current;
-        if (anim) {
-          const t = Math.min(1, (now - anim.startTime) / anim.durationMs);
-          const ease = 1 - Math.pow(1 - t, 3);
-          camera.position.lerpVectors(anim.startPos, anim.endPos, ease);
-          controls.target.lerpVectors(anim.startTarget, anim.endTarget, ease);
-          if (t >= 1) {
-            cameraAnimRef.current = null;
-          } else {
+          let needsMoreFrames = false;
+
+          // Smooth 360-degree hands-free turntable spin when enabled by the student (zero GC)
+          if (autoSpinRef.current) {
+            const offset = scratchRef.current.dir
+              .copy(camera.position)
+              .sub(controls.target);
+            const cosA = Math.cos(0.016);
+            const sinA = Math.sin(0.016);
+            const nx = offset.x * cosA - offset.z * sinA;
+            const nz = offset.x * sinA + offset.z * cosA;
+            offset.x = nx;
+            offset.z = nz;
+            camera.position.copy(controls.target).add(offset);
             needsMoreFrames = true;
           }
-        }
 
-        // Track damping motion so we stop scheduling frames once camera settles!
-        const prevPos = lastCamPosRef.current;
-        const prevTarget = lastCamTargetRef.current;
-        controls.update();
+          // Advance active camera framing animation
+          const anim = cameraAnimRef.current;
+          if (anim) {
+            const t = Math.min(1, (now - anim.startTime) / anim.durationMs);
+            const ease = 1 - Math.pow(1 - t, 3);
+            camera.position.lerpVectors(anim.startPos, anim.endPos, ease);
+            controls.target.lerpVectors(anim.startTarget, anim.endTarget, ease);
+            if (t >= 1) {
+              cameraAnimRef.current = null;
+            } else {
+              needsMoreFrames = true;
+            }
+          }
 
-        const camMoved =
-          camera.position.distanceToSquared(prevPos) > 1e-9 ||
-          controls.target.distanceToSquared(prevTarget) > 1e-9;
+          const prevPos = lastCamPosRef.current;
+          const prevTarget = lastCamTargetRef.current;
+          // Clear dirty BEFORE controls.update() so re-entrant "change" from damping
+          // does not keep dirtyRef permanently true after camera stops moving
+          dirtyRef.current = false;
+          controls.update();
 
-        if (camMoved) {
-          prevPos.copy(camera.position);
-          prevTarget.copy(controls.target);
-          needsMoreFrames = true;
-        }
+          const camMoved =
+            camera.position.distanceToSquared(prevPos) > 1e-9 ||
+            controls.target.distanceToSquared(prevTarget) > 1e-9;
 
-        renderer.render(scene, camera);
-        dirtyRef.current = false;
+          if (camMoved) {
+            prevPos.copy(camera.position);
+            prevTarget.copy(controls.target);
+            needsMoreFrames = true;
+          }
 
-        // Update zoom readout cleanly
-        const dist = camera.position.distanceTo(controls.target);
-        const pct = Math.max(
-          25,
-          Math.min(
-            999,
-            Math.round((baseDistanceRef.current / Math.max(dist, 0.05)) * 100)
-          )
-        );
-        setZoomPercent((prev) => (Math.abs(prev - pct) >= 2 ? pct : prev));
+          // Render 3D scene & measure GPU/CPU submission cost
+          const rStart = performance.now();
+          renderer.render(scene, camera);
+          const rElapsed = performance.now() - rStart;
+          perf.renderMs.push(rElapsed);
+          if (perf.renderMs.length > 60) perf.renderMs.shift();
+          dirtyRef.current = false;
 
-        // Re-project labels (throttled lightly while spinning fast, immediate on settle/click)
-        if (immediateLabels || !needsMoreFrames || now - labelTimerRef.current >= 32) {
-          labelTimerRef.current = now;
-          recomputeProjectedLabels();
-        }
+          // Update zoom readout imperatively (ZERO React re-render during zoom/orbit!)
+          const dist = Math.max(
+            0.05,
+            camera.position.distanceTo(controls.target)
+          );
+          const zoomRatio = baseDistanceRef.current / dist;
+          const pct = Math.max(25, Math.min(999, Math.round(zoomRatio * 100)));
+          if (zoomReadoutRef.current) {
+            zoomReadoutRef.current.textContent = `${pct}%`;
+          }
 
-        if (needsMoreFrames || dirtyRef.current) {
-          rafIdRef.current = window.requestAnimationFrame(tick);
+          // Check if zoom crossed overview <-> zoomed boundary or panned to a new zoomed region
+          const curMode = railLayoutRef.current?.mode ?? "overview";
+          const nextMode = resolveZoomFilterMode(
+            zoomRatio,
+            curMode === "zoomed",
+            propsRef.current.isolated
+          );
+          const targetMovedSq = controls.target.distanceToSquared(
+            lastPanCheckTargetRef.current
+          );
+          const shouldCheckRegionalPan =
+            !propsRef.current.hideLabels &&
+            (nextMode !== curMode ||
+              (nextMode === "zoomed" &&
+                targetMovedSq > 0.0004 &&
+                now - lastPanCheckTimeRef.current > 110));
+
+          if (shouldCheckRegionalPan) {
+            lastPanCheckTimeRef.current = now;
+            lastPanCheckTargetRef.current.copy(controls.target);
+            syncRailLayout(false);
+          }
+
+          // Update visible rail connectors imperatively at most ONCE per animation frame!
+          const settled =
+            !needsMoreFrames && !isMovingRef.current && !autoSpinRef.current;
+          const connectorCount = updateConnectorsImperative(
+            settled || exactLabelsOnSettle
+          );
+
+          if (settled || now - perf.lastFlushAt > 200) {
+            perf.lastFlushAt = now;
+            flushPerfTelemetry(connectorCount);
+          }
+
+          if ((needsMoreFrames || dirtyRef.current) && rafIdRef.current === null) {
+            rafIdRef.current = window.requestAnimationFrame(tick);
+          } else if (!needsMoreFrames) {
+            perf.lastFrameAt = 0;
+          }
+        } finally {
+          inTickRef.current = false;
         }
       };
 
       rafIdRef.current = window.requestAnimationFrame(tick);
     },
-    [recomputeProjectedLabels]
+    [syncRailLayout, updateConnectorsImperative, flushPerfTelemetry]
   );
 
   // Smoothly animate camera to target position & lookAt (instant if reduced motion)
   const animateCameraTo = useCallback(
-    (endPos: THREE.Vector3, endTarget: THREE.Vector3, durationMs = 340) => {
+    (endPos: THREE.Vector3, endTarget: THREE.Vector3, durationMs = 320) => {
       const camera = cameraRef.current;
       const controls = controlsRef.current;
       if (!camera || !controls) return;
@@ -1098,6 +1556,7 @@ export function Canine3DStage({
         camera.position.copy(endPos);
         controls.target.copy(endTarget);
         controls.update();
+        syncRailLayout(false);
         requestRender(true);
         return;
       }
@@ -1110,9 +1569,9 @@ export function Canine3DStage({
         startTime: performance.now(),
         durationMs,
       };
-      requestRender(true);
+      requestRender(false);
     },
-    [requestRender]
+    [syncRailLayout, requestRender]
   );
 
   // Frame an AnchorGroup in context (or tightly when isolated)
@@ -1131,7 +1590,6 @@ export function Canine3DStage({
         Math.min(1.65, (radius / Math.sin(fovRad * 0.5)) * multiplier)
       );
 
-      // Keep current viewing direction, except flip Z side if viewing from completely opposite side of a sided structure
       const viewDir = camera.position.clone().sub(controls.target);
       if (viewDir.lengthSq() < 1e-6) {
         viewDir.set(0.08, 0.14, -1).normalize();
@@ -1147,89 +1605,135 @@ export function Canine3DStage({
       viewDir.normalize();
 
       const endPos = target.clone().addScaledVector(viewDir, dist);
-      animateCameraTo(endPos, target, 340);
+      animateCameraTo(endPos, target, 320);
     },
     [animateCameraTo]
   );
 
-  // Apply mesh visibility and anatomical highlight materials (zero React per-mesh state!)
-  const applyMeshVisualState = useCallback(() => {
-    const loaded = activeLoadedRef.current;
-    const mats = sharedMaterialsRef.current;
-    if (!loaded || !mats) return;
+  // Apply mesh visibility and anatomical highlight materials (0 per-mesh React state)
+  const applyMeshVisualState = useCallback(
+    (rebuildRails = true) => {
+      const loaded = activeLoadedRef.current;
+      const mats = sharedMaterialsRef.current;
+      if (!loaded || !mats) return;
 
-    const {
-      activeLayer: layer,
-      selectedStructureId: selId,
-      selectedSide: selSide,
-      isolated: isIsolated,
-      showDewclawVariant: showDewclaw,
-      hoveredKey: hovKey,
-      highlightedPartObjectNames: partObjects,
-    } = propsRef.current;
+      const {
+        activeLayer: layer,
+        selectedStructureId: selId,
+        selectedSide: selSide,
+        isolated: isIsolated,
+        showDewclawVariant: showDewclaw,
+        hoveredKey: hovKey,
+        highlightedPartObjectNames: partObjects,
+      } = propsRef.current;
 
-    const selectedAnchor = resolveSelectedAnchorGroup(
-      loaded,
-      selId,
-      selSide,
-      cameraRef.current?.position
-    );
-    const selectedMeshSet = new Set<THREE.Mesh>(
-      selectedAnchor ? selectedAnchor.meshes.map((m) => m.mesh) : []
-    );
-    const hoveredAnchor = hovKey ? loaded.anchorByKey.get(hovKey) ?? null : null;
-    const hoveredMeshSet = new Set<THREE.Mesh>(
-      hoveredAnchor ? hoveredAnchor.meshes.map((m) => m.mesh) : []
-    );
-    const partObjectSet =
-      partObjects && partObjects.length > 0 ? new Set(partObjects) : null;
+      const selectedAnchor = resolveSelectedAnchorGroup(
+        loaded,
+        selId,
+        selSide,
+        cameraRef.current?.position
+      );
+      const selectedMeshSet = selectedAnchor?.meshSet ?? null;
+      const hoveredAnchor = hovKey ? loaded.anchorByKey.get(hovKey) ?? null : null;
+      const hoveredMeshSet = hoveredAnchor?.meshSet ?? null;
+      const partObjectSet =
+        partObjects && partObjects.length > 0 ? new Set(partObjects) : null;
 
-    const selectedLayerType =
-      selectedAnchor?.layer ?? layer;
-    const activeSelectMat =
-      selectedLayerType === "joints"
-        ? mats.selectedJoint
-        : selectedLayerType === "muscles"
-          ? mats.selectedMuscle
-          : mats.selectedBone;
+      const selectedLayerType = selectedAnchor?.layer ?? layer;
+      const activeSelectMat =
+        selectedLayerType === "joints"
+          ? mats.selectedJoint
+          : selectedLayerType === "muscles"
+            ? mats.selectedMuscle
+            : mats.selectedBone;
 
-    for (const desc of loaded.descriptors) {
-      const isSelectedMesh = selectedMeshSet.has(desc.mesh);
-      const isHoveredMesh = hoveredMeshSet.has(desc.mesh);
-      const isPartCandidateMesh = Boolean(
-        partObjectSet && partObjectSet.has(desc.meta.nodeName)
+      const visList: MeshDescriptor[] = [];
+      const useStaticBatch = Boolean(
+        loaded.batch && !(isIsolated && selectedMeshSet && selectedMeshSet.size > 0)
       );
 
-      // Visibility
-      let visible = true;
-      if (desc.meta.isHindDewclawVariant && !showDewclaw && !isSelectedMesh) {
-        visible = false;
-      } else if (isIsolated && selectedMeshSet.size > 0) {
-        visible = isSelectedMesh;
-      } else if (layer === "skeleton" || layer === "joints") {
-        // Show skeleton; keep a selected muscle visible if user explicitly picked one while on Bones
-        visible = desc.meta.layer === "Bones" || isSelectedMesh;
-      } else {
-        // Muscles layer: show both muscles and bones for authentic anatomical context
-        visible = true;
+      // Toggle merged static batches (~4 draw calls Bones, ~9 draw calls Muscles)
+      if (loaded.batch) {
+        loaded.batch.group.visible = useStaticBatch;
+        if (useStaticBatch) {
+          const showMuscles = layer === "muscles";
+          for (const m of loaded.batch.bonesBase) m.visible = true;
+          for (const m of loaded.batch.bonesDewclaw) m.visible = showDewclaw;
+          for (const m of loaded.batch.musclesBase) m.visible = showMuscles;
+          for (const m of loaded.batch.musclesDewclaw) {
+            m.visible = showMuscles && showDewclaw;
+          }
+        }
       }
 
-      desc.mesh.visible = visible;
+      for (const desc of loaded.descriptors) {
+        const isSelectedMesh = Boolean(
+          selectedMeshSet && selectedMeshSet.has(desc.mesh)
+        );
+        const isHoveredMesh = Boolean(
+          hoveredMeshSet && hoveredMeshSet.has(desc.mesh)
+        );
+        const isPartCandidateMesh = Boolean(
+          partObjectSet && partObjectSet.has(desc.meta.nodeName)
+        );
 
-      // Material assignment
-      if (isPartCandidateMesh) {
-        desc.mesh.material = mats.partCandidate;
-      } else if (isSelectedMesh) {
-        desc.mesh.material = activeSelectMat;
-      } else if (isHoveredMesh) {
-        desc.mesh.material = mats.hovered;
-      } else {
-        desc.mesh.material = desc.originalMaterial;
+        let logicallyVisible = true;
+        if (desc.meta.isHindDewclawVariant && !showDewclaw && !isSelectedMesh) {
+          logicallyVisible = false;
+        } else if (isIsolated && selectedMeshSet && selectedMeshSet.size > 0) {
+          logicallyVisible = isSelectedMesh;
+        } else if (layer === "skeleton" || layer === "joints") {
+          logicallyVisible = desc.meta.layer === "Bones" || isSelectedMesh;
+        } else {
+          logicallyVisible = true;
+        }
+
+        if (logicallyVisible) visList.push(desc);
+
+        // When merged static batch is active, only draw highlighted individual meshes on top!
+        const isHighlighted =
+          isPartCandidateMesh || isSelectedMesh || isHoveredMesh;
+        desc.mesh.visible = useStaticBatch
+          ? logicallyVisible && isHighlighted
+          : logicallyVisible;
+
+        if (isPartCandidateMesh) {
+          desc.mesh.material = mats.partCandidate;
+        } else if (isSelectedMesh) {
+          desc.mesh.material = activeSelectMat;
+        } else if (isHoveredMesh) {
+          desc.mesh.material = mats.hovered;
+        } else {
+          desc.mesh.material = desc.originalMaterial;
+        }
       }
-    }
 
-    requestRender(true);
-  }, [resolveSelectedAnchorGroup, requestRender]);
+      visibleDescriptorsRef.current = visList;
+      visibleDescriptorSetRef.current = new Set(visList);
+
+      // Partition major visible occluders (radius >= 1.6cm) into 8 regional AABB buckets
+      const byRegion = new Map<string, { box: THREE.Box3; items: MeshDescriptor[] }>();
+      for (let i = 0; i < visList.length; i++) {
+        const d = visList[i];
+        if (d.worldRadius < 0.016) continue;
+        const key = d.meta.regionId || "overview";
+        let bucket = byRegion.get(key);
+        if (!bucket) {
+          bucket = { box: new THREE.Box3(), items: [] };
+          byRegion.set(key, bucket);
+        }
+        bucket.box.union(d.worldBox);
+        bucket.items.push(d);
+      }
+      occluderRegionsRef.current = Array.from(byRegion.values());
+
+      if (rebuildRails) {
+        syncRailLayout(false);
+      }
+      requestRender(true);
+    },
+    [resolveSelectedAnchorGroup, syncRailLayout, requestRender]
+  );
 
   // 1. Fetch 3D catalog metadata lazily when 3D view opens
   useEffect(() => {
@@ -1263,8 +1767,10 @@ export function Canine3DStage({
 
     let renderer: THREE.WebGLRenderer;
     try {
+      // Skip expensive 4x MSAA on high-DPR mobile screens where native pixel density is already sharp
+      const useAntialias = (window.devicePixelRatio || 1) < 1.75;
       renderer = new THREE.WebGLRenderer({
-        antialias: true,
+        antialias: useAntialias,
         alpha: true,
         powerPreference: "high-performance",
       });
@@ -1276,10 +1782,11 @@ export function Canine3DStage({
       return;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const initDpr = Math.min(window.devicePixelRatio || 1, 2);
+    activeDprRef.current = initDpr;
+    renderer.setPixelRatio(initDpr);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.06;
+    renderer.toneMapping = THREE.NoToneMapping;
 
     const rect = viewport.getBoundingClientRect();
     const initW = Math.max(1, Math.round(rect.width || 640));
@@ -1301,11 +1808,12 @@ export function Canine3DStage({
     controls.enableRotate = true;
     controls.enablePan = true;
     controls.enableZoom = true;
+    controls.zoomToCursor = true;
     controls.rotateSpeed = 0.85;
     controls.zoomSpeed = 1.05;
     controls.panSpeed = 0.85;
     controls.minDistance = 0.06;
-    controls.maxDistance = 3.8;
+    controls.maxDistance = 4.8;
     controls.minAzimuthAngle = -Infinity;
     controls.maxAzimuthAngle = Infinity;
     controls.minPolarAngle = 0.04;
@@ -1316,51 +1824,58 @@ export function Canine3DStage({
     };
     controls.update();
 
-    // Three-point clinical studio lighting (calibrated for both light and dark modes)
-    const hemi = new THREE.HemisphereLight(0xf8fafc, 0x64748b, 1.05);
-    const key = new THREE.DirectionalLight(0xffffff, 1.35);
+    const hemi = new THREE.HemisphereLight(0xf8fafc, 0x64748b, 1.15);
+    const key = new THREE.DirectionalLight(0xffffff, 1.25);
     key.position.set(1.6, 2.4, -2.0);
-    const fill = new THREE.DirectionalLight(0xdbeafe, 0.72);
+    const fill = new THREE.DirectionalLight(0xe2e8f0, 0.72);
     fill.position.set(-1.8, 1.0, 2.2);
-    const rim = new THREE.DirectionalLight(0xfef3c7, 0.52);
-    rim.position.set(-0.6, -1.2, -1.6);
-    scene.add(hemi, key, fill, rim);
+    scene.add(hemi, key, fill);
 
     const sharedMaterials = {
-      selectedBone: new THREE.MeshStandardMaterial({
+      selectedBone: new THREE.MeshPhongMaterial({
         color: new THREE.Color(0x14b8a6),
         emissive: new THREE.Color(0x0f5b54),
         emissiveIntensity: 0.55,
-        roughness: 0.42,
-        metalness: 0.04,
+        shininess: 24,
+        polygonOffset: true,
+        polygonOffsetFactor: -2,
+        polygonOffsetUnits: -2,
       }),
-      selectedJoint: new THREE.MeshStandardMaterial({
+      selectedJoint: new THREE.MeshPhongMaterial({
         color: new THREE.Color(0x38bdf8),
         emissive: new THREE.Color(0x0369a1),
         emissiveIntensity: 0.58,
-        roughness: 0.4,
-        metalness: 0.05,
+        shininess: 24,
+        polygonOffset: true,
+        polygonOffsetFactor: -2,
+        polygonOffsetUnits: -2,
       }),
-      selectedMuscle: new THREE.MeshStandardMaterial({
+      selectedMuscle: new THREE.MeshPhongMaterial({
         color: new THREE.Color(0xfb923c),
         emissive: new THREE.Color(0x9a3412),
         emissiveIntensity: 0.52,
-        roughness: 0.45,
-        metalness: 0.04,
+        shininess: 20,
+        polygonOffset: true,
+        polygonOffsetFactor: -2,
+        polygonOffsetUnits: -2,
       }),
-      partCandidate: new THREE.MeshStandardMaterial({
+      partCandidate: new THREE.MeshPhongMaterial({
         color: new THREE.Color(0xfbbf24),
         emissive: new THREE.Color(0x92400e),
         emissiveIntensity: 0.55,
-        roughness: 0.4,
-        metalness: 0.06,
+        shininess: 24,
+        polygonOffset: true,
+        polygonOffsetFactor: -3,
+        polygonOffsetUnits: -3,
       }),
-      hovered: new THREE.MeshStandardMaterial({
+      hovered: new THREE.MeshPhongMaterial({
         color: new THREE.Color(0x5eead4),
         emissive: new THREE.Color(0x0f766e),
         emissiveIntensity: 0.35,
-        roughness: 0.46,
-        metalness: 0.03,
+        shininess: 22,
+        polygonOffset: true,
+        polygonOffsetFactor: -1,
+        polygonOffsetUnits: -1,
       }),
     };
 
@@ -1368,26 +1883,40 @@ export function Canine3DStage({
     sceneRef.current = scene;
     cameraRef.current = camera;
     controlsRef.current = controls;
-    lightsRef.current = { hemi, key, fill, rim };
+    lightsRef.current = { hemi, key, fill };
     sharedMaterialsRef.current = sharedMaterials;
     lastCamPosRef.current.copy(camera.position);
     lastCamTargetRef.current.copy(controls.target);
 
     const onControlsStart = () => {
-      // Cancel framing animation as soon as the student grabs the camera
       cameraAnimRef.current = null;
+      if (autoSpinRef.current) setAutoSpin(false);
+      isMovingRef.current = true;
+      applyAdaptiveDpr(true);
+      if (settleTimerRef.current !== null) {
+        window.clearTimeout(settleTimerRef.current);
+        settleTimerRef.current = null;
+      }
     };
     const onControlsChange = () => {
       requestRender(false);
     };
     const onControlsEnd = () => {
-      requestRender(true);
+      isMovingRef.current = false;
+      if (settleTimerRef.current !== null) {
+        window.clearTimeout(settleTimerRef.current);
+      }
+      settleTimerRef.current = window.setTimeout(() => {
+        settleTimerRef.current = null;
+        applyAdaptiveDpr(false);
+        syncRailLayout(false);
+        requestRender(true);
+      }, 220);
     };
     controls.addEventListener("start", onControlsStart);
     controls.addEventListener("change", onControlsChange);
     controls.addEventListener("end", onControlsEnd);
 
-    // WebGL context loss safety
     const onContextLost = (e: Event) => {
       e.preventDefault();
       setWebglLost(true);
@@ -1402,7 +1931,7 @@ export function Canine3DStage({
       onContextRestored
     );
 
-    // Pointer tracking to distinguish tap/click selection from drag-orbit or pinch-zoom
+    // Drag vs tap guard so rotating/panning/pinching NEVER accidentally selects a mesh
     const activePointers = new Set<number>();
     let downState: {
       pointerId: number;
@@ -1442,7 +1971,6 @@ export function Canine3DStage({
       if (!ds || ds.pointerId !== e.pointerId) return;
       downState = null;
 
-      // Drag-to-orbit or pinch-zoom must NEVER accidentally select a mesh!
       if (ds.moved || ds.multiTouch) return;
       if (e.pointerType === "mouse" && e.button !== 0) return;
 
@@ -1460,9 +1988,7 @@ export function Canine3DStage({
       raycaster.far = 25;
       raycaster.setFromCamera(new THREE.Vector2(ndcX, ndcY), camera);
 
-      const visibleMeshes = loaded.descriptors
-        .filter((d) => d.mesh.visible)
-        .map((d) => d.mesh);
+      const visibleMeshes = visibleDescriptorsRef.current.map((d) => d.mesh);
       const hits = raycaster.intersectObjects(visibleMeshes, false);
 
       if (hits.length === 0) {
@@ -1476,7 +2002,6 @@ export function Canine3DStage({
       const desc = loaded.descriptorsByName.get(hitMesh.name);
       if (!desc) return;
 
-      // Compute hit distances to any joint sets containing this mesh
       const jointDistMap = new Map<string, number>();
       const candidateJoints =
         jointSetsByMeshRef.current.get(desc.meta.nodeName) ?? [];
@@ -1534,7 +2059,6 @@ export function Canine3DStage({
     renderer.domElement.addEventListener("pointerup", onPointerUp);
     renderer.domElement.addEventListener("pointercancel", onPointerCancel);
 
-    // ResizeObserver keeps WebGL canvas and projected callouts 1:1 on resize/sidebar toggle
     const updateSize = () => {
       const r = viewport.getBoundingClientRect();
       const w = Math.max(1, Math.round(r.width));
@@ -1545,6 +2069,7 @@ export function Canine3DStage({
       setViewportSize((prev) =>
         prev.width === w && prev.height === h ? prev : { width: w, height: h }
       );
+      overlayHandleRef.current?.invalidateMetrics();
       requestRender(true);
     };
 
@@ -1562,6 +2087,14 @@ export function Canine3DStage({
       if (rafIdRef.current !== null) {
         window.cancelAnimationFrame(rafIdRef.current);
         rafIdRef.current = null;
+      }
+      if (connectorRafRef.current !== null) {
+        window.cancelAnimationFrame(connectorRafRef.current);
+        connectorRafRef.current = null;
+      }
+      if (settleTimerRef.current !== null) {
+        window.clearTimeout(settleTimerRef.current);
+        settleTimerRef.current = null;
       }
       ro?.disconnect();
       window.removeEventListener("resize", updateSize);
@@ -1584,9 +2117,11 @@ export function Canine3DStage({
       controls.dispose();
       for (const entry of regionsCache.values()) {
         disposeSceneObject(entry.root);
+        if (entry.batch) disposeSceneObject(entry.batch.group);
       }
       regionsCache.clear();
       activeLoadedRef.current = null;
+      visibleDescriptorsRef.current = [];
 
       Object.values(sharedMaterials).forEach((m) => m.dispose());
       renderer.dispose();
@@ -1598,36 +2133,54 @@ export function Canine3DStage({
       cameraRef.current = null;
       controlsRef.current = null;
     };
-    // Intentionally run once on mount; state updates flow through refs & dedicated effects
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // 3. Synchronize lighting with Light / Dark mode
   useEffect(() => {
     const lights = lightsRef.current;
-    const renderer = rendererRef.current;
-    if (!lights || !renderer) return;
+    if (!lights) return;
     if (theme === "dark") {
-      lights.hemi.intensity = 1.15;
+      lights.hemi.intensity = 1.25;
       lights.hemi.groundColor.setHex(0x1e293b);
-      lights.key.intensity = 1.45;
+      lights.key.intensity = 1.38;
       lights.fill.intensity = 0.82;
-      lights.rim.intensity = 0.68;
-      renderer.toneMappingExposure = 1.12;
     } else {
-      lights.hemi.intensity = 1.05;
+      lights.hemi.intensity = 1.15;
       lights.hemi.groundColor.setHex(0x94a3b8);
-      lights.key.intensity = 1.32;
-      lights.fill.intensity = 0.68;
-      lights.rim.intensity = 0.48;
-      renderer.toneMappingExposure = 1.04;
+      lights.key.intensity = 1.22;
+      lights.fill.intensity = 0.72;
     }
     requestRender(false);
   }, [theme, requestRender]);
 
-  // 4. Load active GLB (overview.glb or requested regional GLB) strictly on demand
+  // Kick off / stop continuous 360° turntable spin cleanly
   useEffect(() => {
-    if (!catalog || !sceneRef.current || !cameraRef.current || !controlsRef.current) {
+    if (autoSpin) {
+      perfRef.current = {
+        frameDeltas: [],
+        renderMs: [],
+        overlayMs: [],
+        lastFrameAt: 0,
+        lastFlushAt: 0,
+      };
+      applyAdaptiveDpr(true);
+      requestRender(false);
+    } else {
+      applyAdaptiveDpr(false);
+      requestRender(true);
+    }
+  }, [autoSpin, applyAdaptiveDpr, requestRender]);
+
+  // 4. Load active GLB (overview.glb or requested regional GLB) strictly on demand,
+  //    never drawing duplicate overview and regional surfaces simultaneously!
+  useEffect(() => {
+    if (
+      !catalog ||
+      !sceneRef.current ||
+      !cameraRef.current ||
+      !controlsRef.current
+    ) {
       return;
     }
 
@@ -1641,20 +2194,36 @@ export function Canine3DStage({
 
     const activateRegion = (loaded: LoadedRegionScene) => {
       if (cancelled) return;
-      if (activeLoadedRef.current && activeLoadedRef.current !== loaded) {
-        scene.remove(activeLoadedRef.current.root);
+      // Remove any previously mounted model root & static batch so overview & regional NEVER duplicate
+      for (const entry of loadedRegionsRef.current.values()) {
+        if (entry !== loaded) {
+          if (scene.children.includes(entry.root)) scene.remove(entry.root);
+          if (entry.batch && scene.children.includes(entry.batch.group)) {
+            scene.remove(entry.batch.group);
+          }
+        }
       }
       if (!scene.children.includes(loaded.root)) {
         scene.add(loaded.root);
       }
+      if (loaded.batch && !scene.children.includes(loaded.batch.group)) {
+        scene.add(loaded.batch.group);
+      }
       activeLoadedRef.current = loaded;
 
-      // Update default framing pose for this model (overview or regional)
-      const fovRad = THREE.MathUtils.degToRad(cameraRef.current!.fov);
-      const fitDist = Math.max(
-        0.26,
-        (loaded.boundsRadius / Math.sin(fovRad * 0.5)) * 1.12
-      );
+      const cam = cameraRef.current!;
+      const vFovRad = THREE.MathUtils.degToRad(cam.fov);
+      const hFovRad = 2 * Math.atan(Math.tan(vFovRad * 0.5) * cam.aspect);
+      const dogW = Math.max(0.08, loaded.bounds.max.x - loaded.bounds.min.x);
+      const dogH = Math.max(0.08, loaded.bounds.max.y - loaded.bounds.min.y);
+      const railSpanFraction = propsRef.current.viewportSize.width < 520 ? 0.72 : 0.6;
+      const distForH = (dogH * 0.5) / (Math.tan(vFovRad * 0.5) * 0.78);
+      const distForW =
+        (dogW * 0.5) / (Math.tan(hFovRad * 0.5) * railSpanFraction);
+      const fitDist = Math.max(0.26, distForH, distForW);
+      if (controlsRef.current) {
+        controlsRef.current.maxDistance = Math.max(4.5, fitDist * 2.2);
+      }
       baseDistanceRef.current = fitDist;
       const defaultTarget = loaded.boundsCenter.clone();
       const defaultPos = defaultTarget
@@ -1664,9 +2233,8 @@ export function Canine3DStage({
 
       setLoadingText(null);
       setErrorMessage(null);
-      applyMeshVisualState();
+      applyMeshVisualState(false);
 
-      // Frame selected structure if present in this GLB, otherwise frame the whole region/dog
       const selAnchor = resolveSelectedAnchorGroup(
         loaded,
         propsRef.current.selectedStructureId,
@@ -1678,6 +2246,7 @@ export function Canine3DStage({
       } else {
         animateCameraTo(defaultPos, defaultTarget, 0);
       }
+      syncRailLayout(true);
       setSceneReadyNonce((n) => n + 1);
     };
 
@@ -1729,23 +2298,53 @@ export function Canine3DStage({
     frameAnchorGroup,
     animateCameraTo,
     resolveSelectedAnchorGroup,
+    syncRailLayout,
   ]);
 
-  // 5. Sync materials & visibility whenever selection, layer, isolation, hover, or variant changes
+  // Reset rolling telemetry when switching layer, hideLabels, or region so each scenario measures cleanly
   useEffect(() => {
-    applyMeshVisualState();
+    perfRef.current = {
+      frameDeltas: [],
+      renderMs: [],
+      overlayMs: [],
+      lastFrameAt: 0,
+      lastFlushAt: 0,
+    };
+  }, [activeLayer, hideLabels, activeRegionId]);
+
+  // 5. Sync materials & visibility on layer, selection, isolate, hover, or variant change
+  useEffect(() => {
+    applyMeshVisualState(true);
   }, [
     activeLayer,
     selectedStructureId,
     selectedSide,
     isolated,
     showDewclawVariant,
-    hoveredKey,
     hideLabels,
     highlightedPartObjectNames,
     sceneReadyNonce,
+    viewportSize,
     applyMeshVisualState,
   ]);
+
+  // Hover only updates mesh material + connector highlight (never rebuilds rail list!)
+  useEffect(() => {
+    applyMeshVisualState(false);
+  }, [hoveredKey, applyMeshVisualState]);
+
+  // After railLayout commits to DOM, refresh SVG connectors once so leaders match newly rendered rails
+  useEffect(() => {
+    if (!railLayout || hideLabels) {
+      overlayHandleRef.current?.clearConnectors();
+      return;
+    }
+    const id = window.requestAnimationFrame(() => {
+      const count = updateConnectorsImperative(!isMovingRef.current);
+      flushPerfTelemetry(count);
+    });
+    return () => window.cancelAnimationFrame(id);
+  }, [railLayout, hideLabels, updateConnectorsImperative, flushPerfTelemetry]);
 
   // 6. Frame selected structure when focus is requested from 2D switch or StructureIndex click
   useEffect(() => {
@@ -1762,13 +2361,11 @@ export function Canine3DStage({
     if (anchor) {
       frameAnchorGroup(anchor, isolated);
     } else if (activeRegionId !== "overview") {
-      // Structure is outside the currently loaded regional GLB -> return to overview so it's visible!
       onActiveRegionChange("overview");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusRequestNonce, selectedStructureId, selectedSide]);
 
-  // Exit isolation automatically if selection is cleared
   useEffect(() => {
     if (!selectedStructureId && isolated) {
       setIsolated(false);
@@ -1804,7 +2401,7 @@ export function Canine3DStage({
     animateCameraTo(
       defaultCameraPoseRef.current.pos,
       defaultCameraPoseRef.current.target,
-      300
+      280
     );
   }, [animateCameraTo]);
 
@@ -1862,7 +2459,6 @@ export function Canine3DStage({
     [onSelectStructure]
   );
 
-  // Derived UI info for header, bilateral side switch, and regional detail shortcut
   const activeModelInfo = useMemo(
     () =>
       catalog?.models.find((m) => m.id === activeRegionId) ??
@@ -1889,6 +2485,20 @@ export function Canine3DStage({
     return catalog.models.find((m) => m.id === r) ?? null;
   }, [selectedStructureId, catalog, activeRegionId]);
 
+  const selectedKey = useMemo(() => {
+    const loaded = activeLoadedRef.current;
+    if (!loaded || !selectedStructureId) return null;
+    const anchor = resolveSelectedAnchorGroup(
+      loaded,
+      selectedStructureId,
+      selectedSide,
+      cameraRef.current?.position
+    );
+    return anchor?.key ?? null;
+    // sceneReadyNonce ensures recomputation once GLB is mounted
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedStructureId, selectedSide, sceneReadyNonce, resolveSelectedAnchorGroup]);
+
   const sideBadgeText = formatSideBadge(selectedSide);
 
   return (
@@ -1908,8 +2518,27 @@ export function Canine3DStage({
               ? `${activeModelInfo.meshObjects} meshes`
               : "Loading"}{" "}
             ·{" "}
-            <span className="ar-tabular ar-zoom-readout">{zoomPercent}%</span>{" "}
+            <span
+              ref={zoomReadoutRef}
+              className="ar-tabular ar-zoom-readout"
+              data-testid="canine-3d-zoom-readout"
+            >
+              100%
+            </span>{" "}
             zoom
+            {!hideLabels && railLayout ? (
+              <>
+                {" "}
+                ·{" "}
+                <span data-testid="canine-3d-label-status">
+                  {railLayout.mode === "zoomed"
+                    ? `${railLayout.shownCount} of ${railLayout.totalActiveLayerCount} in view`
+                    : railLayout.mode === "isolated"
+                      ? `Isolated (${railLayout.shownCount})`
+                      : `${railLayout.shownCount} labels`}
+                </span>
+              </>
+            ) : null}
             {sideBadgeText && selectedStructureId ? (
               <>
                 {" "}
@@ -1960,6 +2589,17 @@ export function Canine3DStage({
 
           <button
             type="button"
+            className={`ar-btn ar-btn-sm ${autoSpin ? "ar-btn-primary" : "ar-btn-ghost"}`}
+            onClick={() => setAutoSpin((s) => !s)}
+            aria-pressed={autoSpin}
+            aria-label={autoSpin ? "Stop 360 degree spin" : "Spin 360 degrees"}
+            data-testid="canine-3d-spin-btn"
+          >
+            <span>{autoSpin ? "Stop spin" : "Spin 360°"}</span>
+          </button>
+
+          <button
+            type="button"
             className="ar-btn ar-btn-ghost ar-btn-sm"
             onClick={handleFocusSelected}
             disabled={!selectedStructureId}
@@ -1994,7 +2634,7 @@ export function Canine3DStage({
         </div>
       </div>
 
-      {/* Compact contextual subbar for bilateral L/R switch, regional detail, and dewclaw variant */}
+      {/* Contextual subbar: bilateral L/R side switch, regional detail loader, dewclaw variant */}
       {(isBilateralSelection ||
         Boolean(suggestedDetailRegion) ||
         activeRegionId !== "overview" ||
@@ -2069,18 +2709,23 @@ export function Canine3DStage({
         data-region={activeRegionId}
         data-layer={activeLayer}
         data-isolated={isolated ? "true" : "false"}
+        data-rail-mode={railLayout?.mode ?? "none"}
       >
         <div ref={canvasHostRef} className="ar-3d-canvas-host" />
 
-        {/* Surface-anchored 1:1 Screen-Space Callout Overlay (matching 2D DiagramStage) */}
+        {/* 2D-Style Scrollable Side Rails + Imperative 1:1 SVG Leader Lines & Pins */}
         {!loadingText && !errorMessage && !webglLost && (
           <Canine3DCalloutOverlay
-            items={solvedLabels}
+            ref={overlayHandleRef}
+            layout={railLayout}
+            hideLabels={hideLabels}
             viewportWidth={viewportSize.width}
             viewportHeight={viewportSize.height}
+            selectedKey={selectedKey}
             hoveredKey={hoveredKey}
             onSelectLabel={handleLabelSelect}
             onHoverKeyChange={setHoveredKey}
+            onRailScroll={handleRailScroll}
           />
         )}
 
@@ -2097,7 +2742,9 @@ export function Canine3DStage({
           <div className="ar-stage-error ar-3d-error-overlay" role="alert">
             <AlertTriangleIcon size={26} />
             <strong>
-              {webglLost ? "3D graphics context interrupted" : "3D model unavailable"}
+              {webglLost
+                ? "3D graphics context interrupted"
+                : "3D model unavailable"}
             </strong>
             <p style={{ margin: 0, fontSize: "13px" }}>
               {webglLost

@@ -6644,9 +6644,19 @@ textarea {
 
 .ar-3d-occlusion-notice,
 .ar-3d-context-notice {
-  max-width: 480px;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  max-width: min(380px, calc(100% - 260px));
   border-radius: var(--radius-md);
   font-size: 12px;
+}
+
+@media (max-width: 767px) {
+  .ar-3d-occlusion-notice,
+  .ar-3d-context-notice {
+    max-width: calc(100% - 16px);
+  }
 }
 
 .ar-3d-notice-actions {
@@ -6842,4 +6852,184 @@ textarea {
   font-size: 0.9em;
   font-weight: 700;
   opacity: 0.92;
+}
+
+/* ============================================================================
+ * 3D Scrollable 2D-Style Side Rails & Imperative SVG Connectors
+ * ========================================================================== */
+
+.ar-3d-connectors-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ar-3d-svg-pin {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.ar-3d-svg-pin-dot {
+  fill: #0f766e;
+  stroke: #ffffff;
+  stroke-width: 2;
+  transition: r 120ms ease, fill 120ms ease;
+}
+
+.ar-3d-svg-pin.is-layer-joints .ar-3d-svg-pin-dot {
+  fill: var(--joint-accent);
+}
+
+.ar-3d-svg-pin.is-layer-muscles .ar-3d-svg-pin-dot {
+  fill: var(--muscle-accent);
+}
+
+.ar-3d-svg-pin.is-selected .ar-3d-svg-pin-dot {
+  fill: #0f172a;
+  stroke: #ffffff;
+  stroke-width: 2.5;
+}
+
+.ar-3d-svg-pin-ring {
+  fill: rgba(15, 118, 110, 0.36);
+  pointer-events: none;
+}
+
+.ar-3d-svg-pin.is-layer-joints .ar-3d-svg-pin-ring {
+  fill: rgba(2, 132, 199, 0.36);
+}
+
+.ar-3d-svg-pin.is-layer-muscles .ar-3d-svg-pin-ring {
+  fill: rgba(194, 65, 12, 0.36);
+}
+
+.ar-3d-rail {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  width: clamp(118px, 21%, 176px);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 2px 2px 10px;
+  pointer-events: none;
+}
+
+.ar-3d-rail.is-left {
+  left: 6px;
+  align-items: flex-start;
+}
+
+.ar-3d-rail.is-right {
+  right: 6px;
+  align-items: flex-end;
+}
+
+.ar-3d-rail.is-scrollable {
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  pointer-events: auto;
+  scrollbar-width: thin;
+}
+
+.ar-3d-rail.is-pinned-rail {
+  overflow: hidden;
+}
+
+.ar-3d-rail-pill {
+  position: relative;
+  left: auto;
+  top: auto;
+  height: 23px;
+  max-width: 100%;
+  flex-shrink: 0;
+  pointer-events: auto;
+}
+
+.ar-3d-rail-pill.is-pinned {
+  position: absolute;
+}
+
+.ar-3d-rail.is-left .ar-3d-rail-pill.is-pinned {
+  left: 0;
+}
+
+.ar-3d-rail.is-right .ar-3d-rail-pill.is-pinned {
+  right: 0;
+}
+
+/* When a structure rotates behind the dog, keep its name stably in the rail (readable & clickable) */
+.ar-3d-rail-pill.is-occluded:not(.is-selected):not(:hover) {
+  opacity: 0.62;
+  border-style: dashed;
+}
+
+@media (max-width: 767px) {
+  .ar-3d-rail {
+    width: clamp(94px, 29%, 116px);
+    gap: 3px;
+    top: 4px;
+    bottom: 4px;
+  }
+
+  .ar-3d-rail.is-left {
+    left: 4px;
+  }
+
+  .ar-3d-rail.is-right {
+    right: 4px;
+  }
+
+  .ar-3d-rail-pill {
+    height: 21px;
+  }
+}
+
+/* GPU compositor isolation & zero-shadow flat clinical rail pills for 60 FPS mobile WebGL */
+.ar-3d-canvas-host {
+  contain: strict;
+  transform: translateZ(0);
+}
+
+.ar-3d-overlay {
+  contain: layout style;
+}
+
+.ar-3d-leader {
+  transition: none !important;
+}
+
+.ar-3d-svg-pin-dot {
+  transition: none;
+}
+
+.ar-3d-rail-spacer {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+}
+
+.ar-3d-rail-pill.is-virtual-row {
+  position: absolute;
+  box-shadow: none;
+  transition: none;
+}
+
+.ar-3d-rail.is-left .ar-3d-rail-pill.is-virtual-row {
+  left: 0;
+}
+
+.ar-3d-rail.is-right .ar-3d-rail-pill.is-virtual-row {
+  right: 0;
+}
+
+.ar-3d-rail-pill.is-virtual-row.is-selected {
+  box-shadow: 0 0 0 1px var(--atlas-teal);
 }
