@@ -10,18 +10,28 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "validate:atlas": "node tools/miller-2d/validate-atlas.cjs && npx tsx scripts/validate-anatorove-data.ts",
+    "db:migrate": "npx tsx scripts/migrate.ts",
     "test:unit": "npx tsx --test tests/*.test.ts",
     "check": "npm run typecheck && npm run lint && npm run validate:atlas && npm run test:unit"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1181.0",
+    "@aws-sdk/s3-request-presigner": "^3.1181.0",
+    "@google/genai": "^3.6.1",
     "next": "15.5.9",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "pg": "^8.23.1",
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "three": "^0.187.0"
+    "tesseract.js": "^7.0.0",
+    "three": "^0.187.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.1",
     "@types/node": "^22.15.0",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
     "@types/three": "^0.187.0",
