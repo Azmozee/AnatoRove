@@ -1,14 +1,14 @@
 {
-  "name": "AnatoRove — Canine Veterinary Anatomy Atlas",
-  "short_name": "AnatoRove",
-  "description": "Responsive, installable 2D canine veterinary anatomy atlas and offline identification study tool.",
+  "name": "anatoRove — Canine Veterinary Anatomy Atlas",
+  "short_name": "anatoRove",
+  "description": "Interactive 2D and 3D canine veterinary anatomy atlas and offline identification study tool.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f4f6f6",
-  "theme_color": "#0f766e",
+  "background_color": "#EAF9E7",
+  "theme_color": "#4CA771",
   "categories": ["education", "medical"],
   "icons": [
     {

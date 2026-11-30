@@ -78,13 +78,7 @@ export function DownloadsWorkspace() {
     <div className="ar-page">
       <div className="ar-page-header">
         <div className="ar-page-header-left">
-          <div className="ar-breadcrumb-mono">
-            <span className="is-accent">SYSTEM STORAGE</span>
-            <span>/</span>
-            <span>LOCAL CACHE CONTROLLER</span>
-            <span>/</span>
-            <span>CANIS LUPUS FAMILIARIS</span>
-          </div>
+          <p className="ar-eyebrow">OFFLINE STORAGE</p>
           <h1 className="ar-page-title">Offline Packs &amp; App Install</h1>
           <p className="ar-page-lead">
             Download only the study packs you need for offline reading and practice.
@@ -92,14 +86,19 @@ export function DownloadsWorkspace() {
           </p>
         </div>
 
-        <button
-          type="button"
-          className="ar-btn ar-btn-secondary ar-btn-sm"
-          onClick={() => refreshOfflineAudit()}
-        >
-          <ResetIcon size={14} />
-          <span>Verify cached packs</span>
-        </button>
+        <div className="ar-page-header-controls">
+          <Link href="/settings" className="ar-btn ar-btn-ghost ar-btn-sm">
+            ← Back to Settings
+          </Link>
+          <button
+            type="button"
+            className="ar-btn ar-btn-secondary ar-btn-sm"
+            onClick={() => refreshOfflineAudit()}
+          >
+            <ResetIcon size={14} />
+            <span>Verify cached packs</span>
+          </button>
+        </div>
       </div>
 
       {/* SECTION 1: Storage Summary */}

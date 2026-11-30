@@ -59,7 +59,6 @@ export const StructureIndex = React.memo(function StructureIndex({
     [structures, searchQuery, systemFilter, regionFilter, mappedOnly]
   );
 
-  // Restore saved scroll position when remounting a keyed list (e.g., mobile drawer)
   useIsomorphicLayoutEffect(() => {
     if (!scrollMemoryKey || !listRef.current) return;
     const saved = listScrollMemory.get(scrollMemoryKey);
@@ -68,7 +67,6 @@ export const StructureIndex = React.memo(function StructureIndex({
     }
   }, [scrollMemoryKey]);
 
-  // Reset list scroll to top when active filters change (skip initial mount)
   const filterKey = `${searchQuery}\0${systemFilter}\0${regionFilter}\0${mappedOnly ? "1" : "0"}`;
   const prevFilterKeyRef = useRef<string>(filterKey);
   useEffect(() => {
@@ -84,7 +82,6 @@ export const StructureIndex = React.memo(function StructureIndex({
     }
   }, [filterKey, scrollMemoryKey]);
 
-  // Keep selected item visible inside the list without scrolling outer containers
   useEffect(() => {
     const list = listRef.current;
     if (!list || !selectedStructureId || list.offsetParent === null) return;
@@ -119,7 +116,7 @@ export const StructureIndex = React.memo(function StructureIndex({
           <input
             type="search"
             className="ar-search-input"
-            placeholder="Search anatomical or common name..."
+            placeholder="Search structures..."
             value={searchQuery}
             onChange={(e) => onSearchQueryChange(e.target.value)}
             aria-label="Search canine structures by anatomical or common name"
@@ -127,41 +124,36 @@ export const StructureIndex = React.memo(function StructureIndex({
           />
         </div>
 
-        <div
-          className="ar-filter-chips"
-          role="group"
-          aria-label="Filter by system"
-        >
-          {(
-            [
-              ["all", `All (${counts.all})`],
-              ["bone", `Bones (${counts.bone})`],
-              ["joint", `Joints (${counts.joint})`],
-              ["muscle", `Muscles (${counts.muscle})`],
-            ] as const
-          ).map(([key, label]) => (
-            <button
-              key={key}
-              type="button"
-              className={`ar-chip ${systemFilter === key ? "is-active" : ""}`}
-              onClick={() => onSystemFilterChange(key)}
-              aria-pressed={systemFilter === key}
-            >
-              {label}
-            </button>
-          ))}
+        <div className="ar-index-field-group">
+          <span className="ar-field-micro-label">Anatomical system</span>
+          <div
+            className="ar-filter-chips"
+            role="group"
+            aria-label="Filter by anatomical system"
+          >
+            {(
+              [
+                ["all", `All (${counts.all})`],
+                ["bone", `Bones (${counts.bone})`],
+                ["muscle", `Muscles (${counts.muscle})`],
+                ["joint", `Joints & Ligaments (${counts.joint})`],
+              ] as const
+            ).map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                className={`ar-chip ${systemFilter === key ? "is-active" : ""}`}
+                onClick={() => onSystemFilterChange(key)}
+                aria-pressed={systemFilter === key}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <label style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
-          <span
-            style={{
-              fontSize: "11px",
-              fontWeight: 600,
-              color: "var(--atlas-muted)",
-            }}
-          >
-            Body region
-          </span>
+        <label className="ar-index-field-group">
+          <span className="ar-field-micro-label">Body region</span>
           <select
             className="ar-region-select"
             value={regionFilter}
@@ -180,7 +172,7 @@ export const StructureIndex = React.memo(function StructureIndex({
 
         <div className="ar-index-count-row">
           <span data-testid="structure-match-count">
-            Showing {filtered.length} of {structures.length}
+            {filtered.length} of {structures.length}
           </span>
           <label className="ar-index-toggle-label">
             <input
@@ -205,14 +197,7 @@ export const StructureIndex = React.memo(function StructureIndex({
         }}
       >
         {filtered.length === 0 ? (
-          <li
-            style={{
-              padding: "18px 12px",
-              textAlign: "center",
-              fontSize: "13px",
-              color: "var(--atlas-muted)",
-            }}
-          >
+          <li className="ar-index-empty">
             No canine structures match your filter.
           </li>
         ) : (
@@ -233,7 +218,10 @@ export const StructureIndex = React.memo(function StructureIndex({
                   <div className="ar-index-item-top">
                     <span className="ar-index-item-name">
                       {isSelected && (
-                        <span className="ar-index-active-dot" aria-hidden="true" />
+                        <span
+                          className="ar-index-active-dot"
+                          aria-hidden="true"
+                        />
                       )}
                       <span>{item.name}</span>
                     </span>

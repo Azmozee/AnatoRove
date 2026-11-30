@@ -246,14 +246,14 @@ export function ExplorePartsModal({
                                 y1={ty}
                                 x2={node.badgeX}
                                 y2={node.badgeY}
-                                stroke={isHovered ? "#0f766e" : "#49877e"}
+                                stroke={isHovered ? "#4CA771" : "#49665D"}
                                 strokeWidth={isHovered ? 1.5 : 1.05}
                               />
                               <circle
                                 cx={tx}
                                 cy={ty}
                                 r={isHovered ? 3.2 : 2.3}
-                                fill={isHovered ? "#0f766e" : "#156d63"}
+                                fill={isHovered ? "#4CA771" : "#013237"}
                                 stroke="#ffffff"
                                 strokeWidth="0.8"
                               />
@@ -262,9 +262,9 @@ export function ExplorePartsModal({
                                 y={node.badgeY - 8.5}
                                 width="22"
                                 height="17"
-                                rx="8.5"
-                                fill={isHovered ? "#0f766e" : "#e3f3ee"}
-                                stroke={isHovered ? "#0f766e" : "#b8ddd3"}
+                                rx="6"
+                                fill={isHovered ? "#4CA771" : "#EAF9E7"}
+                                stroke={isHovered ? "#013237" : "#C0E6BA"}
                                 strokeWidth="0.9"
                               />
                               <text
@@ -273,8 +273,8 @@ export function ExplorePartsModal({
                                 textAnchor="middle"
                                 dominantBaseline="central"
                                 fontSize="8.5"
-                                fontWeight="700"
-                                fill={isHovered ? "#ffffff" : "#0f766e"}
+                                fontWeight="600"
+                                fill="#013237"
                               >
                                 {node.index}
                               </text>

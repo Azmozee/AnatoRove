@@ -15,6 +15,7 @@ import {
   type PracticePinStatus,
 } from "@/features/atlas/components/DiagramStage";
 import {
+  ArrowRightIcon,
   CheckCircleIcon,
   ResetIcon,
   XCircleIcon,
@@ -107,7 +108,8 @@ export function PracticeWorkspace() {
     setShowClue(false);
   };
 
-  const currentQuestion = phase === "active" ? queue[currentIndex] ?? null : null;
+  const currentQuestion =
+    phase === "active" ? queue[currentIndex] ?? null : null;
 
   const handleMarkerAnswer = (marker: DiagramMarker) => {
     if (phase !== "active" || !currentQuestion || lastAttempt) return;
@@ -151,7 +153,7 @@ export function PracticeWorkspace() {
     setShowClue(false);
   };
 
-  // Pin visual statuses — strictly blank before answer submission so zero answers leak!
+  // Pin visual statuses — strictly blank before answer submission so zero answers leak
   const practicePinStatuses = useMemo<Record<string, PracticePinStatus>>(() => {
     if (phase !== "active" || !lastAttempt || !currentQuestion) return {};
     const statuses: Record<string, PracticePinStatus> = {};
@@ -163,7 +165,7 @@ export function PracticeWorkspace() {
     } else {
       statuses[lastAttempt.selectedStructureId] = {
         kind: "wrong",
-        label: `You tapped: ${lastAttempt.selectedName}`,
+        label: `Selected: ${lastAttempt.selectedName}`,
       };
       statuses[lastAttempt.targetStructureId] = {
         kind: "target",
@@ -175,6 +177,9 @@ export function PracticeWorkspace() {
 
   const scoreSoFar = attempts.filter((a) => a.correct).length;
   const missedAttempts = attempts.filter((a) => !a.correct);
+  const progressPct = Math.round(
+    (attempts.length / Math.max(queue.length, 1)) * 100
+  );
 
   const handleRetryMissed = () => {
     const missedIds = new Set(missedAttempts.map((m) => m.targetStructureId));
@@ -193,25 +198,19 @@ export function PracticeWorkspace() {
 
   return (
     <div className="ar-page">
-      <div className="ar-page-header">
+      <header className="ar-page-header">
         <div className="ar-page-header-left">
-          <div className="ar-page-kicker-row">
-            <span className="ar-badge ar-badge-teal">
-              <span className="ar-badge-dot" aria-hidden="true" />
-              ID PRACTICE · {phase === "active" ? "ACTIVE BLIND" : "LABELS HIDDEN"}
-            </span>
-            {activeDiagram && (
-              <span className="ar-mono-meta">
-                {activeDiagram.layer.toUpperCase()} · {activeDiagram.markers.length} PINS
-              </span>
-            )}
-          </div>
-          <h1 className="ar-page-title">Tap-to-Identify Canine Anatomy</h1>
+          <p className="ar-eyebrow">IDENTIFICATION PRACTICE</p>
+          <h1 className="ar-page-title">Practice anatomical identification</h1>
+          <p className="ar-page-lead">
+            Select the matching marker directly on the unlabeled diagram. Labels
+            remain hidden until you submit an answer.
+          </p>
         </div>
 
         <div className="ar-page-header-controls">
           <label className="ar-inline-select-wrap">
-            <span className="ar-inline-select-label">DIAGRAM:</span>
+            <span className="ar-inline-select-label">Diagram</span>
             <select
               className="ar-view-select"
               value={activeDiagram?.diagramId ?? ""}
@@ -221,7 +220,7 @@ export function PracticeWorkspace() {
             >
               {dataset.diagrams.map((d) => (
                 <option key={d.diagramId} value={d.diagramId}>
-                  [{d.layer.toUpperCase()}] {d.shortTitle} ({d.markers.length} pins)
+                  {d.shortTitle} ({d.markers.length} markers)
                 </option>
               ))}
             </select>
@@ -235,11 +234,11 @@ export function PracticeWorkspace() {
             </Link>
           )}
         </div>
-      </div>
+      </header>
 
-      {/* Prompt bar during active quiz */}
+      {/* Active Question Prompt Banner */}
       {phase === "active" && currentQuestion && (
-        <div
+        <section
           className="ar-practice-prompt-bar"
           role="region"
           aria-live="polite"
@@ -247,10 +246,13 @@ export function PracticeWorkspace() {
         >
           <div className="ar-practice-prompt-main">
             <div className="ar-practice-question-kicker">
-              QUESTION {currentIndex + 1} OF {queue.length} · TAP THE MATCHING MARKER
+              Question {currentIndex + 1} of {queue.length}
             </div>
             <div className="ar-practice-target-row">
-              <p className="ar-practice-target-name" data-testid="practice-target-name">
+              <p
+                className="ar-practice-target-name"
+                data-testid="practice-target-name"
+              >
                 {currentQuestion.structure.name}
               </p>
               {currentQuestion.structure.commonName && (
@@ -261,14 +263,18 @@ export function PracticeWorkspace() {
             </div>
             {showClue && !lastAttempt && (
               <p className="ar-practice-hint-text">
-                <strong>REGION HINT:</strong> {buildSafePracticeClue(currentQuestion.structure)}
+                <strong>Region hint:</strong>{" "}
+                {buildSafePracticeClue(currentQuestion.structure)}
               </p>
             )}
           </div>
 
           <div className="ar-practice-prompt-actions">
-            <span className="ar-score-chip ar-tabular" data-testid="practice-score-badge">
-              Score: {scoreSoFar} / {attempts.length}
+            <span
+              className="ar-score-chip ar-tabular"
+              data-testid="practice-score-badge"
+            >
+              Score {scoreSoFar} / {attempts.length}
             </span>
             {!lastAttempt && (
               <button
@@ -276,7 +282,7 @@ export function PracticeWorkspace() {
                 className="ar-btn ar-btn-ghost ar-btn-sm"
                 onClick={() => setShowClue((s) => !s)}
               >
-                {showClue ? "Hide hint" : "Show region hint"}
+                {showClue ? "Hide hint" : "Show hint"}
               </button>
             )}
             <button
@@ -287,7 +293,7 @@ export function PracticeWorkspace() {
               End session
             </button>
           </div>
-        </div>
+        </section>
       )}
 
       <div className="ar-practice-grid">
@@ -300,7 +306,9 @@ export function PracticeWorkspace() {
               hideLabels={true}
               practiceMode={true}
               practicePinStatuses={practicePinStatuses}
-              practiceInteractiveDisabled={phase !== "active" || Boolean(lastAttempt)}
+              practiceInteractiveDisabled={
+                phase !== "active" || Boolean(lastAttempt)
+              }
               offlineUnavailable={viewUnavailableOffline}
             />
           ) : (
@@ -308,45 +316,53 @@ export function PracticeWorkspace() {
               <div className="ar-stage-error">
                 <strong>No practice diagram available</strong>
                 <p style={{ margin: 0 }}>
-                  Download an offline study pack in Downloads to practice offline.
+                  Download an offline study pack in Settings to practice
+                  offline.
                 </p>
               </div>
             </div>
           )}
         </div>
 
-        <aside className="ar-practice-side" aria-label="Practice controls and feedback">
+        <aside
+          className="ar-practice-side"
+          aria-label="Practice controls and feedback"
+        >
           {phase === "ready" && pool && (
             <>
               <div>
-                <h2 style={{ margin: "0 0 6px", fontSize: "17px" }}>
-                  Ready to practice
-                </h2>
-                <p style={{ margin: 0, fontSize: "13.5px", color: "var(--atlas-body)" }}>
-                  Labels and anatomy cards remain hidden until you tap a marker on
-                  the diagram. Zoom in anytime for closely packed structures.
+                <h2 className="ar-practice-side-title">Ready to begin</h2>
+                <p className="ar-practice-side-body">
+                  Labels and structure details stay hidden until you choose a
+                  marker. Use zoom and pan at any time to inspect dense regions.
                 </p>
               </div>
 
-              <div className="ar-pack-meta">
-                <span>
+              <div className="ar-practice-summary-box">
+                <span className="ar-tabular">
                   <strong>{eligibleCandidates.length}</strong>{" "}
-                  {eligibleCandidates.length === 1 ? "structure" : "structures"} ready on this view
+                  {eligibleCandidates.length === 1 ? "structure" : "structures"}{" "}
+                  included in this view
                 </span>
               </div>
 
               <button
                 type="button"
-                className="ar-btn ar-btn-primary"
+                className="ar-btn ar-btn-primary ar-btn-block"
                 onClick={() => startSession()}
-                disabled={eligibleCandidates.length === 0 || viewUnavailableOffline}
+                disabled={
+                  eligibleCandidates.length === 0 || viewUnavailableOffline
+                }
                 data-testid="start-practice-btn"
               >
-                Start practice ({eligibleCandidates.length} structures)
+                <span>
+                  Start practice ({eligibleCandidates.length} structures)
+                </span>
+                <ArrowRightIcon size={16} />
               </button>
 
               {eligibleCandidates.length === 0 && (
-                <p style={{ margin: 0, fontSize: "12.5px", color: "var(--atlas-muted)" }}>
+                <p className="ar-card-supporting" style={{ margin: 0 }}>
                   No eligible mapped structures exist on this view.
                 </p>
               )}
@@ -357,17 +373,21 @@ export function PracticeWorkspace() {
             <>
               <div className="ar-practice-metric-head">
                 <div className="ar-practice-metric-row">
-                  <span className="ar-card-label">PROGRESS METRIC</span>
+                  <span className="ar-card-label">Progress</span>
                   <span className="ar-mono-meta ar-tabular">
-                    {attempts.length} / {queue.length} answered
+                    {attempts.length} / {queue.length} answered ({progressPct}%)
                   </span>
                 </div>
-                <div className="ar-progress-track">
+                <div
+                  className="ar-progress-track"
+                  role="progressbar"
+                  aria-valuenow={progressPct}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                >
                   <div
                     className="ar-progress-fill"
-                    style={{
-                      width: `${Math.round((attempts.length / Math.max(queue.length, 1)) * 100)}%`,
-                    }}
+                    style={{ width: `${progressPct}%` }}
                   />
                 </div>
               </div>
@@ -377,9 +397,10 @@ export function PracticeWorkspace() {
                   className="ar-practice-awaiting"
                   data-testid="practice-awaiting-answer"
                 >
-                  <strong>Waiting for your selection.</strong> Tap or press Enter on
-                  the marker for <strong>{currentQuestion.structure.name}</strong>.
-                  Anatomy cards and pin labels stay hidden until you answer.
+                  <p style={{ margin: 0 }}>
+                    <strong>Select a marker on the diagram</strong> matching{" "}
+                    <strong>{currentQuestion.structure.name}</strong>.
+                  </p>
                 </div>
               ) : (
                 <div
@@ -397,7 +418,9 @@ export function PracticeWorkspace() {
                     ) : (
                       <>
                         <XCircleIcon size={17} />
-                        <span>Incorrect · You tapped {lastAttempt.selectedName}</span>
+                        <span>
+                          Incorrect · Selected {lastAttempt.selectedName}
+                        </span>
                       </>
                     )}
                   </div>
@@ -413,7 +436,12 @@ export function PracticeWorkspace() {
                       onClick={handleNext}
                       data-testid="practice-next-btn"
                     >
-                      {currentIndex + 1 >= queue.length ? "Finish & view results" : "Next structure →"}
+                      <span>
+                        {currentIndex + 1 >= queue.length
+                          ? "View results"
+                          : "Next structure"}
+                      </span>
+                      <ArrowRightIcon size={14} />
                     </button>
                     <Link
                       href={`/atlas?structure=${encodeURIComponent(currentQuestion.structure.id)}&diagram=${encodeURIComponent(activeDiagram?.diagramId ?? "")}`}
@@ -424,31 +452,22 @@ export function PracticeWorkspace() {
                   </div>
                 </div>
               )}
-
-              <div className="ar-practice-rule-box">
-                <div className="ar-practice-rule-head">
-                  <span>ASSESSMENT RULE</span>
-                  <span className="ar-practice-rule-code">BLIND PIN</span>
-                </div>
-                <p>
-                  Pins remain unlabeled until answered. Accuracy updates immediately upon pin selection.
-                </p>
-              </div>
             </>
           )}
 
           {phase === "finished" && (
-            <div style={{ display: "flex", flexDirection: "column", gap: "12px" }} data-testid="practice-summary">
-              <span className="ar-badge ar-badge-ok">Session Complete</span>
-              <h2 style={{ margin: 0, fontSize: "24px", fontFamily: "var(--font-jakarta), sans-serif" }}>
-                Score: {scoreSoFar} / {queue.length} (
+            <div className="ar-practice-finished" data-testid="practice-summary">
+              <span className="ar-badge ar-badge-ok">Session complete</span>
+              <h2 className="ar-practice-score-heading ar-tabular">
+                {scoreSoFar} / {queue.length} correct (
                 {Math.round((scoreSoFar / Math.max(queue.length, 1)) * 100)}%)
               </h2>
-              <p style={{ margin: 0, fontSize: "13px", color: "var(--atlas-body)" }}>
-                Result saved locally on this device{isOfflineMode ? " while offline" : ""}.
+              <p className="ar-practice-side-body">
+                Result saved locally on this device
+                {isOfflineMode ? " while offline" : ""}.
               </p>
 
-              <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+              <div className="ar-feedback-actions">
                 {missedAttempts.length > 0 && (
                   <button
                     type="button"
@@ -465,20 +484,23 @@ export function PracticeWorkspace() {
                   onClick={() => startSession()}
                 >
                   <ResetIcon size={14} />
-                  <span>Practice full view again</span>
+                  <span>Practice view again</span>
                 </button>
               </div>
 
               {missedAttempts.length > 0 ? (
-                <div>
-                  <p className="ar-card-label" style={{ marginBottom: "8px" }}>
-                    Review Mistakes ({missedAttempts.length})
+                <div className="ar-practice-mistakes">
+                  <p className="ar-card-label">
+                    Review missed structures ({missedAttempts.length})
                   </p>
                   <ul className="ar-citation-list">
                     {missedAttempts.map((m, i) => (
-                      <li key={`${m.targetStructureId}-${i}`} className="ar-citation-item">
+                      <li
+                        key={`${m.targetStructureId}-${i}`}
+                        className="ar-citation-item"
+                      >
                         <div className="ar-citation-title">{m.targetName}</div>
-                        <div style={{ fontSize: "12px", color: "var(--err-ink)" }}>
+                        <div className="ar-mistake-sub">
                           Selected instead: {m.selectedName}
                         </div>
                         <div style={{ marginTop: "6px" }}>
@@ -486,7 +508,7 @@ export function PracticeWorkspace() {
                             href={`/atlas?structure=${encodeURIComponent(m.targetStructureId)}&diagram=${encodeURIComponent(activeDiagram?.diagramId ?? "")}`}
                             className="ar-credit-link"
                           >
-                            Review anatomy card →
+                            Review in Atlas
                           </Link>
                         </div>
                       </li>
@@ -497,7 +519,7 @@ export function PracticeWorkspace() {
                 <div className="ar-feedback-box is-correct">
                   <div className="ar-feedback-title">
                     <CheckCircleIcon size={18} />
-                    <span>Zero mistakes on this pass!</span>
+                    <span>All structures identified accurately.</span>
                   </div>
                 </div>
               )}
@@ -506,12 +528,14 @@ export function PracticeWorkspace() {
 
           {practiceHistory.length > 0 && (
             <details className="ar-details-accordion">
-              <summary>Local Practice History ({practiceHistory.length})</summary>
+              <summary>
+                Recent practice history ({practiceHistory.length})
+              </summary>
               <ul className="ar-subparts-list">
                 {practiceHistory.slice(0, 6).map((item) => (
                   <li key={item.sessionId} className="ar-subpart-item">
                     <strong>{item.diagramTitle}</strong>
-                    <div style={{ fontSize: "12px", color: "var(--atlas-body)" }}>
+                    <div className="ar-card-supporting">
                       Score: {item.score}/{item.total}
                       {item.wasOffline ? " · Offline" : ""} ·{" "}
                       {new Date(item.completedAt).toLocaleString()}

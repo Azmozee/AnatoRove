@@ -39,7 +39,13 @@ import {
   layerForStructureType,
 } from "../canine3dLogic";
 import { AnatomyCard, type AnatomyCard3DContext } from "./AnatomyCard";
-import { PanelLeftIcon, PracticeIcon, SearchIcon } from "./BrandIcons";
+import {
+  CloseIcon,
+  PanelLeftIcon,
+  PanelRightIcon,
+  PracticeIcon,
+  SearchIcon,
+} from "./BrandIcons";
 import { DiagramStage, type MissingMarkerNotice } from "./DiagramStage";
 import { StructureIndex } from "./StructureIndex";
 
@@ -119,6 +125,7 @@ export function AtlasWorkspace() {
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState<boolean>(false);
   const [tabletTab, setTabletTab] = useState<"details" | "list">("details");
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(true);
+  const [detailsOpen, setDetailsOpen] = useState<boolean>(true);
   const [focusRequestNonce, setFocusRequestNonce] = useState<number>(0);
 
   const lastAppliedParamsRef = useRef<string>(searchParams.toString());
@@ -127,6 +134,8 @@ export function AtlasWorkspace() {
   );
   const sidebarToggleRef = useRef<HTMLButtonElement | null>(null);
   const sidebarHideRef = useRef<HTMLButtonElement | null>(null);
+  const detailsToggleRef = useRef<HTMLButtonElement | null>(null);
+  const detailsCloseRef = useRef<HTMLButtonElement | null>(null);
   const desktopPanelRef = useRef<HTMLElement | null>(null);
   const tabletDetailsRef = useRef<HTMLDivElement | null>(null);
   const mobileSheetBodyRef = useRef<HTMLDivElement | null>(null);
@@ -241,6 +250,39 @@ export function AtlasWorkspace() {
       openSidebar();
     }
   }, [sidebarOpen, closeSidebar, openSidebar]);
+
+  const closeDetailsPanel = useCallback(() => {
+    setDetailsOpen(false);
+    requestAnimationFrame(() => {
+      detailsToggleRef.current?.focus();
+    });
+  }, []);
+
+  const openDetailsPanel = useCallback(() => {
+    setDetailsOpen(true);
+    requestAnimationFrame(() => {
+      detailsCloseRef.current?.focus();
+    });
+  }, []);
+
+  const toggleDetailsPanel = useCallback(() => {
+    if (detailsOpen) {
+      closeDetailsPanel();
+    } else {
+      openDetailsPanel();
+    }
+  }, [detailsOpen, closeDetailsPanel, openDetailsPanel]);
+
+  const isFocusedView = !sidebarOpen && !detailsOpen;
+  const toggleFocusedView = useCallback(() => {
+    if (isFocusedView) {
+      setSidebarOpen(true);
+      setDetailsOpen(true);
+    } else {
+      setSidebarOpen(false);
+      setDetailsOpen(false);
+    }
+  }, [isFocusedView]);
 
   const handleLayerSwitch = useCallback(
     (layer: DiagramLayer) => {
@@ -358,6 +400,7 @@ export function AtlasWorkspace() {
       const st = structuresById.get(structureId);
       setSelectedStructureId(structureId);
       setSelectedSide(side);
+      setDetailsOpen(true);
       setMobileSheetExpanded(true);
       setTabletTab("details");
       setHighlighted3DPart(null);
@@ -417,6 +460,7 @@ export function AtlasWorkspace() {
     if (rawSide.includes("right")) setSelectedSide("R");
     else if (rawSide.includes("left")) setSelectedSide("L");
     else setSelectedSide(null);
+    setDetailsOpen(true);
     setMobileSheetExpanded(true);
     setTabletTab("details");
   }, []);
@@ -424,6 +468,7 @@ export function AtlasWorkspace() {
   const handleSelectStructureFromList = useCallback(
     (structure: AnatomyStructure) => {
       setSelectedStructureId(structure.id);
+      setDetailsOpen(true);
       setMobileDrawerOpen(false);
       setMobileSheetExpanded(true);
       setTabletTab("details");
@@ -593,7 +638,13 @@ export function AtlasWorkspace() {
 
   return (
     <div
-      className={`ar-atlas-shell ${sidebarOpen ? "" : "is-sidebar-closed"}`}
+      className={[
+        "ar-atlas-shell",
+        sidebarOpen ? "" : "is-sidebar-closed",
+        detailsOpen ? "" : "is-details-closed",
+      ]
+        .filter(Boolean)
+        .join(" ")}
     >
       {/* Desktop Left Sidebar: Collapsible Searchable Structure Index */}
       <aside
@@ -682,16 +733,36 @@ export function AtlasWorkspace() {
               </div>
             </div>
 
-            <div className="ar-mobile-only-controls">
+            <div className="ar-toolbar-right-group">
               <button
+                ref={detailsToggleRef}
                 type="button"
-                className="ar-btn ar-btn-secondary ar-btn-sm"
-                onClick={() => setMobileDrawerOpen(true)}
-                data-testid="mobile-search-drawer-btn"
+                className={`ar-btn ar-btn-sm ar-details-toggle ${detailsOpen ? "ar-btn-ghost" : "ar-btn-tint"}`}
+                aria-expanded={detailsOpen}
+                aria-controls="atlas-details-panel"
+                aria-label={
+                  detailsOpen
+                    ? "Hide details panel"
+                    : "Show details panel"
+                }
+                onClick={toggleDetailsPanel}
+                data-testid="details-toggle-btn"
               >
-                <SearchIcon size={14} />
-                <span>Structures ({dataset.structures.length})</span>
+                <PanelRightIcon size={15} />
+                <span>{detailsOpen ? "Hide details" : "Show details"}</span>
               </button>
+
+              <div className="ar-mobile-only-controls">
+                <button
+                  type="button"
+                  className="ar-btn ar-btn-secondary ar-btn-sm"
+                  onClick={() => setMobileDrawerOpen(true)}
+                  data-testid="mobile-search-drawer-btn"
+                >
+                  <SearchIcon size={14} />
+                  <span>Structures ({dataset.structures.length})</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -852,6 +923,8 @@ export function AtlasWorkspace() {
             catalog={canine3dCatalog}
             onCatalogLoaded={setCanine3dCatalog}
             highlightedPartObjectNames={highlighted3DPart?.objectNames ?? null}
+            isFocusedView={isFocusedView}
+            onToggleFocusView={toggleFocusedView}
           />
         ) : stageMode === "specimen" && selectedStructure ? (
           <StructureSpecimenStage
@@ -875,6 +948,8 @@ export function AtlasWorkspace() {
             compactMobile={Boolean(selectedStructure && mobileSheetExpanded)}
             missingMarkerNotice={missingMarkerNotice}
             onShowOnDiagram={handleShowOnDiagram}
+            isFocusedView={isFocusedView}
+            onToggleFocusView={toggleFocusedView}
           />
         ) : (
           <div className="ar-stage-card">
@@ -1023,24 +1098,44 @@ export function AtlasWorkspace() {
         </div>
       </aside>
 
-      {/* Desktop Right Panel: Always-visible Anatomy Card */}
+      {/* Desktop Right Panel: Independently Collapsible Anatomy Card */}
       <aside
         className="ar-atlas-right-desktop ar-atlas-panel"
         id="atlas-details-panel"
         ref={desktopPanelRef}
         aria-label="Selected structure details"
+        {...(!detailsOpen ? { inert: true } : {})}
       >
-        <AnatomyCard
-          key={selectedStructureId ?? "none"}
-          structure={selectedStructure}
-          diagramsById={diagramsById}
-          structuresById={structuresById}
-          activeDiagramId={activeDiagram?.diagramId ?? ""}
-          onSelectDiagram={handleJumpToDiagram}
-          onSelectRelatedStructure={handleSelectRelatedStructure}
-          onExploreParts={handleOpenExploreParts}
-          canine3dContext={canine3dContext}
-        />
+        <div className="ar-panel-header">
+          <div className="ar-panel-header-group">
+            <span className="ar-panel-header-title">Structure Details</span>
+          </div>
+          <button
+            ref={detailsCloseRef}
+            type="button"
+            className="ar-panel-hide-btn"
+            aria-label="Close structure details panel"
+            title="Close details panel"
+            onClick={closeDetailsPanel}
+            data-testid="details-close-btn"
+          >
+            <CloseIcon size={14} />
+            <span>Close</span>
+          </button>
+        </div>
+        <div className="ar-details-body">
+          <AnatomyCard
+            key={selectedStructureId ?? "none"}
+            structure={selectedStructure}
+            diagramsById={diagramsById}
+            structuresById={structuresById}
+            activeDiagramId={activeDiagram?.diagramId ?? ""}
+            onSelectDiagram={handleJumpToDiagram}
+            onSelectRelatedStructure={handleSelectRelatedStructure}
+            onExploreParts={handleOpenExploreParts}
+            canine3dContext={canine3dContext}
+          />
+        </div>
       </aside>
 
       {/* Mobile Searchable Structure List Drawer */}

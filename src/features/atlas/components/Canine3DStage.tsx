@@ -32,6 +32,7 @@ import {
   preferredRegionForStructure,
   resolveMeshClickSelection,
   resolveZoomFilterMode,
+  ZOOM_REGION_ENTER_RATIO,
   type ParsedGlbNodeMetadata,
   type RailAnchorInput,
   type RailLayoutResult,
@@ -40,6 +41,8 @@ import {
 import {
   AlertTriangleIcon,
   EyeIcon,
+  MaximizeIcon,
+  MinimizeIcon,
   ResetIcon,
   ZoomInIcon,
   ZoomOutIcon,
@@ -72,6 +75,8 @@ export interface Canine3DStageProps {
   catalog: Canine3DCatalog | null;
   onCatalogLoaded: (catalog: Canine3DCatalog) => void;
   highlightedPartObjectNames?: string[] | null;
+  isFocusedView?: boolean;
+  onToggleFocusView?: () => void;
 }
 
 interface SurfaceSample {
@@ -679,6 +684,8 @@ export function Canine3DStage({
   catalog,
   onCatalogLoaded,
   highlightedPartObjectNames = null,
+  isFocusedView = false,
+  onToggleFocusView,
 }: Canine3DStageProps) {
   const { theme } = useTheme();
   const viewportRef = useRef<HTMLDivElement | null>(null);
@@ -697,6 +704,7 @@ export function Canine3DStage({
   const autoSpinRef = useRef(false);
   autoSpinRef.current = autoSpin;
   const [showDewclawVariant, setShowDewclawVariant] = useState(true);
+  const [showAllOverviewLabels, setShowAllOverviewLabels] = useState(false);
   const [creditsOpen, setCreditsOpen] = useState(false);
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
   const [disambiguation, setDisambiguation] = useState<{
@@ -784,6 +792,7 @@ export function Canine3DStage({
     hideLabels,
     isolated,
     showDewclawVariant,
+    showAllOverviewLabels,
     hoveredKey,
     viewportSize,
     catalog,
@@ -798,6 +807,7 @@ export function Canine3DStage({
     hideLabels,
     isolated,
     showDewclawVariant,
+    showAllOverviewLabels,
     hoveredKey,
     viewportSize,
     catalog,
@@ -1051,7 +1061,64 @@ export function Canine3DStage({
 
       const prevLayout = railLayoutRef.current;
       const wasZoomed = prevLayout?.mode === "zoomed";
-      const nextLayout = build3DRailLayout(inputs, {
+      const totalLayerAnchors = inputs.length;
+
+      // In full-body overview, keep labels contextual and uncluttered by showing major
+      // regional landmarks + selected structure; zooming in or choosing a regional model
+      // automatically reveals full local detail.
+      const useContextualOverview =
+        regionId === "overview" &&
+        !isIsolated &&
+        zoomRatio < ZOOM_REGION_ENTER_RATIO &&
+        !propsRef.current.showAllOverviewLabels &&
+        inputs.length > 14;
+
+      let railInputs = inputs;
+      if (useContextualOverview) {
+        const preferredSide: Canine3DSide = camPos.z >= 0 ? "R" : "L";
+        const byRegion = new Map<Canine3DRegionId, RailAnchorInput[]>();
+        const selectedItems: RailAnchorInput[] = [];
+
+        for (const item of inputs) {
+          if (item.isSelected) {
+            selectedItems.push(item);
+            continue;
+          }
+          if (
+            (item.side === "L" || item.side === "R") &&
+            item.side !== preferredSide
+          ) {
+            continue;
+          }
+          const list = byRegion.get(item.regionId) ?? [];
+          list.push(item);
+          byRegion.set(item.regionId, list);
+        }
+
+        const picked: RailAnchorInput[] = [...selectedItems];
+        const pickedKeys = new Set(selectedItems.map((s) => s.key));
+        const maxPerRegion = vp.width < 520 ? 1 : 2;
+        const maxTotal = vp.width < 520 ? 8 : 14;
+
+        for (const list of byRegion.values()) {
+          list.sort((a, b) => {
+            const ra = loaded.anchorByKey.get(a.key)?.worldRadius ?? 0;
+            const rb = loaded.anchorByKey.get(b.key)?.worldRadius ?? 0;
+            return rb - ra;
+          });
+          let added = 0;
+          for (const candidate of list) {
+            if (picked.length >= maxTotal || added >= maxPerRegion) break;
+            if (pickedKeys.has(candidate.key)) continue;
+            picked.push(candidate);
+            pickedKeys.add(candidate.key);
+            added++;
+          }
+        }
+        railInputs = picked;
+      }
+
+      const rawLayout = build3DRailLayout(railInputs, {
         viewportWidth: vp.width,
         viewportHeight: vp.height,
         zoomRatio,
@@ -1063,6 +1130,10 @@ export function Canine3DStage({
         previousRailSideByKey:
           railSideMemoryRef.current.size > 0 ? railSideMemoryRef.current : null,
       });
+      const nextLayout: RailLayoutResult =
+        useContextualOverview
+          ? { ...rawLayout, totalActiveLayerCount: totalLayerAnchors }
+          : rawLayout;
 
       // Remember assigned rail sides so rotating 360° never shuffles pills between left & right!
       if (railSideMemoryRef.current.size === 0 || forceFreshSides) {
@@ -1833,46 +1904,46 @@ export function Canine3DStage({
 
     const sharedMaterials = {
       selectedBone: new THREE.MeshPhongMaterial({
-        color: new THREE.Color(0x14b8a6),
-        emissive: new THREE.Color(0x0f5b54),
-        emissiveIntensity: 0.55,
-        shininess: 24,
+        color: new THREE.Color(0x4ca771),
+        emissive: new THREE.Color(0x1f613b),
+        emissiveIntensity: 0.52,
+        shininess: 22,
         polygonOffset: true,
         polygonOffsetFactor: -2,
         polygonOffsetUnits: -2,
       }),
       selectedJoint: new THREE.MeshPhongMaterial({
-        color: new THREE.Color(0x38bdf8),
-        emissive: new THREE.Color(0x0369a1),
-        emissiveIntensity: 0.58,
+        color: new THREE.Color(0x63b3d1),
+        emissive: new THREE.Color(0x1a536c),
+        emissiveIntensity: 0.56,
         shininess: 24,
         polygonOffset: true,
         polygonOffsetFactor: -2,
         polygonOffsetUnits: -2,
       }),
       selectedMuscle: new THREE.MeshPhongMaterial({
-        color: new THREE.Color(0xfb923c),
-        emissive: new THREE.Color(0x9a3412),
-        emissiveIntensity: 0.52,
+        color: new THREE.Color(0xdf8862),
+        emissive: new THREE.Color(0x873a1d),
+        emissiveIntensity: 0.5,
         shininess: 20,
         polygonOffset: true,
         polygonOffsetFactor: -2,
         polygonOffsetUnits: -2,
       }),
       partCandidate: new THREE.MeshPhongMaterial({
-        color: new THREE.Color(0xfbbf24),
-        emissive: new THREE.Color(0x92400e),
-        emissiveIntensity: 0.55,
+        color: new THREE.Color(0xebc46b),
+        emissive: new THREE.Color(0x95620d),
+        emissiveIntensity: 0.52,
         shininess: 24,
         polygonOffset: true,
         polygonOffsetFactor: -3,
         polygonOffsetUnits: -3,
       }),
       hovered: new THREE.MeshPhongMaterial({
-        color: new THREE.Color(0x5eead4),
-        emissive: new THREE.Color(0x0f766e),
-        emissiveIntensity: 0.35,
-        shininess: 22,
+        color: new THREE.Color(0x7ac78e),
+        emissive: new THREE.Color(0x2f7d4c),
+        emissiveIntensity: 0.34,
+        shininess: 20,
         polygonOffset: true,
         polygonOffsetFactor: -1,
         polygonOffsetUnits: -1,
@@ -2136,18 +2207,25 @@ export function Canine3DStage({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // 3. Synchronize lighting with Light / Dark mode
+  // Re-sync rail layout when user toggles overview label density
+  useEffect(() => {
+    if (!activeLoadedRef.current) return;
+    syncRailLayout(true);
+    requestRender(true);
+  }, [showAllOverviewLabels, syncRailLayout, requestRender]);
+
+  // 3. Synchronize lighting with Light / Dark mode (never reloads model or resets camera)
   useEffect(() => {
     const lights = lightsRef.current;
     if (!lights) return;
     if (theme === "dark") {
-      lights.hemi.intensity = 1.25;
-      lights.hemi.groundColor.setHex(0x1e293b);
+      lights.hemi.intensity = 1.28;
+      lights.hemi.groundColor.setHex(0x16474a);
       lights.key.intensity = 1.38;
       lights.fill.intensity = 0.82;
     } else {
       lights.hemi.intensity = 1.15;
-      lights.hemi.groundColor.setHex(0x94a3b8);
+      lights.hemi.groundColor.setHex(0x88a89a);
       lights.key.intensity = 1.22;
       lights.fill.intensity = 0.72;
     }
@@ -2631,10 +2709,25 @@ export function Canine3DStage({
             <EyeIcon off={hideLabels} size={15} />
             <span>{hideLabels ? "Show labels" : "Hide labels"}</span>
           </button>
+
+          {onToggleFocusView && (
+            <button
+              type="button"
+              className={`ar-btn ar-btn-sm ar-focus-view-btn ${isFocusedView ? "ar-btn-primary" : "ar-btn-ghost"}`}
+              onClick={onToggleFocusView}
+              aria-pressed={isFocusedView}
+              aria-label={isFocusedView ? "Exit focused view" : "Focused viewing mode"}
+              title={isFocusedView ? "Restore side panels" : "Expand 3D viewer"}
+              data-testid="canine-3d-focus-view-btn"
+            >
+              {isFocusedView ? <MinimizeIcon size={14} /> : <MaximizeIcon size={14} />}
+              <span>{isFocusedView ? "Restore" : "Focus view"}</span>
+            </button>
+          )}
         </div>
       </div>
 
-      {/* Contextual subbar: bilateral L/R side switch, regional detail loader, dewclaw variant */}
+      {/* Contextual subbar: bilateral L/R side switch, overview label density, regional detail loader, dewclaw variant */}
       {(isBilateralSelection ||
         Boolean(suggestedDetailRegion) ||
         activeRegionId !== "overview" ||
@@ -2667,6 +2760,22 @@ export function Canine3DStage({
           )}
 
           <div className="ar-3d-subbar-actions">
+            {activeRegionId === "overview" &&
+              !hideLabels &&
+              railLayout?.mode === "overview" &&
+              railLayout.totalActiveLayerCount > 14 && (
+                <button
+                  type="button"
+                  className={`ar-btn ar-btn-xs ${showAllOverviewLabels ? "ar-btn-tint" : "ar-btn-ghost"}`}
+                  onClick={() => setShowAllOverviewLabels((v) => !v)}
+                  aria-pressed={showAllOverviewLabels}
+                  data-testid="canine-3d-label-density-btn"
+                >
+                  {showAllOverviewLabels
+                    ? "Key labels only"
+                    : `Show all ${railLayout.totalActiveLayerCount} labels`}
+                </button>
+              )}
             {suggestedDetailRegion && (
               <button
                 type="button"

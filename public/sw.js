@@ -5,7 +5,7 @@
  *    into named `anatorove-pack-*` caches when the student downloads a study pack.
  */
 
-const SHELL_CACHE = "anatorove-shell-v4";
+const SHELL_CACHE = "anatorove-shell-v5";
 const PACK_CACHE_PREFIX = "anatorove-pack-";
 const SPECIMEN_CACHE = "anatorove-specimens-v1";
 const SHELL_ROUTES = [
@@ -14,6 +14,7 @@ const SHELL_ROUTES = [
   "/body-map",
   "/parts",
   "/practice",
+  "/settings",
   "/downloads",
   "/manifest.webmanifest",
   "/icons/icon-192.png",

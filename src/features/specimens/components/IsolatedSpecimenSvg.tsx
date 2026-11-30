@@ -67,15 +67,15 @@ export function IsolatedSpecimenSvg({
             cx={highlightDot[0]}
             cy={highlightDot[1]}
             r="6.2"
-            fill="rgba(15, 118, 110, 0.24)"
+            fill="rgba(76, 167, 113, 0.28)"
           />
           <circle
             cx={highlightDot[0]}
             cy={highlightDot[1]}
             r="3.4"
-            fill="#0f766e"
-            stroke="#ffffff"
-            strokeWidth="1.3"
+            fill="#4CA771"
+            stroke="#013237"
+            strokeWidth="1.2"
           />
         </g>
       )}

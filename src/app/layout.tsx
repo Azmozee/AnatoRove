@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Poppins } from "next/font/google";
 import React from "react";
 import { loadAtlasDataset } from "@/domain/anatomy/loader";
 import { AppShell } from "@/features/atlas/components/AppShell";
@@ -6,19 +7,26 @@ import { OfflineAtlasProvider } from "@/features/offline/useOfflineAtlas";
 import { ThemeProvider } from "@/features/theme/ThemeProvider";
 import "./globals.css";
 
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-poppins",
+});
+
 export const metadata: Metadata = {
   title: {
-    default: "AnatoRove — Canine Veterinary Anatomy Atlas",
-    template: "%s | AnatoRove",
+    default: "anatoRove — Canine Veterinary Anatomy Atlas",
+    template: "%s | anatoRove",
   },
   description:
-    "Responsive, installable 2D canine veterinary anatomy atlas and offline identification study web app.",
-  applicationName: "AnatoRove",
+    "Interactive 2D and 3D canine veterinary anatomy atlas and offline identification study application.",
+  applicationName: "anatoRove",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "AnatoRove",
+    title: "anatoRove",
   },
   icons: {
     icon: [
@@ -32,15 +40,15 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#0f5b54" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b1116" },
+    { media: "(prefers-color-scheme: light)", color: "#EAF9E7" },
+    { media: "(prefers-color-scheme: dark)", color: "#081218" },
   ],
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
 };
 
-const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('anatorove-theme');var t=(s==='dark'||s==='light')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var p=localStorage.getItem('anatorove-theme');if(p!=='light'&&p!=='dark'&&p!=='system'){p='system';}var sys=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var t=p==='system'?sys:p;document.documentElement.dataset.theme=t;document.documentElement.dataset.themePreference=p;document.documentElement.style.colorScheme=t;}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -50,18 +58,8 @@ export default function RootLayout({
   const initialDataset = loadAtlasDataset();
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={poppins.variable} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
-          rel="stylesheet"
-        />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body>

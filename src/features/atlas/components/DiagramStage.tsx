@@ -32,6 +32,8 @@ import {
 import {
   AlertTriangleIcon,
   EyeIcon,
+  MaximizeIcon,
+  MinimizeIcon,
   ResetIcon,
   ZoomInIcon,
   ZoomOutIcon,
@@ -62,6 +64,8 @@ interface DiagramStageProps {
   compactMobile?: boolean;
   missingMarkerNotice?: MissingMarkerNotice | null;
   onShowOnDiagram?: (diagramId: string) => void;
+  isFocusedView?: boolean;
+  onToggleFocusView?: () => void;
 }
 
 const EMPTY_PIN_STATUSES: Record<string, PracticePinStatus> = Object.freeze(
@@ -85,6 +89,8 @@ export const DiagramStage = React.memo(function DiagramStage({
   compactMobile = false,
   missingMarkerNotice = null,
   onShowOnDiagram,
+  isFocusedView = false,
+  onToggleFocusView,
 }: DiagramStageProps) {
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const [viewportSize, setViewportSize] = useState<Size>({
@@ -519,10 +525,11 @@ export const DiagramStage = React.memo(function DiagramStage({
             type="button"
             className="ar-btn ar-btn-ghost ar-btn-sm"
             onClick={handleResetView}
-            aria-label="Reset view"
+            aria-label="Fit and reset view"
+            title="Fit to screen and reset view"
           >
             <ResetIcon size={14} />
-            <span>Reset view</span>
+            <span>Fit / Reset</span>
           </button>
           {!practiceMode && onToggleHideLabels && (
             <button
@@ -533,6 +540,20 @@ export const DiagramStage = React.memo(function DiagramStage({
             >
               <EyeIcon off={hideLabels} size={15} />
               <span>{hideLabels ? "Show labels" : "Hide labels"}</span>
+            </button>
+          )}
+          {!practiceMode && onToggleFocusView && (
+            <button
+              type="button"
+              className={`ar-btn ar-btn-sm ar-focus-view-btn ${isFocusedView ? "ar-btn-primary" : "ar-btn-ghost"}`}
+              onClick={onToggleFocusView}
+              aria-pressed={isFocusedView}
+              aria-label={isFocusedView ? "Exit focused view" : "Focused viewing mode"}
+              title={isFocusedView ? "Restore side panels" : "Expand canvas"}
+              data-testid="stage-focus-btn"
+            >
+              {isFocusedView ? <MinimizeIcon size={14} /> : <MaximizeIcon size={14} />}
+              <span>{isFocusedView ? "Restore" : "Focus"}</span>
             </button>
           )}
         </div>

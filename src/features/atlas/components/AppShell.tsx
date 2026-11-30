@@ -4,34 +4,82 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useOfflineAtlas } from "@/features/offline/useOfflineAtlas";
-import { useTheme } from "@/features/theme/ThemeProvider";
+import {
+  useTheme,
+  type ThemePreference,
+} from "@/features/theme/ThemeProvider";
 import {
   AtlasIcon,
-  BodyMapIcon,
   BrandMarkIcon,
-  DownloadsIcon,
   HomeIcon,
+  MonitorIcon,
   MoonIcon,
   PracticeIcon,
   SearchIcon,
+  SettingsIcon,
   SunIcon,
   WifiOffIcon,
 } from "./BrandIcons";
 
-const NAV_ITEMS = [
-  { href: "/", label: "Home", icon: HomeIcon },
-  { href: "/atlas", label: "Atlas", icon: AtlasIcon },
-  { href: "/body-map", label: "Body map", icon: BodyMapIcon },
-  { href: "/practice", label: "Practice", icon: PracticeIcon },
-  { href: "/downloads", label: "Downloads", icon: DownloadsIcon },
+const DESKTOP_CENTER_NAV = [
+  { href: "/", label: "Home", match: (p: string) => p === "/" },
+  {
+    href: "/atlas",
+    label: "Atlas",
+    match: (p: string) =>
+      p.startsWith("/atlas") ||
+      p.startsWith("/body-map") ||
+      p.startsWith("/parts"),
+  },
+  {
+    href: "/practice",
+    label: "Practice",
+    match: (p: string) => p.startsWith("/practice"),
+  },
 ] as const;
+
+const MOBILE_NAV_ITEMS = [
+  { href: "/", label: "Home", icon: HomeIcon, match: (p: string) => p === "/" },
+  {
+    href: "/atlas",
+    label: "Atlas",
+    icon: AtlasIcon,
+    match: (p: string) =>
+      p.startsWith("/atlas") ||
+      p.startsWith("/body-map") ||
+      p.startsWith("/parts"),
+  },
+  {
+    href: "/practice",
+    label: "Practice",
+    icon: PracticeIcon,
+    match: (p: string) => p.startsWith("/practice"),
+  },
+  {
+    href: "/settings",
+    label: "Settings",
+    icon: SettingsIcon,
+    match: (p: string) =>
+      p.startsWith("/settings") || p.startsWith("/downloads"),
+  },
+] as const;
+
+const THEME_OPTIONS: ReadonlyArray<{
+  id: ThemePreference;
+  label: string;
+  icon: typeof SunIcon;
+}> = [
+  { id: "light", label: "Light", icon: SunIcon },
+  { id: "dark", label: "Dark", icon: MoonIcon },
+  { id: "system", label: "System", icon: MonitorIcon },
+];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const { dataset, isOnline, offlineFallbackAvailable, storageOverview } =
     useOfflineAtlas();
-  const { theme, mounted, setTheme } = useTheme();
+  const { preference, mounted, setPreference } = useTheme();
 
   const [quickSearchOpen, setQuickSearchOpen] = useState(false);
   const [quickQuery, setQuickQuery] = useState("");
@@ -74,7 +122,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     router.push(`/atlas?structure=${encodeURIComponent(structureId)}`);
   };
 
-  const activeTheme = mounted ? theme : "light";
+  const activePref: ThemePreference = mounted ? preference : "system";
+  const settingsActive =
+    pathname.startsWith("/settings") || pathname.startsWith("/downloads");
 
   return (
     <div className="ar-shell">
@@ -85,21 +135,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <header className="ar-topbar">
         <div className="ar-topbar-inner">
           <div className="ar-topbar-left">
-            <Link href="/" className="ar-brand" aria-label="AnatoRove home">
+            <Link href="/" className="ar-brand" aria-label="anatoRove home">
               <span className="ar-brand-badge" aria-hidden="true">
-                <BrandMarkIcon size={17} />
+                <BrandMarkIcon size={18} />
               </span>
-              <span className="ar-wordmark">AnatoRove</span>
-              <span className="ar-brand-edition">NAV 6th Ed.</span>
+              <span className="ar-wordmark">anatoRove</span>
             </Link>
           </div>
 
           <nav className="ar-desktop-nav" aria-label="Primary navigation">
-            {NAV_ITEMS.map((item) => {
-              const active =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href);
+            {DESKTOP_CENTER_NAV.map((item) => {
+              const active = item.match(pathname);
               return (
                 <Link
                   key={item.href}
@@ -114,50 +160,42 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </nav>
 
           <div className="ar-topbar-right">
-            <button
-              type="button"
-              className="ar-quicksearch-btn"
-              onClick={() => setQuickSearchOpen(true)}
-              aria-label={`Search ${dataset.inventory.totalUniqueStructures} canine structures`}
-            >
-              <SearchIcon size={13} />
-              <span className="ar-quicksearch-label">
-                Search {dataset.inventory.totalUniqueStructures} structures...
-              </span>
-              <kbd className="ar-kbd">Ctrl K</kbd>
-            </button>
-
             <div
               className="ar-theme-switch"
               role="group"
-              aria-label="Color theme"
+              aria-label="Theme preference"
               data-testid="theme-toggle"
             >
-              <button
-                type="button"
-                className={`ar-theme-btn ${activeTheme === "light" ? "is-active" : ""}`}
-                onClick={() => setTheme("light")}
-                aria-label="Switch to light mode"
-                aria-pressed={activeTheme === "light"}
-                title="Light mode"
-                data-testid="theme-light-btn"
-              >
-                <SunIcon size={13} />
-                <span className="ar-theme-btn-text">Light</span>
-              </button>
-              <button
-                type="button"
-                className={`ar-theme-btn ${activeTheme === "dark" ? "is-active" : ""}`}
-                onClick={() => setTheme("dark")}
-                aria-label="Switch to dark mode"
-                aria-pressed={activeTheme === "dark"}
-                title="Dark mode"
-                data-testid="theme-dark-btn"
-              >
-                <MoonIcon size={13} />
-                <span className="ar-theme-btn-text">Dark</span>
-              </button>
+              {THEME_OPTIONS.map((opt) => {
+                const Icon = opt.icon;
+                const isSelected = activePref === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    className={`ar-theme-btn ${isSelected ? "is-active" : ""}`}
+                    onClick={() => setPreference(opt.id)}
+                    aria-label={`Use ${opt.label.toLowerCase()} theme`}
+                    aria-pressed={isSelected}
+                    title={`${opt.label} theme`}
+                    data-testid={`theme-${opt.id}-btn`}
+                  >
+                    <Icon size={14} />
+                    <span className="ar-theme-btn-text">{opt.label}</span>
+                  </button>
+                );
+              })}
             </div>
+
+            <Link
+              href="/settings"
+              className={`ar-settings-nav-link ${settingsActive ? "is-active" : ""}`}
+              aria-current={settingsActive ? "page" : undefined}
+              data-testid="nav-settings-link"
+            >
+              <SettingsIcon size={15} />
+              <span>Settings</span>
+            </Link>
           </div>
         </div>
       </header>
@@ -168,7 +206,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <span>
             {offlineFallbackAvailable
               ? `Offline mode active · Using ${storageOverview.verifiedPacksCount} downloaded study pack(s) stored on this device.`
-              : "You are offline and no study pack has been downloaded yet. Reconnect and download a pack in Downloads to study offline."}
+              : "You are offline and no study pack has been downloaded yet. Reconnect and download a pack in Settings to study offline."}
           </span>
         </div>
       )}
@@ -178,10 +216,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </main>
 
       <nav className="ar-mobile-nav" aria-label="Mobile primary navigation">
-        {NAV_ITEMS.map((item) => {
+        {MOBILE_NAV_ITEMS.map((item) => {
           const Icon = item.icon;
-          const active =
-            item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+          const active = item.match(pathname);
           return (
             <Link
               key={item.href}
@@ -248,7 +285,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                             <span className={`ar-type-tag is-${item.type}`}>
                               {item.type}
                             </span>
-                            <span className="ar-quicksearch-name">{item.name}</span>
+                            <span className="ar-quicksearch-name">
+                              {item.name}
+                            </span>
                             {item.commonName && (
                               <span className="ar-quicksearch-common">
                                 {item.commonName}
