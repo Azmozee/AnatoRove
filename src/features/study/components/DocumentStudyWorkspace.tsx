@@ -320,7 +320,7 @@ export function DocumentStudyWorkspace({ documentId }: DocumentStudyWorkspacePro
       </header>
 
       {/* Mobile View Switcher (Summary vs PDF) */}
-      <div className="ar-study-sets-strip" style={{ display: "flex" }}>
+      <div className="ar-study-sets-strip ar-doc-mobile-switcher" style={{ display: "flex" }}>
         <button
           type="button"
           className={`ar-chip ${mobilePanel === "summary" ? "is-active" : ""}`}

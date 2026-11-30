@@ -177,7 +177,7 @@ export function PdfIdentificationSessionView({
         </div>
       )}
 
-      <main className="ar-exam-question-card">
+      <section className="ar-exam-question-card" aria-label="Identification prompt">
         <div className="ar-exam-question-head">
           <div className="ar-exam-kicker-group">
             <span className="ar-exam-kicker">{current.topic}</span>
@@ -383,7 +383,7 @@ export function PdfIdentificationSessionView({
             </button>
           )}
         </div>
-      </main>
+      </section>
     </div>
   );
 }

@@ -238,7 +238,7 @@ export function MockExamSessionView({
 
       {/* Main 2-column Exam Layout: Question Stage + Question Navigator */}
       <div className="ar-exam-layout">
-        <main className="ar-exam-question-card" aria-live="polite">
+        <section className="ar-exam-question-card" aria-live="polite" aria-label="Current examination question">
           <div className="ar-exam-question-head">
             <div className="ar-exam-kicker-group">
               <span className="ar-exam-kicker">
@@ -406,7 +406,7 @@ export function MockExamSessionView({
               </button>
             )}
           </div>
-        </main>
+        </section>
 
         {/* Question Navigator Panel */}
         <aside
