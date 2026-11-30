@@ -38,6 +38,9 @@ CLAUDE.md
 /Canine-Atlas-Project-Plan.md
 /docs/
 
+# Local development PDF study database & private blob storage (never commit)
+/.anatorove-local/
+
 # Environment & OS metadata
 .env
 .env.*

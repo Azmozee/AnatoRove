@@ -10,6 +10,7 @@ import {
   type ExamConfig,
   type ExamEvaluationResult,
 } from "@/domain/practice/types";
+import type { PdfExamMetadata } from "@/domain/study/types";
 import {
   ArrowRightIcon,
   CheckCircleIcon,
@@ -28,6 +29,9 @@ interface MockExamResultsViewProps {
   structuresById: Map<string, AnatomyStructure>;
   onRetryExam: () => void;
   onReturnToPractice: () => void;
+  pdfMetadata?: PdfExamMetadata | null;
+  onPracticeWeakTopics?: (weakTopics: string[]) => void;
+  onGenerateAnotherExam?: () => void;
 }
 
 type ReviewFilter = "all" | "missed" | "flagged" | "correct";
@@ -39,6 +43,9 @@ export function MockExamResultsView({
   structuresById,
   onRetryExam,
   onReturnToPractice,
+  pdfMetadata,
+  onPracticeWeakTopics,
+  onGenerateAnotherExam,
 }: MockExamResultsViewProps) {
   const [reviewFilter, setReviewFilter] = useState<ReviewFilter>("all");
   const [active3DReviewId, setActive3DReviewId] = useState<string | null>(null);
@@ -71,7 +78,14 @@ export function MockExamResultsView({
     return "/atlas";
   }, [result.missedStructureIds, config.system]);
 
-  const scrollToReview = () => {
+  const isPdfExam = Boolean(pdfMetadata || (result.byTopic && result.byTopic.length > 0));
+  const primaryPdfDocId =
+    pdfMetadata?.documentIds[0] ??
+    result.reviewItems[0]?.question.pdfSource?.documentId ??
+    null;
+
+  const scrollToReview = (filter?: ReviewFilter) => {
+    if (filter) setReviewFilter(filter);
     reviewSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
@@ -97,10 +111,10 @@ export function MockExamResultsView({
             <button
               type="button"
               className="ar-btn ar-btn-primary"
-              onClick={scrollToReview}
+              onClick={() => scrollToReview(missedCount > 0 ? "missed" : "all")}
               data-testid="results-review-btn"
             >
-              <span>Review answers</span>
+              <span>{missedCount > 0 ? "Review incorrect answers" : "Review answers"}</span>
               <ArrowRightIcon size={15} />
             </button>
             <button
@@ -112,6 +126,43 @@ export function MockExamResultsView({
               <ResetIcon size={15} />
               <span>Retry examination</span>
             </button>
+            {isPdfExam && onPracticeWeakTopics && (result.weakTopics?.length ?? 0) > 0 && (
+              <button
+                type="button"
+                className="ar-btn ar-btn-secondary"
+                onClick={() => onPracticeWeakTopics(result.weakTopics ?? [])}
+                data-testid="results-weak-topics-btn"
+              >
+                Practice weak topics
+              </button>
+            )}
+            {isPdfExam && onGenerateAnotherExam && (
+              <button
+                type="button"
+                className="ar-btn ar-btn-secondary"
+                onClick={onGenerateAnotherExam}
+                data-testid="results-generate-another-btn"
+              >
+                Generate another examination
+              </button>
+            )}
+            {isPdfExam && primaryPdfDocId ? (
+              <Link
+                href={`/study/${encodeURIComponent(primaryPdfDocId)}`}
+                className="ar-btn ar-btn-secondary"
+                data-testid="results-open-pdf-link"
+              >
+                Return to study summary
+              </Link>
+            ) : (
+              <Link
+                href={exploreAtlasHref}
+                className="ar-btn ar-btn-secondary"
+                data-testid="results-explore-atlas-link"
+              >
+                Explore relevant anatomy
+              </Link>
+            )}
             <button
               type="button"
               className="ar-btn ar-btn-ghost"
@@ -120,13 +171,6 @@ export function MockExamResultsView({
             >
               Return to Practice
             </button>
-            <Link
-              href={exploreAtlasHref}
-              className="ar-btn ar-btn-secondary"
-              data-testid="results-explore-atlas-link"
-            >
-              Explore relevant anatomy
-            </Link>
           </div>
         </div>
 
@@ -158,6 +202,68 @@ export function MockExamResultsView({
           </div>
         </dl>
       </section>
+
+      {/* Performance Breakdown by Topic & Document (PDF Exams) */}
+      {((result.byTopic && result.byTopic.length > 0) ||
+        (result.byDocument && result.byDocument.length > 0)) && (
+        <section
+          className="ar-results-breakdown-grid"
+          aria-label="Study material performance breakdown"
+        >
+          {result.byTopic && result.byTopic.length > 0 && (
+            <div className="ar-config-panel ar-breakdown-card">
+              <h2 className="ar-config-heading">Topic performance</h2>
+              <ul className="ar-breakdown-list">
+                {result.byTopic.map((bucket) => (
+                  <li key={bucket.key} className="ar-breakdown-row">
+                    <div className="ar-breakdown-label-row">
+                      <span>{bucket.label}</span>
+                      <span className="ar-tabular ar-breakdown-score">
+                        {bucket.correct}/{bucket.total} ({bucket.percentage}%)
+                      </span>
+                    </div>
+                    <div className="ar-progress-track">
+                      <div
+                        className="ar-progress-fill"
+                        style={{ width: `${bucket.percentage}%` }}
+                      />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              {result.weakTopics && result.weakTopics.length > 0 && (
+                <p style={{ margin: "10px 0 0", fontSize: "12.5px", color: "var(--color-warning)" }}>
+                  Focus areas: {result.weakTopics.join(", ")}
+                </p>
+              )}
+            </div>
+          )}
+
+          {result.byDocument && result.byDocument.length > 0 && (
+            <div className="ar-config-panel ar-breakdown-card">
+              <h2 className="ar-config-heading">Document performance</h2>
+              <ul className="ar-breakdown-list">
+                {result.byDocument.map((bucket) => (
+                  <li key={bucket.key} className="ar-breakdown-row">
+                    <div className="ar-breakdown-label-row">
+                      <span>{bucket.label}</span>
+                      <span className="ar-tabular ar-breakdown-score">
+                        {bucket.correct}/{bucket.total} ({bucket.percentage}%)
+                      </span>
+                    </div>
+                    <div className="ar-progress-track">
+                      <div
+                        className="ar-progress-fill"
+                        style={{ width: `${bucket.percentage}%` }}
+                      />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </section>
+      )}
 
       {/* Performance Breakdown by System & Region */}
       {(result.bySystem.length > 0 || result.byRegion.length > 0) && (
@@ -325,12 +431,24 @@ export function MockExamResultsView({
                       )}
                     </div>
                     <span className="ar-review-meta">
-                      {SYSTEM_LABELS[item.question.system]} ·{" "}
-                      {item.question.categoryLabel}
+                      {item.question.pdfSource
+                        ? `${item.question.pdfSource.topic} · ${item.question.categoryLabel}`
+                        : `${SYSTEM_LABELS[item.question.system]} · ${item.question.categoryLabel}`}
                     </span>
                   </div>
 
                   <h3 className="ar-review-prompt">{item.question.prompt}</h3>
+
+                  {item.question.pdfSource?.figureImageUrl && (
+                    <div className="ar-figure-stage-wrap" style={{ marginBottom: "10px" }}>
+                      <img
+                        src={item.question.pdfSource.figureImageUrl}
+                        alt={item.question.pdfSource.figureCaption || "Source figure"}
+                        className="ar-figure-stage-img"
+                        style={{ maxHeight: "260px" }}
+                      />
+                    </div>
+                  )}
 
                   {item.question.diagramRef && !is3DOpen && (
                     <ExamDiagramPreview
@@ -406,17 +524,27 @@ export function MockExamResultsView({
                     <span className="ar-review-source">
                       Source: {item.question.sourceLabel}
                     </span>
-                    <Link
-                      href={atlasHref}
-                      className="ar-btn ar-btn-secondary ar-btn-sm"
-                    >
-                      <span>
-                        {item.question.model3dRef
-                          ? `View ${item.question.structureName} in 3D Atlas`
-                          : `View ${item.question.structureName} in Atlas`}
-                      </span>
-                      <ArrowRightIcon size={13} />
-                    </Link>
+                    {item.question.pdfSource ? (
+                      <Link
+                        href={`/study/${encodeURIComponent(item.question.pdfSource.documentId)}`}
+                        className="ar-btn ar-btn-secondary ar-btn-sm"
+                      >
+                        <span>Open source PDF</span>
+                        <ArrowRightIcon size={13} />
+                      </Link>
+                    ) : (
+                      <Link
+                        href={atlasHref}
+                        className="ar-btn ar-btn-secondary ar-btn-sm"
+                      >
+                        <span>
+                          {item.question.model3dRef
+                            ? `View ${item.question.structureName} in 3D Atlas`
+                            : `View ${item.question.structureName} in Atlas`}
+                        </span>
+                        <ArrowRightIcon size={13} />
+                      </Link>
+                    )}
                   </div>
                 </article>
               );

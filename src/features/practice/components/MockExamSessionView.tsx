@@ -29,6 +29,8 @@ interface MockExamSessionViewProps {
   structuresById: Map<string, AnatomyStructure>;
   onSubmitExam: (finalSession: ExamSessionState, submittedAtMs: number) => void;
   onExitExam: () => void;
+  onSessionProgress?: (state: ExamSessionState) => void;
+  aiNotice?: string | null;
 }
 
 const OPTION_LETTERS = ["A", "B", "C", "D"] as const;
@@ -39,6 +41,8 @@ export function MockExamSessionView({
   structuresById,
   onSubmitExam,
   onExitExam,
+  onSessionProgress,
+  aiNotice,
 }: MockExamSessionViewProps) {
   const [session, setSession] = useState<ExamSessionState>(initialSession);
   const [elapsedSeconds, setElapsedSeconds] = useState<number>(0);
@@ -118,12 +122,20 @@ export function MockExamSessionView({
 
   const handleSelectOption = (optionId: string) => {
     if (!currentQuestion || submittedGuardRef.current) return;
-    setSession((prev) => selectExamAnswer(prev, currentQuestion.id, optionId));
+    setSession((prev) => {
+      const next = selectExamAnswer(prev, currentQuestion.id, optionId);
+      onSessionProgress?.(next);
+      return next;
+    });
   };
 
   const handleToggleFlag = () => {
     if (!currentQuestion || submittedGuardRef.current) return;
-    setSession((prev) => toggleFlagQuestion(prev, currentQuestion.id));
+    setSession((prev) => {
+      const next = toggleFlagQuestion(prev, currentQuestion.id);
+      onSessionProgress?.(next);
+      return next;
+    });
   };
 
   const handleJump = (index: number) => {
@@ -218,13 +230,21 @@ export function MockExamSessionView({
         </span>
       </div>
 
+      {aiNotice && (
+        <div className="ar-study-quota-strip" role="status" style={{ marginBottom: "10px" }}>
+          <span className="ar-study-quota-meta">{aiNotice}</span>
+        </div>
+      )}
+
       {/* Main 2-column Exam Layout: Question Stage + Question Navigator */}
       <div className="ar-exam-layout">
-        <main className="ar-exam-question-card" aria-live="polite">
+        <section className="ar-exam-question-card" aria-live="polite" aria-label="Current examination question">
           <div className="ar-exam-question-head">
             <div className="ar-exam-kicker-group">
               <span className="ar-exam-kicker">
-                {SYSTEM_LABELS[currentQuestion.system]}
+                {currentQuestion.pdfSource
+                  ? currentQuestion.pdfSource.topic
+                  : SYSTEM_LABELS[currentQuestion.system]}
               </span>
               <span className="ar-exam-kicker-dot" aria-hidden="true">
                 ·
@@ -256,6 +276,23 @@ export function MockExamSessionView({
           <h1 className="ar-exam-prompt" data-testid="exam-question-prompt">
             {currentQuestion.prompt}
           </h1>
+
+          {currentQuestion.pdfSource?.figureImageUrl && (
+            <figure style={{ margin: "0 0 14px" }}>
+              <div className="ar-figure-stage-wrap">
+                <img
+                  src={currentQuestion.pdfSource.figureImageUrl}
+                  alt={currentQuestion.pdfSource.figureCaption || "Source PDF diagram"}
+                  className="ar-figure-stage-img"
+                />
+              </div>
+              {currentQuestion.pdfSource.figureCaption && (
+                <figcaption style={{ fontSize: "12px", color: "var(--color-text-secondary)", marginTop: "6px" }}>
+                  {currentQuestion.pdfSource.figureCaption}
+                </figcaption>
+              )}
+            </figure>
+          )}
 
           {(() => {
             const has2D = Boolean(currentQuestion.diagramRef);
@@ -369,7 +406,7 @@ export function MockExamSessionView({
               </button>
             )}
           </div>
-        </main>
+        </section>
 
         {/* Question Navigator Panel */}
         <aside

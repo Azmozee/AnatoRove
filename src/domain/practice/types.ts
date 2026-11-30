@@ -59,6 +59,18 @@ export interface Exam3DRef {
   side: Canine3DSide | null;
 }
 
+export interface PdfQuestionSourceRef {
+  documentId: string;
+  documentTitle: string;
+  pageNumbers: number[];
+  excerpt: string;
+  topic: string;
+  questionType: string;
+  figureId?: string | null;
+  figureImageUrl?: string | null;
+  figureCaption?: string | null;
+}
+
 export interface ExamQuestion {
   id: string;
   category: ExamQuestionCategory;
@@ -74,6 +86,7 @@ export interface ExamQuestion {
   explanation: string;
   diagramRef?: ExamDiagramRef;
   model3dRef?: Exam3DRef;
+  pdfSource?: PdfQuestionSourceRef;
   sourceLabel: string;
 }
 
@@ -166,6 +179,9 @@ export interface ExamEvaluationResult {
   bySystem: BreakdownBucket[];
   byRegion: BreakdownBucket[];
   byCategory: BreakdownBucket[];
+  byTopic?: BreakdownBucket[];
+  byDocument?: BreakdownBucket[];
+  weakTopics?: string[];
   reviewItems: ExamReviewItem[];
   missedStructureIds: string[];
 }
