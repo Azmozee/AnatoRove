@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import type { Canine3DCatalog } from "@/domain/anatomy/canine3dTypes";
 import { buildSafePracticeClue } from "@/domain/anatomy/practice";
 import type { AnatomyStructure, DiagramMarker } from "@/domain/anatomy/types";
 import type { IdentificationQuestion } from "@/domain/practice/types";
@@ -11,11 +12,14 @@ import {
 } from "@/features/atlas/components/DiagramStage";
 import {
   ArrowRightIcon,
+  AtlasIcon,
   CheckCircleIcon,
   ChevronLeftIcon,
+  Cube3DIcon,
   ResetIcon,
   XCircleIcon,
 } from "@/features/atlas/components/BrandIcons";
+import { LazyPractice3DStage } from "./LazyPractice3DStage";
 
 interface IdentificationAttempt {
   question: IdentificationQuestion;
@@ -28,6 +32,7 @@ interface IdentificationAttempt {
 interface IdentificationSessionViewProps {
   questions: IdentificationQuestion[];
   structuresById: Map<string, AnatomyStructure>;
+  catalog3d: Canine3DCatalog | null;
   isOfflineMode: boolean;
   offlineDiagramIds: Set<string>;
   onComplete: (summary: {
@@ -44,9 +49,17 @@ interface IdentificationSessionViewProps {
 
 const OPTION_LETTERS = ["A", "B", "C", "D"] as const;
 
+function buildAtlasHref(q: IdentificationQuestion): string {
+  if (q.modality === "3d") {
+    return `/atlas?structure=${encodeURIComponent(q.structure.id)}&view=3d`;
+  }
+  return `/atlas?structure=${encodeURIComponent(q.structure.id)}&diagram=${encodeURIComponent(q.diagram?.diagramId ?? "")}`;
+}
+
 export function IdentificationSessionView({
   questions,
   structuresById,
+  catalog3d,
   isOfflineMode,
   offlineDiagramIds,
   onComplete,
@@ -61,14 +74,30 @@ export function IdentificationSessionView({
   );
   const [showClue, setShowClue] = useState(false);
   const [finished, setFinished] = useState(false);
+  const [modalityOverrides, setModalityOverrides] = useState<
+    Record<string, "2d" | "3d">
+  >({});
 
   const currentQuestion = !finished ? questions[currentIndex] ?? null : null;
+
+  const activeModality: "2d" | "3d" = currentQuestion
+    ? modalityOverrides[currentQuestion.id] ?? currentQuestion.modality
+    : "2d";
+
+  const canSwitchModality = Boolean(
+    currentQuestion &&
+      currentQuestion.diagram &&
+      currentQuestion.model3dRef &&
+      catalog3d &&
+      !isOfflineMode
+  );
 
   const handleMarkerSelect = (marker: DiagramMarker) => {
     if (
       !currentQuestion ||
       lastAttempt ||
-      currentQuestion.kind !== "locate_on_diagram"
+      currentQuestion.kind !== "locate_on_diagram" ||
+      activeModality !== "2d"
     ) {
       return;
     }
@@ -79,6 +108,27 @@ export function IdentificationSessionView({
       question: currentQuestion,
       selectedLabel: tappedStruct?.name ?? marker.label,
       selectedStructureId: marker.structureId,
+      selectedOptionId: null,
+      correct,
+    };
+    setLastAttempt(record);
+    setAttempts((prev) => [...prev, record]);
+  };
+
+  const handle3DSelect = (structureId: string, structureName: string) => {
+    if (
+      !currentQuestion ||
+      lastAttempt ||
+      currentQuestion.kind !== "locate_on_diagram" ||
+      activeModality !== "3d"
+    ) {
+      return;
+    }
+    const correct = structureId === currentQuestion.structure.id;
+    const record: IdentificationAttempt = {
+      question: currentQuestion,
+      selectedLabel: structureName,
+      selectedStructureId: structureId,
       selectedOptionId: null,
       correct,
     };
@@ -116,20 +166,34 @@ export function IdentificationSessionView({
       const missedIds = attempts
         .filter((a) => !a.correct)
         .map((a) => a.question.structure.id);
-      const uniqueDiagrams = new Set(questions.map((q) => q.diagram.diagramId));
-      const firstDiag = questions[0]?.diagram;
+      const has2D = questions.some((q) => q.modality === "2d");
+      const has3D = questions.some((q) => q.modality === "3d");
+      const uniqueDiagrams = new Set(
+        questions
+          .map((q) => q.diagram?.diagramId)
+          .filter((id): id is string => Boolean(id))
+      );
+      const firstDiag = questions.find((q) => q.diagram)?.diagram;
+      const title =
+        !has3D && uniqueDiagrams.size === 1 && firstDiag
+          ? firstDiag.shortTitle
+          : has2D && has3D
+            ? `2D & 3D identification (${questions.length} structures)`
+            : has3D
+              ? `3D model identification (${questions.length} structures)`
+              : `2D identification (${questions.length} structures)`;
+
       onComplete({
         score,
         total: questions.length,
         missedStructureIds: missedIds,
-        title:
-          uniqueDiagrams.size === 1 && firstDiag
-            ? firstDiag.shortTitle
-            : `Identification practice (${questions.length} structures)`,
+        title,
         diagramId:
-          uniqueDiagrams.size === 1 && firstDiag
+          !has3D && uniqueDiagrams.size === 1 && firstDiag
             ? firstDiag.diagramId
-            : "multi-diagram",
+            : has3D && !has2D
+              ? "3d-identification"
+              : "multi-modal-identification",
       });
       return;
     }
@@ -139,11 +203,8 @@ export function IdentificationSessionView({
   };
 
   const practicePinStatuses = useMemo<Record<string, PracticePinStatus>>(() => {
-    if (!currentQuestion) return {};
+    if (!currentQuestion || activeModality !== "2d") return {};
 
-    // Before answering:
-    // - locate_on_diagram: all pins completely blank (zero spoilers)
-    // - identify_highlighted / name_multiple_choice: highlight ONLY the target pin with "?" (no label leak)
     if (!lastAttempt) {
       if (currentQuestion.kind !== "locate_on_diagram") {
         return {
@@ -155,7 +216,6 @@ export function IdentificationSessionView({
       return {};
     }
 
-    // After answering: reveal feedback pin statuses & structure name
     const statuses: Record<string, PracticePinStatus> = {};
     if (lastAttempt.correct) {
       statuses[currentQuestion.structure.id] = {
@@ -175,7 +235,7 @@ export function IdentificationSessionView({
       };
     }
     return statuses;
-  }, [currentQuestion, lastAttempt]);
+  }, [currentQuestion, lastAttempt, activeModality]);
 
   const scoreSoFar = attempts.filter((a) => a.correct).length;
   const missedAttempts = attempts.filter((a) => !a.correct);
@@ -238,21 +298,29 @@ export function IdentificationSessionView({
             </h2>
             <ul className="ar-review-simple-list">
               {missedAttempts.map((m, idx) => (
-                <li key={`${m.question.id}-${idx}`} className="ar-review-simple-item">
+                <li
+                  key={`${m.question.id}-${idx}`}
+                  className="ar-review-simple-item"
+                >
                   <div className="ar-review-simple-main">
                     <strong>{m.question.structure.name}</strong>
                     <span className="ar-mistake-sub">
                       Your answer: {m.selectedLabel}
                     </span>
-                    <p className="ar-card-supporting" style={{ margin: "4px 0 0" }}>
+                    <p
+                      className="ar-card-supporting"
+                      style={{ margin: "4px 0 0" }}
+                    >
                       {m.question.explanation}
                     </p>
                   </div>
                   <Link
-                    href={`/atlas?structure=${encodeURIComponent(m.question.structure.id)}&diagram=${encodeURIComponent(m.question.diagram.diagramId)}`}
+                    href={buildAtlasHref(m.question)}
                     className="ar-btn ar-btn-secondary ar-btn-sm"
                   >
-                    Open in Atlas
+                    {m.question.modality === "3d"
+                      ? "Open in 3D Atlas"
+                      : "Open in Atlas"}
                   </Link>
                 </li>
               ))}
@@ -273,13 +341,20 @@ export function IdentificationSessionView({
   if (!currentQuestion) return null;
 
   const viewUnavailableOffline =
-    isOfflineMode && !offlineDiagramIds.has(currentQuestion.diagram.diagramId);
+    activeModality === "2d" &&
+    Boolean(currentQuestion.diagram) &&
+    isOfflineMode &&
+    !offlineDiagramIds.has(currentQuestion.diagram!.diagramId);
 
   const kindLabel =
     currentQuestion.kind === "locate_on_diagram"
-      ? "Select on diagram"
+      ? activeModality === "3d"
+        ? "Select on 3D model"
+        : "Select on 2D diagram"
       : currentQuestion.kind === "identify_highlighted"
-        ? "Identify highlighted marker"
+        ? activeModality === "3d"
+          ? "Identify highlighted 3D structure"
+          : "Identify highlighted marker"
         : "Choose anatomical name";
 
   return (
@@ -303,10 +378,50 @@ export function IdentificationSessionView({
           <span className="ar-session-counter ar-tabular">
             Question {currentIndex + 1} of {questions.length}
           </span>
-          <span className="ar-session-meta-pill">{kindLabel}</span>
+          <span className="ar-session-meta-pill">
+            {activeModality.toUpperCase()} · {kindLabel}
+          </span>
         </div>
 
         <div className="ar-session-topbar-right">
+          {canSwitchModality && (
+            <div
+              className="ar-modality-switch"
+              role="group"
+              aria-label="View this structure in 2D or 3D"
+            >
+              <button
+                type="button"
+                className={`ar-modality-btn ${activeModality === "2d" ? "is-active" : ""}`}
+                aria-pressed={activeModality === "2d"}
+                onClick={() =>
+                  setModalityOverrides((prev) => ({
+                    ...prev,
+                    [currentQuestion.id]: "2d",
+                  }))
+                }
+                data-testid="ident-switch-2d-btn"
+              >
+                <AtlasIcon size={13} />
+                <span>2D</span>
+              </button>
+              <button
+                type="button"
+                className={`ar-modality-btn ${activeModality === "3d" ? "is-active" : ""}`}
+                aria-pressed={activeModality === "3d"}
+                onClick={() =>
+                  setModalityOverrides((prev) => ({
+                    ...prev,
+                    [currentQuestion.id]: "3d",
+                  }))
+                }
+                data-testid="ident-switch-3d-btn"
+              >
+                <Cube3DIcon size={13} />
+                <span>3D</span>
+              </button>
+            </div>
+          )}
           <span
             className="ar-score-chip ar-tabular"
             data-testid="practice-score-badge"
@@ -340,19 +455,52 @@ export function IdentificationSessionView({
 
       <div className="ar-practice-grid">
         <div>
-          <DiagramStage
-            diagram={currentQuestion.diagram}
-            selectedStructureId={null}
-            onSelectMarker={handleMarkerSelect}
-            hideLabels={true}
-            practiceMode={true}
-            practicePinStatuses={practicePinStatuses}
-            practiceInteractiveDisabled={
-              currentQuestion.kind !== "locate_on_diagram" ||
-              Boolean(lastAttempt)
-            }
-            offlineUnavailable={viewUnavailableOffline}
-          />
+          {activeModality === "3d" && currentQuestion.model3dRef ? (
+            <LazyPractice3DStage
+              model3dRef={currentQuestion.model3dRef}
+              catalog={catalog3d}
+              structuresById={structuresById}
+              interactionMode={
+                currentQuestion.kind === "locate_on_diagram"
+                  ? "locate"
+                  : "highlight"
+              }
+              interactiveDisabled={Boolean(lastAttempt)}
+              feedback={
+                lastAttempt
+                  ? {
+                      correct: lastAttempt.correct,
+                      selectedStructureId: lastAttempt.selectedStructureId,
+                    }
+                  : null
+              }
+              revealedLabel={
+                lastAttempt ? currentQuestion.structure.name : undefined
+              }
+              canSwitchTo2D={canSwitchModality}
+              onSwitchTo2D={() =>
+                setModalityOverrides((prev) => ({
+                  ...prev,
+                  [currentQuestion.id]: "2d",
+                }))
+              }
+              onSelectStructure={handle3DSelect}
+            />
+          ) : currentQuestion.diagram ? (
+            <DiagramStage
+              diagram={currentQuestion.diagram}
+              selectedStructureId={null}
+              onSelectMarker={handleMarkerSelect}
+              hideLabels={true}
+              practiceMode={true}
+              practicePinStatuses={practicePinStatuses}
+              practiceInteractiveDisabled={
+                currentQuestion.kind !== "locate_on_diagram" ||
+                Boolean(lastAttempt)
+              }
+              offlineUnavailable={viewUnavailableOffline}
+            />
+          ) : null}
         </div>
 
         <aside
@@ -361,7 +509,9 @@ export function IdentificationSessionView({
         >
           <div className="ar-ident-prompt-block">
             <span className="ar-practice-question-kicker">
-              {currentQuestion.diagram.shortTitle}
+              {activeModality === "3d"
+                ? `3D Model · ${currentQuestion.model3dRef?.regionLabel ?? "Canine"}`
+                : currentQuestion.diagram?.shortTitle ?? "2D Atlas"}
             </span>
             {currentQuestion.kind === "locate_on_diagram" ? (
               <>
@@ -372,12 +522,20 @@ export function IdentificationSessionView({
                   {currentQuestion.structure.name}
                 </h2>
                 {currentQuestion.structure.commonName && (
-                  <p className="ar-practice-target-sub" style={{ margin: "2px 0 0" }}>
+                  <p
+                    className="ar-practice-target-sub"
+                    style={{ margin: "2px 0 0" }}
+                  >
                     ({currentQuestion.structure.commonName})
                   </p>
                 )}
-                <p className="ar-practice-side-body" style={{ marginTop: "8px" }}>
-                  Select the matching marker directly on the unlabeled diagram.
+                <p
+                  className="ar-practice-side-body"
+                  style={{ marginTop: "8px" }}
+                >
+                  {activeModality === "3d"
+                    ? "Rotate and zoom the 3D canine model, then click directly on the matching structure."
+                    : "Select the matching marker directly on the unlabeled diagram."}
                 </p>
               </>
             ) : (
@@ -445,8 +603,9 @@ export function IdentificationSessionView({
               data-testid="practice-awaiting-answer"
             >
               <p style={{ margin: 0 }}>
-                Tap a marker pin on the diagram. Zoom and pan at any time to
-                inspect dense regions.
+                {currentQuestion.modality === "3d"
+                  ? "Click a 3D bone, joint, or muscle on the model. Drag to rotate and scroll to zoom."
+                  : "Tap a marker pin on the diagram. Zoom and pan at any time to inspect dense regions."}
               </p>
             </div>
           )}
@@ -491,10 +650,12 @@ export function IdentificationSessionView({
                   <ArrowRightIcon size={14} />
                 </button>
                 <Link
-                  href={`/atlas?structure=${encodeURIComponent(currentQuestion.structure.id)}&diagram=${encodeURIComponent(currentQuestion.diagram.diagramId)}`}
+                  href={buildAtlasHref(currentQuestion)}
                   className="ar-btn ar-btn-secondary ar-btn-sm"
                 >
-                  Study in Atlas
+                  {currentQuestion.modality === "3d"
+                    ? "Study in 3D Atlas"
+                    : "Study in Atlas"}
                 </Link>
               </div>
             </div>

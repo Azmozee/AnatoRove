@@ -98,9 +98,12 @@ export function validateExamQuestionSet(
     }
 
     const normPrompt = normalizeText(q.prompt);
-    const promptKey = q.diagramRef
-      ? `${normPrompt}::${q.diagramRef.diagramId}::${q.structureId}`
-      : normPrompt;
+    const promptKey =
+      q.category === "diagram_identification" && q.diagramRef
+        ? `${normPrompt}::2d::${q.diagramRef.diagramId}::${q.structureId}`
+        : q.category === "model_3d_identification" && q.model3dRef
+          ? `${normPrompt}::3d::${q.model3dRef.regionId}::${q.structureId}`
+          : normPrompt;
     if (seenPrompts.has(promptKey)) {
       errors.push(`Duplicate question prompt '${q.prompt}' in session.`);
     } else {

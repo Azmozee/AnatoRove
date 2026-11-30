@@ -8718,78 +8718,137 @@ textarea {
   border-top: 1px solid var(--color-border);
 }
 
-/* Protected Diagram Preview inside Exam & Review */
+/* Protected Diagram Preview inside Exam & Review (1:1 Pixel-Locked Leader Line) */
 .ar-exam-diagram-card {
   margin: 0;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  background: var(--color-bg);
+  background: var(--color-surface);
 }
 
 .ar-exam-diagram-well {
-  padding: 14px;
+  padding: 16px;
   display: flex;
   justify-content: center;
   align-items: center;
   background: var(--color-specimen-surface);
+  overflow: hidden;
 }
 
-.ar-exam-diagram-frame {
+.ar-exam-diagram-stage-box {
   position: relative;
-  width: 100%;
-  max-width: 540px;
-  max-height: 360px;
-}
-
-.ar-exam-diagram-card.is-compact .ar-exam-diagram-frame {
-  max-width: 400px;
-  max-height: 250px;
+  display: inline-block;
+  line-height: 0;
+  max-width: 100%;
+  transition: transform 200ms ease;
 }
 
 .ar-exam-diagram-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
   display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 360px;
   filter: none !important;
+  user-select: none;
 }
 
-.ar-exam-target-pin {
+.ar-exam-diagram-card.is-compact .ar-exam-diagram-img {
+  max-height: 250px;
+}
+
+.ar-exam-leader-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.ar-exam-anchor-dot {
   position: absolute;
   transform: translate(-50%, -50%);
-  width: 28px;
-  height: 28px;
+  width: 11px;
+  height: 11px;
   border-radius: 999px;
   background: var(--color-accent);
-  border: 2.5px solid #FFFFFF;
-  color: var(--color-btn-primary-text);
-  font-size: 13px;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 2px #013237;
+  pointer-events: none;
+}
+
+.ar-exam-anchor-dot.is-revealed {
+  background: var(--color-accent);
+}
+
+.ar-exam-callout-badge {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 26px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #013237;
+  border: 2px solid #FFFFFF;
+  color: #EAF9E7;
+  font-size: 12px;
   font-weight: 600;
+  line-height: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  white-space: nowrap;
   box-shadow: 0 2px 6px rgba(1, 50, 55, 0.35);
   pointer-events: none;
 }
 
-.ar-exam-target-pin.is-revealed {
-  width: 24px;
-  height: 24px;
-  font-size: 12px;
-}
-
-.ar-exam-revealed-tag {
-  position: absolute;
-  transform: translate(-50%, 16px);
-  padding: 3px 9px;
+.ar-exam-callout-badge.is-revealed {
   border-radius: var(--radius-sm);
   background: #013237;
   color: #EAF9E7;
   font-size: 11.5px;
   font-weight: 500;
-  white-space: nowrap;
-  pointer-events: none;
+}
+
+/* Segmented 2D / 3D modality switcher in Practice & Exam toolbars */
+.ar-modality-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  gap: 2px;
+}
+
+.ar-modality-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.ar-modality-btn:hover:not(.is-active) {
+  color: var(--color-text);
+  background: var(--color-surface-hover);
+}
+
+.ar-modality-btn.is-active {
+  background: var(--color-accent);
+  color: var(--color-btn-primary-text);
+  font-weight: 600;
 }
 
 .ar-exam-diagram-caption {
@@ -9341,4 +9400,105 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 2px;
+}
+
+/* Interactive 3D Viewer inside Identification Practice & Mock Examination */
+.ar-practice-3d-card {
+  margin: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+}
+
+.ar-practice-3d-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.ar-practice-3d-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+  flex-wrap: wrap;
+}
+
+.ar-practice-3d-revealed {
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-border);
+  color: var(--ok-ink);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ar-practice-3d-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ar-practice-3d-viewport {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  background: var(--color-bg);
+  overflow: hidden;
+  touch-action: none;
+}
+
+.ar-practice-3d-card.is-compact .ar-practice-3d-viewport {
+  height: 260px;
+}
+
+@media (max-width: 639px) {
+  .ar-practice-3d-viewport {
+    height: 300px;
+  }
+
+  .ar-practice-3d-card.is-compact .ar-practice-3d-viewport {
+    height: 230px;
+  }
+}
+
+.ar-practice-3d-viewport.is-selectable {
+  cursor: pointer;
+}
+
+.ar-practice-3d-canvas-host,
+.ar-practice-3d-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ar-practice-3d-caption {
+  padding: 8px 14px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.ar-review-3d-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.ar-review-3d-wrap .ar-practice-3d-card {
+  width: 100%;
 }

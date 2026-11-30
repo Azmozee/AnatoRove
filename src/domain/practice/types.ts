@@ -1,4 +1,8 @@
 import type {
+  Canine3DRegionId,
+  Canine3DSide,
+} from "@/domain/anatomy/canine3dTypes";
+import type {
   AnatomyDiagram,
   AnatomyStructure,
   BodyRegionCategory,
@@ -7,6 +11,8 @@ import type {
 } from "@/domain/anatomy/types";
 
 export type PracticeMode = "identification" | "exam";
+
+export type VisualModeFilter = "both" | "2d" | "3d";
 
 export type SystemFilter = "mixed" | StructureType;
 
@@ -24,6 +30,7 @@ export type ExamQuestionCategory =
   | "classification"
   | "related_structures"
   | "diagram_identification"
+  | "model_3d_identification"
   | "muscle_mechanics";
 
 export interface ExamOption {
@@ -44,6 +51,14 @@ export interface ExamDiagramRef {
   };
 }
 
+export interface Exam3DRef {
+  structureId: string;
+  regionId: Canine3DRegionId;
+  regionLabel: string;
+  layer: StructureType;
+  side: Canine3DSide | null;
+}
+
 export interface ExamQuestion {
   id: string;
   category: ExamQuestionCategory;
@@ -58,6 +73,7 @@ export interface ExamQuestion {
   correctOptionId: string;
   explanation: string;
   diagramRef?: ExamDiagramRef;
+  model3dRef?: Exam3DRef;
   sourceLabel: string;
 }
 
@@ -66,6 +82,7 @@ export interface ExamConfig {
   region: RegionFilter;
   questionCount: number;
   difficulty: DifficultyFilter;
+  visualMode: VisualModeFilter;
   /** Optional countdown timer in minutes; null disables the countdown timer (elapsed time is still tracked). */
   timerMinutes: number | null;
 }
@@ -82,6 +99,7 @@ export interface IdentificationConfig {
   region: RegionFilter;
   questionCount: number;
   difficulty: DifficultyFilter;
+  visualMode: VisualModeFilter;
   format: IdentificationFormatFilter;
   /** Optional specific diagram lock (used when launching Practice from a specific Atlas plate). */
   diagramId: string | null;
@@ -89,12 +107,14 @@ export interface IdentificationConfig {
 
 export interface IdentificationQuestion {
   id: string;
+  modality: "2d" | "3d";
   kind: IdentificationQuestionKind;
   difficulty: DifficultyLevel;
   system: StructureType;
   regionCategory: Exclude<BodyRegionCategory, "all">;
-  diagram: AnatomyDiagram;
-  marker: DiagramMarker;
+  diagram?: AnatomyDiagram;
+  marker?: DiagramMarker;
+  model3dRef?: Exam3DRef;
   structure: AnatomyStructure;
   prompt: string;
   /** Present for identify_highlighted and name_multiple_choice questions. */
@@ -184,6 +204,16 @@ export const EXAM_TIMER_OPTIONS: Array<{ value: number | null; label: string }> 
   { value: 60, label: "60 minutes" },
 ];
 
+export const VISUAL_MODE_OPTIONS: Array<{
+  id: VisualModeFilter;
+  label: string;
+  examLabel: string;
+}> = [
+  { id: "both", label: "2D atlas & 3D models", examLabel: "2D diagrams & 3D models" },
+  { id: "2d", label: "2D atlas only", examLabel: "2D diagrams only" },
+  { id: "3d", label: "3D models only", examLabel: "3D models only" },
+];
+
 export const EXAM_CATEGORY_LABELS: Record<ExamQuestionCategory, string> = {
   structure_identification: "Structure identification",
   terminology: "Anatomical terminology",
@@ -191,7 +221,8 @@ export const EXAM_CATEGORY_LABELS: Record<ExamQuestionCategory, string> = {
   function: "Structure function",
   classification: "Anatomical classification",
   related_structures: "Related structures",
-  diagram_identification: "Diagram identification",
+  diagram_identification: "2D diagram identification",
+  model_3d_identification: "3D model identification",
   muscle_mechanics: "Muscle origins, insertions & actions",
 };
 

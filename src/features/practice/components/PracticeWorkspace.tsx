@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import type { Canine3DCatalog } from "@/domain/anatomy/canine3dTypes";
 import {
   createExamSession,
   evaluateExamSession,
@@ -35,10 +36,20 @@ import { PracticeSetupView } from "./PracticeSetupView";
 
 type WorkspaceView = "setup" | "identification" | "exam" | "exam_results";
 
+let cachedPractice3DCatalogPromise: Promise<Canine3DCatalog | null> | null = null;
+
+function fetchPractice3DCatalog(): Promise<Canine3DCatalog | null> {
+  if (!cachedPractice3DCatalogPromise) {
+    cachedPractice3DCatalogPromise = fetch("/api/models/canine")
+      .then((res) => (res.ok ? (res.json() as Promise<Canine3DCatalog>) : null))
+      .catch(() => null);
+  }
+  return cachedPractice3DCatalogPromise;
+}
+
 function chooseBestQuestionCount(current: number, available: number): number {
   if (available <= 0) return 0;
   if (current > 0 && current <= available) return current;
-  // Pick the largest preset <= available, or available itself if < 10
   let best = Math.min(available, QUESTION_COUNT_PRESETS[0]);
   for (const preset of QUESTION_COUNT_PRESETS) {
     if (preset <= available && preset <= 20) {
@@ -73,6 +84,7 @@ export function PracticeWorkspace() {
   const validInitialDiagram =
     diagramParam && diagramsById.has(diagramParam) ? diagramParam : null;
 
+  const [catalog3d, setCatalog3d] = useState<Canine3DCatalog | null>(null);
   const [view, setView] = useState<WorkspaceView>("setup");
   const [mode, setMode] = useState<PracticeMode>(
     modeParam === "exam" && !validInitialDiagram ? "exam" : "identification"
@@ -83,6 +95,7 @@ export function PracticeWorkspace() {
     region: "all",
     questionCount: 10,
     difficulty: "mixed",
+    visualMode: validInitialDiagram ? "2d" : "both",
     format: validInitialDiagram ? "locate_on_diagram" : "mixed",
     diagramId: validInitialDiagram,
   }));
@@ -92,8 +105,22 @@ export function PracticeWorkspace() {
     region: "all",
     questionCount: 20,
     difficulty: "mixed",
+    visualMode: "both",
     timerMinutes: null,
   });
+
+  // Load tiny 3D metadata catalog lazily so 3D questions are available without downloading any GLBs until started
+  useEffect(() => {
+    let active = true;
+    fetchPractice3DCatalog().then((cat) => {
+      if (active && cat) {
+        setCatalog3d(cat);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Active sessions
   const [identQuestions, setIdentQuestions] = useState<IdentificationQuestion[]>(
@@ -120,7 +147,6 @@ export function PracticeWorkspace() {
     [dataset, activeSystem]
   );
 
-  // Reset region to "all" if switching systems invalidates the current region
   useEffect(() => {
     const validRegions = new Set(regionOptions.map((r) => r.id));
     if (mode === "identification" && !validRegions.has(identConfig.region)) {
@@ -131,15 +157,15 @@ export function PracticeWorkspace() {
     }
   }, [regionOptions, mode, identConfig.region, examConfig.region]);
 
-  // Precompute verified exam question pool once per dataset load for instant count validation
+  // Precompute verified exam question pool (2D + 3D + text)
   const allVerifiedExamQuestions = useMemo(
-    () => buildAllVerifiedExamQuestions(dataset, 2026),
-    [dataset]
+    () => buildAllVerifiedExamQuestions(dataset, 2026, catalog3d),
+    [dataset, catalog3d]
   );
 
   const identAvailableCount = useMemo(
-    () => countIdentificationPool(dataset, identConfig),
-    [dataset, identConfig]
+    () => countIdentificationPool(dataset, identConfig, catalog3d),
+    [dataset, identConfig, catalog3d]
   );
 
   const examAvailableCount = useMemo(
@@ -147,7 +173,6 @@ export function PracticeWorkspace() {
     [allVerifiedExamQuestions, examConfig]
   );
 
-  // Keep selected questionCount aligned when pool shrinks or expands from 0
   useEffect(() => {
     setIdentConfig((prev) => {
       const next = chooseBestQuestionCount(
@@ -172,7 +197,8 @@ export function PracticeWorkspace() {
     const { questions } = generateIdentificationSession(
       dataset,
       identConfig,
-      Date.now()
+      Date.now(),
+      catalog3d
     );
     if (questions.length === 0) return;
     setIdentQuestions(questions);
@@ -184,7 +210,8 @@ export function PracticeWorkspace() {
     const { questions } = generateMockExamQuestions(
       dataset,
       examConfig,
-      Date.now()
+      Date.now(),
+      catalog3d
     );
     if (questions.length === 0) return;
     const session = createExamSession(examConfig, questions, Date.now());
@@ -253,6 +280,7 @@ export function PracticeWorkspace() {
         key={identSessionKey}
         questions={identQuestions}
         structuresById={structuresById}
+        catalog3d={catalog3d}
         isOfflineMode={isOfflineMode}
         offlineDiagramIds={offlineDiagramIds}
         onComplete={handleCompleteIdentification}
@@ -271,6 +299,8 @@ export function PracticeWorkspace() {
       <MockExamSessionView
         key={activeExamSession.sessionId}
         initialSession={activeExamSession}
+        catalog3d={catalog3d}
+        structuresById={structuresById}
         onSubmitExam={handleSubmitExam}
         onExitExam={() => {
           setActiveExamSession(null);
@@ -285,6 +315,8 @@ export function PracticeWorkspace() {
       <MockExamResultsView
         config={activeExamSession.config}
         result={examResult}
+        catalog3d={catalog3d}
+        structuresById={structuresById}
         onRetryExam={handleStartExam}
         onReturnToPractice={() => {
           setView("setup");
@@ -312,6 +344,7 @@ export function PracticeWorkspace() {
       availableCount={
         mode === "identification" ? identAvailableCount : examAvailableCount
       }
+      has3DCatalog={Boolean(catalog3d) && !isOfflineMode}
       isOfflineMode={isOfflineMode}
       offlineDiagramIds={offlineDiagramIds}
       onStartIdentification={handleStartIdentification}

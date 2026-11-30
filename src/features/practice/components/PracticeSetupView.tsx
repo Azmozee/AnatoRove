@@ -6,6 +6,7 @@ import {
   DIFFICULTY_OPTIONS,
   EXAM_TIMER_OPTIONS,
   QUESTION_COUNT_PRESETS,
+  VISUAL_MODE_OPTIONS,
   type DifficultyFilter,
   type ExamConfig,
   type IdentificationConfig,
@@ -15,6 +16,7 @@ import {
   type RegionFilter,
   type SystemFilter,
   type SystemOption,
+  type VisualModeFilter,
 } from "@/domain/practice/types";
 import type { PracticeSessionRecord } from "@/features/offline/db";
 import {
@@ -36,6 +38,7 @@ interface PracticeSetupViewProps {
   onChangeIdentConfig: (patch: Partial<IdentificationConfig>) => void;
   onChangeExamConfig: (patch: Partial<ExamConfig>) => void;
   availableCount: number;
+  has3DCatalog: boolean;
   isOfflineMode: boolean;
   offlineDiagramIds: Set<string>;
   onStartIdentification: () => void;
@@ -64,6 +67,7 @@ export function PracticeSetupView({
   onChangeIdentConfig,
   onChangeExamConfig,
   availableCount,
+  has3DCatalog,
   isOfflineMode,
   offlineDiagramIds,
   onStartIdentification,
@@ -328,6 +332,32 @@ export function PracticeSetupView({
           {mode === "identification" ? (
             <>
               <label className="ar-config-field">
+                <span className="ar-config-label">Viewer mode</span>
+                <select
+                  className="ar-config-select"
+                  value={identConfig.visualMode}
+                  onChange={(e) => {
+                    const nextVisual = e.target.value as VisualModeFilter;
+                    onChangeIdentConfig({
+                      visualMode: nextVisual,
+                      diagramId: nextVisual === "3d" ? null : identConfig.diagramId,
+                    });
+                  }}
+                  data-testid="config-visual-select"
+                >
+                  {VISUAL_MODE_OPTIONS.map((opt) => (
+                    <option
+                      key={opt.id}
+                      value={opt.id}
+                      disabled={opt.id === "3d" && !has3DCatalog}
+                    >
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="ar-config-field">
                 <span className="ar-config-label">Question format</span>
                 <select
                   className="ar-config-select"
@@ -347,51 +377,79 @@ export function PracticeSetupView({
                 </select>
               </label>
 
+              {identConfig.visualMode !== "3d" && (
+                <label className="ar-config-field">
+                  <span className="ar-config-label">2D atlas plate (optional)</span>
+                  <select
+                    className="ar-config-select"
+                    value={identConfig.diagramId ?? "all"}
+                    onChange={(e) =>
+                      onChangeIdentConfig({
+                        diagramId: e.target.value === "all" ? null : e.target.value,
+                      })
+                    }
+                    data-testid="config-diagram-select"
+                  >
+                    <option value="all">All matching atlas plates</option>
+                    {diagrams.map((d) => (
+                      <option key={d.diagramId} value={d.diagramId}>
+                        {d.shortTitle} ({d.markers.length} markers)
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+            </>
+          ) : (
+            <>
               <label className="ar-config-field">
-                <span className="ar-config-label">Atlas diagram</span>
+                <span className="ar-config-label">Visual questions</span>
                 <select
                   className="ar-config-select"
-                  value={identConfig.diagramId ?? "all"}
+                  value={examConfig.visualMode}
                   onChange={(e) =>
-                    onChangeIdentConfig({
-                      diagramId: e.target.value === "all" ? null : e.target.value,
+                    onChangeExamConfig({
+                      visualMode: e.target.value as VisualModeFilter,
                     })
                   }
-                  data-testid="config-diagram-select"
+                  data-testid="config-visual-select"
                 >
-                  <option value="all">All matching atlas plates</option>
-                  {diagrams.map((d) => (
-                    <option key={d.diagramId} value={d.diagramId}>
-                      {d.shortTitle} ({d.markers.length} markers)
+                  {VISUAL_MODE_OPTIONS.map((opt) => (
+                    <option
+                      key={opt.id}
+                      value={opt.id}
+                      disabled={opt.id === "3d" && !has3DCatalog}
+                    >
+                      {opt.examLabel}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="ar-config-field">
+                <span className="ar-config-label">Examination timer (optional)</span>
+                <select
+                  className="ar-config-select"
+                  value={examConfig.timerMinutes === null ? "none" : String(examConfig.timerMinutes)}
+                  onChange={(e) =>
+                    onChangeExamConfig({
+                      timerMinutes:
+                        e.target.value === "none" ? null : Number(e.target.value),
+                    })
+                  }
+                  data-testid="config-timer-select"
+                >
+                  {EXAM_TIMER_OPTIONS.map((opt) => (
+                    <option
+                      key={opt.label}
+                      value={opt.value === null ? "none" : String(opt.value)}
+                    >
+                      {opt.label}
                     </option>
                   ))}
                 </select>
               </label>
             </>
-          ) : (
-            <label className="ar-config-field">
-              <span className="ar-config-label">Examination timer (optional)</span>
-              <select
-                className="ar-config-select"
-                value={examConfig.timerMinutes === null ? "none" : String(examConfig.timerMinutes)}
-                onChange={(e) =>
-                  onChangeExamConfig({
-                    timerMinutes:
-                      e.target.value === "none" ? null : Number(e.target.value),
-                  })
-                }
-                data-testid="config-timer-select"
-              >
-                {EXAM_TIMER_OPTIONS.map((opt) => (
-                  <option
-                    key={opt.label}
-                    value={opt.value === null ? "none" : String(opt.value)}
-                  >
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-            </label>
           )}
         </div>
 

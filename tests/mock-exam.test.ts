@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { loadCanine3DCatalog } from "../src/domain/anatomy/canine3dLoader";
 import { loadAtlasDataset } from "../src/domain/anatomy/loader";
 import {
   countUnanswered,
@@ -26,8 +27,9 @@ import {
 } from "../src/domain/practice/questionValidator";
 
 const dataset = loadAtlasDataset(process.cwd());
+const catalog3d = loadCanine3DCatalog(process.cwd());
 
-describe("Mock Examination & Practice Question Engine", () => {
+describe("Mock Examination & Practice Question Engine (2D + 3D)", () => {
   it("derives dynamic anatomical systems and regions directly from verified dataset records", () => {
     const systems = getDynamicSystemOptions(dataset);
     assert.ok(systems.some((s) => s.id === "mixed" && s.count > 200));
@@ -42,21 +44,22 @@ describe("Mock Examination & Practice Question Engine", () => {
     assert.ok(allRegions.some((r) => r.id === "hindlimb" && r.count > 0));
   });
 
-  it("generates a large validated question pool strictly excluding disputed structures", () => {
+  it("generates a large validated 2D + 3D question pool strictly excluding disputed structures", () => {
     const disputedIds = new Set(
       dataset.structures.filter((s) => s.hasDisputedClaims).map((s) => s.id)
     );
     assert.ok(disputedIds.size > 0);
 
-    const allQuestions = buildAllVerifiedExamQuestions(dataset, 4242);
+    const allQuestions = buildAllVerifiedExamQuestions(dataset, 4242, catalog3d);
     assert.ok(
-      allQuestions.length >= 400,
-      `Expected a rich verified question pool, got ${allQuestions.length}`
+      allQuestions.length >= 1700,
+      `Expected >= 1700 verified 2D+3D questions, got ${allQuestions.length}`
     );
 
     const categoriesSeen = new Set<string>();
     const difficultiesSeen = new Set<string>();
     const correctIndexCounts = [0, 0, 0, 0];
+    let count3D = 0;
 
     for (const q of allQuestions) {
       const check = validateExamQuestion(q);
@@ -87,8 +90,17 @@ describe("Mock Examination & Practice Question Engine", () => {
           `Diagram question ${q.id} must only use label-safe plates`
         );
       }
+
+      if (q.model3dRef) {
+        count3D += 1;
+        assert.ok(
+          catalog3d.models.some((m) => m.id === q.model3dRef!.regionId),
+          `3D question ${q.id} must reference a real verified GLB region`
+        );
+      }
     }
 
+    assert.ok(count3D >= 250, `Expected >= 250 verified 3D questions, got ${count3D}`);
     assert.ok(categoriesSeen.has("structure_identification"));
     assert.ok(categoriesSeen.has("terminology"));
     assert.ok(categoriesSeen.has("location"));
@@ -96,13 +108,13 @@ describe("Mock Examination & Practice Question Engine", () => {
     assert.ok(categoriesSeen.has("classification"));
     assert.ok(categoriesSeen.has("related_structures"));
     assert.ok(categoriesSeen.has("diagram_identification"));
+    assert.ok(categoriesSeen.has("model_3d_identification"));
     assert.ok(categoriesSeen.has("muscle_mechanics"));
 
     assert.ok(difficultiesSeen.has("easy"));
     assert.ok(difficultiesSeen.has("medium"));
     assert.ok(difficultiesSeen.has("hard"));
 
-    // Verify correct options are distributed across A/B/C/D (never clustered in slot 0)
     for (const count of correctIndexCounts) {
       assert.ok(
         count > allQuestions.length * 0.15,
@@ -111,7 +123,7 @@ describe("Mock Examination & Practice Question Engine", () => {
     }
   });
 
-  it("supports system, region, and difficulty filters and produces unique 100-question exams", () => {
+  it("supports system, region, difficulty, and 2D/3D visualMode filters for unique 100-question exams", () => {
     const mixed100 = generateMockExamQuestions(
       dataset,
       {
@@ -119,16 +131,68 @@ describe("Mock Examination & Practice Question Engine", () => {
         region: "all",
         questionCount: 100,
         difficulty: "mixed",
+        visualMode: "both",
         timerMinutes: 60,
       },
-      999
+      999,
+      catalog3d
     );
     assert.equal(mixed100.questions.length, 100);
+    assert.ok(
+      mixed100.questions.some((q) => q.category === "model_3d_identification"),
+      "Mixed exam must include 3D model questions"
+    );
+    assert.ok(
+      mixed100.questions.some((q) => q.category === "diagram_identification"),
+      "Mixed exam must include 2D diagram questions"
+    );
     const setCheck = validateExamQuestionSet(mixed100.questions);
     assert.equal(
       setCheck.valid,
       true,
       `100-question exam failed validation: ${setCheck.errors.join("; ")}`
+    );
+
+    const only2D = generateMockExamQuestions(
+      dataset,
+      {
+        system: "mixed",
+        region: "all",
+        questionCount: 20,
+        difficulty: "mixed",
+        visualMode: "2d",
+        timerMinutes: null,
+      },
+      101,
+      catalog3d
+    );
+    assert.equal(
+      only2D.questions.some((q) => q.category === "model_3d_identification"),
+      false,
+      "2D-only exam must exclude 3D questions"
+    );
+
+    const only3D = generateMockExamQuestions(
+      dataset,
+      {
+        system: "mixed",
+        region: "all",
+        questionCount: 20,
+        difficulty: "mixed",
+        visualMode: "3d",
+        timerMinutes: null,
+      },
+      202,
+      catalog3d
+    );
+    assert.equal(
+      only3D.questions.some((q) => q.category === "diagram_identification"),
+      false,
+      "3D-only exam must exclude 2D diagram questions"
+    );
+    assert.ok(
+      only3D.questions.some((q) => q.category === "model_3d_identification"),
+      "3D-only exam must include 3D visual questions"
     );
 
     const forelimbBones = generateMockExamQuestions(
@@ -138,9 +202,11 @@ describe("Mock Examination & Practice Question Engine", () => {
         region: "forelimb",
         questionCount: 10,
         difficulty: "mixed",
+        visualMode: "both",
         timerMinutes: null,
       },
-      123
+      123,
+      catalog3d
     );
     assert.equal(forelimbBones.questions.length, 10);
     for (const q of forelimbBones.questions) {
@@ -149,8 +215,8 @@ describe("Mock Examination & Practice Question Engine", () => {
     }
 
     const hardMuscles = filterExamQuestions(
-      buildAllVerifiedExamQuestions(dataset, 55),
-      { system: "muscle", region: "all", difficulty: "hard" }
+      buildAllVerifiedExamQuestions(dataset, 55, catalog3d),
+      { system: "muscle", region: "all", difficulty: "hard", visualMode: "both" }
     );
     assert.ok(hardMuscles.length >= 50);
     for (const q of hardMuscles) {
@@ -167,9 +233,11 @@ describe("Mock Examination & Practice Question Engine", () => {
         region: "all",
         questionCount: 10,
         difficulty: "mixed",
+        visualMode: "both",
         timerMinutes: 15,
       },
-      777
+      777,
+      catalog3d
     );
     assert.equal(questions.length, 10);
 
@@ -180,6 +248,7 @@ describe("Mock Examination & Practice Question Engine", () => {
         region: "all",
         questionCount: 10,
         difficulty: "mixed",
+        visualMode: "both",
         timerMinutes: 15,
       },
       questions,
@@ -187,9 +256,12 @@ describe("Mock Examination & Practice Question Engine", () => {
     );
     assert.equal(countUnanswered(session), 10);
 
-    // Answer 6 correctly, 2 incorrectly, leave 2 unanswered, flag 2
     for (let i = 0; i < 6; i++) {
-      session = selectExamAnswer(session, questions[i].id, questions[i].correctOptionId);
+      session = selectExamAnswer(
+        session,
+        questions[i].id,
+        questions[i].correctOptionId
+      );
     }
     for (let i = 6; i < 8; i++) {
       const wrongOpt = questions[i].options.find(
@@ -225,39 +297,60 @@ describe("Mock Examination & Practice Question Engine", () => {
     assert.ok(result.byRegion.length >= 1);
   });
 
-  it("generates multi-format Identification Practice sessions while excluding disputed structures", () => {
+  it("generates 2D, 3D, and mixed multi-format Identification Practice sessions excluding disputed structures", () => {
     const disputedIds = new Set(
       dataset.structures.filter((s) => s.hasDisputedClaims).map((s) => s.id)
     );
 
-    const poolCount = countIdentificationPool(dataset, {
-      system: "mixed",
-      region: "all",
-      difficulty: "mixed",
-      diagramId: null,
-    });
-    assert.ok(poolCount >= 100, `Expected >= 100 mapped eligible structures, got ${poolCount}`);
+    const poolBoth = countIdentificationPool(
+      dataset,
+      {
+        system: "mixed",
+        region: "all",
+        difficulty: "mixed",
+        visualMode: "both",
+        diagramId: null,
+      },
+      catalog3d
+    );
+    assert.ok(poolBoth >= 250, `Expected >= 250 2D+3D structures, got ${poolBoth}`);
 
-    const session = generateIdentificationSession(
+    const mixedSession = generateIdentificationSession(
       dataset,
       {
         system: "mixed",
         region: "all",
         questionCount: 15,
         difficulty: "mixed",
+        visualMode: "both",
         format: "mixed",
         diagramId: null,
       },
-      321
+      321,
+      catalog3d
     );
-    assert.equal(session.questions.length, 15);
+    assert.equal(mixedSession.questions.length, 15);
+    assert.ok(mixedSession.questions.some((q) => q.modality === "2d"));
+    assert.ok(mixedSession.questions.some((q) => q.modality === "3d"));
 
-    const kinds = new Set(session.questions.map((q) => q.kind));
-    assert.ok(kinds.has("locate_on_diagram"));
-    assert.ok(kinds.has("identify_highlighted"));
-    assert.ok(kinds.has("name_multiple_choice"));
-
-    for (const q of session.questions) {
+    const only3DSession = generateIdentificationSession(
+      dataset,
+      {
+        system: "bone",
+        region: "all",
+        questionCount: 10,
+        difficulty: "mixed",
+        visualMode: "3d",
+        format: "mixed",
+        diagramId: null,
+      },
+      654,
+      catalog3d
+    );
+    assert.equal(only3DSession.questions.length, 10);
+    for (const q of only3DSession.questions) {
+      assert.equal(q.modality, "3d");
+      assert.ok(q.model3dRef);
       assert.equal(disputedIds.has(q.structure.id), false);
       if (q.kind !== "locate_on_diagram") {
         assert.equal(q.options?.length, 4);

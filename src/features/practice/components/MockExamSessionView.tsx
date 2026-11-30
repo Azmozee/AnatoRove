@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { Canine3DCatalog } from "@/domain/anatomy/canine3dTypes";
+import type { AnatomyStructure } from "@/domain/anatomy/types";
 import {
   countUnanswered,
   formatDuration,
@@ -19,9 +21,12 @@ import {
   FlagIcon,
 } from "@/features/atlas/components/BrandIcons";
 import { ExamDiagramPreview } from "./ExamDiagramPreview";
+import { LazyPractice3DStage } from "./LazyPractice3DStage";
 
 interface MockExamSessionViewProps {
   initialSession: ExamSessionState;
+  catalog3d: Canine3DCatalog | null;
+  structuresById: Map<string, AnatomyStructure>;
   onSubmitExam: (finalSession: ExamSessionState, submittedAtMs: number) => void;
   onExitExam: () => void;
 }
@@ -30,6 +35,8 @@ const OPTION_LETTERS = ["A", "B", "C", "D"] as const;
 
 export function MockExamSessionView({
   initialSession,
+  catalog3d,
+  structuresById,
   onSubmitExam,
   onExitExam,
 }: MockExamSessionViewProps) {
@@ -38,6 +45,9 @@ export function MockExamSessionView({
   const [confirmExitOpen, setConfirmExitOpen] = useState<boolean>(false);
   const [confirmSubmitOpen, setConfirmSubmitOpen] = useState<boolean>(false);
   const [mobileNavOpen, setMobileNavOpen] = useState<boolean>(false);
+  const [visualOverrides, setVisualOverrides] = useState<
+    Record<string, "2d" | "3d">
+  >({});
   const submittedGuardRef = useRef<boolean>(false);
 
   const timerLimitSeconds =
@@ -247,9 +257,55 @@ export function MockExamSessionView({
             {currentQuestion.prompt}
           </h1>
 
-          {currentQuestion.diagramRef && (
-            <ExamDiagramPreview diagramRef={currentQuestion.diagramRef} />
-          )}
+          {(() => {
+            const has2D = Boolean(currentQuestion.diagramRef);
+            const has3D = Boolean(currentQuestion.model3dRef && catalog3d);
+            if (!has2D && !has3D) return null;
+
+            const defaultModality: "2d" | "3d" =
+              currentQuestion.category === "model_3d_identification" && has3D
+                ? "3d"
+                : has2D
+                  ? "2d"
+                  : "3d";
+            const activeModality =
+              visualOverrides[currentQuestion.id] ?? defaultModality;
+
+            if (activeModality === "3d" && currentQuestion.model3dRef && has3D) {
+              return (
+                <LazyPractice3DStage
+                  model3dRef={currentQuestion.model3dRef}
+                  catalog={catalog3d}
+                  structuresById={structuresById}
+                  interactionMode="highlight"
+                  canSwitchTo2D={has2D}
+                  onSwitchTo2D={() =>
+                    setVisualOverrides((prev) => ({
+                      ...prev,
+                      [currentQuestion.id]: "2d",
+                    }))
+                  }
+                />
+              );
+            }
+
+            if (currentQuestion.diagramRef) {
+              return (
+                <ExamDiagramPreview
+                  diagramRef={currentQuestion.diagramRef}
+                  canSwitchTo3D={has3D}
+                  onSwitchTo3D={() =>
+                    setVisualOverrides((prev) => ({
+                      ...prev,
+                      [currentQuestion.id]: "3d",
+                    }))
+                  }
+                />
+              );
+            }
+
+            return null;
+          })()}
 
           {/* Four selectable answer options — NO correctness revealed before submission */}
           <div

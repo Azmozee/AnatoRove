@@ -2,6 +2,8 @@
 
 import React, { useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import type { Canine3DCatalog } from "@/domain/anatomy/canine3dTypes";
+import type { AnatomyStructure } from "@/domain/anatomy/types";
 import { formatDuration } from "@/domain/practice/examSession";
 import {
   SYSTEM_LABELS,
@@ -11,15 +13,19 @@ import {
 import {
   ArrowRightIcon,
   CheckCircleIcon,
+  Cube3DIcon,
   FlagIcon,
   ResetIcon,
   XCircleIcon,
 } from "@/features/atlas/components/BrandIcons";
 import { ExamDiagramPreview } from "./ExamDiagramPreview";
+import { LazyPractice3DStage } from "./LazyPractice3DStage";
 
 interface MockExamResultsViewProps {
   config: ExamConfig;
   result: ExamEvaluationResult;
+  catalog3d: Canine3DCatalog | null;
+  structuresById: Map<string, AnatomyStructure>;
   onRetryExam: () => void;
   onReturnToPractice: () => void;
 }
@@ -29,10 +35,13 @@ type ReviewFilter = "all" | "missed" | "flagged" | "correct";
 export function MockExamResultsView({
   config,
   result,
+  catalog3d,
+  structuresById,
   onRetryExam,
   onReturnToPractice,
 }: MockExamResultsViewProps) {
   const [reviewFilter, setReviewFilter] = useState<ReviewFilter>("all");
+  const [active3DReviewId, setActive3DReviewId] = useState<string | null>(null);
   const reviewSectionRef = useRef<HTMLElement | null>(null);
 
   const filteredItems = useMemo(() => {
@@ -273,9 +282,12 @@ export function MockExamResultsView({
         ) : (
           <div className="ar-review-list">
             {filteredItems.map((item) => {
-              const atlasHref = item.question.diagramRef
-                ? `/atlas?structure=${encodeURIComponent(item.question.structureId)}&diagram=${encodeURIComponent(item.question.diagramRef.diagramId)}`
-                : `/atlas?structure=${encodeURIComponent(item.question.structureId)}`;
+              const atlasHref = item.question.model3dRef
+                ? `/atlas?structure=${encodeURIComponent(item.question.structureId)}&view=3d`
+                : item.question.diagramRef
+                  ? `/atlas?structure=${encodeURIComponent(item.question.structureId)}&diagram=${encodeURIComponent(item.question.diagramRef.diagramId)}`
+                  : `/atlas?structure=${encodeURIComponent(item.question.structureId)}`;
+              const is3DOpen = active3DReviewId === item.question.id;
 
               return (
                 <article
@@ -320,12 +332,53 @@ export function MockExamResultsView({
 
                   <h3 className="ar-review-prompt">{item.question.prompt}</h3>
 
-                  {item.question.diagramRef && (
+                  {item.question.diagramRef && !is3DOpen && (
                     <ExamDiagramPreview
                       diagramRef={item.question.diagramRef}
                       revealedLabel={item.question.structureName}
                       compact={true}
+                      canSwitchTo3D={Boolean(item.question.model3dRef && catalog3d)}
+                      onSwitchTo3D={() => setActive3DReviewId(item.question.id)}
                     />
+                  )}
+
+                  {item.question.model3dRef && (
+                    <div className="ar-review-3d-wrap">
+                      {is3DOpen ? (
+                        <>
+                          <LazyPractice3DStage
+                            model3dRef={item.question.model3dRef}
+                            catalog={catalog3d}
+                            structuresById={structuresById}
+                            interactionMode="highlight"
+                            revealedLabel={item.question.structureName}
+                            compact={true}
+                            canSwitchTo2D={Boolean(item.question.diagramRef)}
+                            onSwitchTo2D={() => setActive3DReviewId(null)}
+                          />
+                          <button
+                            type="button"
+                            className="ar-btn ar-btn-ghost ar-btn-sm"
+                            onClick={() => setActive3DReviewId(null)}
+                          >
+                            Hide 3D preview
+                          </button>
+                        </>
+                      ) : !item.question.diagramRef ? (
+                        <button
+                          type="button"
+                          className="ar-btn ar-btn-secondary ar-btn-sm"
+                          onClick={() => setActive3DReviewId(item.question.id)}
+                          data-testid={`review-3d-toggle-${item.index + 1}`}
+                        >
+                          <Cube3DIcon size={15} />
+                          <span>
+                            Inspect {item.question.structureName} in 3D (
+                            {item.question.model3dRef.regionLabel})
+                          </span>
+                        </button>
+                      ) : null}
+                    </div>
                   )}
 
                   <div className="ar-review-answers">
@@ -357,7 +410,11 @@ export function MockExamResultsView({
                       href={atlasHref}
                       className="ar-btn ar-btn-secondary ar-btn-sm"
                     >
-                      <span>View {item.question.structureName} in Atlas</span>
+                      <span>
+                        {item.question.model3dRef
+                          ? `View ${item.question.structureName} in 3D Atlas`
+                          : `View ${item.question.structureName} in Atlas`}
+                      </span>
                       <ArrowRightIcon size={13} />
                     </Link>
                   </div>

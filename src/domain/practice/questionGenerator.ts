@@ -1,3 +1,8 @@
+import type {
+  Canine3DCatalog,
+  Canine3DRegionId,
+  Canine3DSide,
+} from "@/domain/anatomy/canine3dTypes";
 import { getRegionLabel, BODY_REGION_OPTIONS } from "@/domain/anatomy/regions";
 import { shuffleCandidates } from "@/domain/anatomy/practice";
 import type {
@@ -7,6 +12,7 @@ import type {
   BodyRegionCategory,
   StructureType,
 } from "@/domain/anatomy/types";
+import { preferredRegionForStructure } from "@/features/atlas/canine3dLogic";
 import { buildCuratedExamQuestions } from "./curatedQuestions";
 import { validateExamQuestion } from "./questionValidator";
 import {
@@ -21,6 +27,7 @@ import {
   type RegionFilter,
   type SystemFilter,
   type SystemOption,
+  type VisualModeFilter,
 } from "./types";
 
 function hashSeed(input: string, baseSeed: number): number {
@@ -262,13 +269,67 @@ function inferStructureDifficulty(structure: AnatomyStructure): DifficultyLevel 
   return "hard";
 }
 
+const REGION_3D_LABELS: Record<Canine3DRegionId, string> = {
+  overview: "Full Canine Overview",
+  head: "Head & Skull",
+  "neck-and-back": "Neck & Back",
+  trunk: "Trunk & Thorax",
+  forelimbs: "Forelimbs",
+  forepaws: "Forepaws",
+  hindlimbs: "Hindlimbs",
+  hindpaws: "Hindpaws",
+  tail: "Tail",
+};
+
+/**
+ * Returns the set of structure IDs that actually have selectable meshes or
+ * joint sets in the verified 3D catalog, along with a preferred canonical side.
+ */
+export function buildSelectable3DStructureMap(
+  catalog3d: Canine3DCatalog | null | undefined
+): Map<string, { regionId: Canine3DRegionId; regionLabel: string; side: Canine3DSide | null }> {
+  const map = new Map<
+    string,
+    { regionId: Canine3DRegionId; regionLabel: string; side: Canine3DSide | null }
+  >();
+  if (!catalog3d) return map;
+
+  for (const obj of Object.values(catalog3d.objectsByName)) {
+    for (const atlasId of obj.atlasIds) {
+      if (!map.has(atlasId)) {
+        const regionId = preferredRegionForStructure(atlasId, catalog3d);
+        map.set(atlasId, {
+          regionId,
+          regionLabel: REGION_3D_LABELS[regionId] ?? "3D Canine Model",
+          side: obj.side === "L" || obj.side === "R" ? "L" : obj.side,
+        });
+      }
+    }
+  }
+
+  for (const js of catalog3d.jointSets) {
+    if (!map.has(js.atlasId)) {
+      const regionId = js.regionId || preferredRegionForStructure(js.atlasId, catalog3d);
+      map.set(js.atlasId, {
+        regionId,
+        regionLabel: REGION_3D_LABELS[regionId] ?? "3D Canine Model",
+        side: js.side === "L" || js.side === "R" ? "L" : js.side,
+      });
+    }
+  }
+
+  return map;
+}
+
 /**
  * Generates the complete validated pool of Mock Examination questions from the
- * single-source-of-truth AtlasDataset. Never fabricates facts or includes disputed structures.
+ * single-source-of-truth AtlasDataset (and optional verified Canine3DCatalog).
+ * Never fabricates facts or includes disputed structures.
  */
 export function buildAllVerifiedExamQuestions(
   dataset: AtlasDataset,
-  baseSeed: number = 1337
+  baseSeed: number = 1337,
+  catalog3d?: Canine3DCatalog | null
 ): ExamQuestion[] {
   const eligible = getEligibleStructures(dataset);
   const structureById = new Map(eligible.map((s) => [s.id, s]));
@@ -310,7 +371,29 @@ export function buildAllVerifiedExamQuestions(
   );
 
   // 2. Diagram-based identification (ONLY from label-safe / quiz-clean diagrams!)
+  // Also pre-index 3D selectable structures and label-safe 2D diagrams so visual questions
+  // carry BOTH references whenever available (enabling instant 2D <-> 3D switching!).
+  const selectable3D = buildSelectable3DStructureMap(catalog3d);
   const labelSafeDiagrams = dataset.diagrams.filter(isDiagramLabelSafe);
+  const diagramRefByStructureId = new Map<
+    string,
+    NonNullable<ExamQuestion["diagramRef"]>
+  >();
+  for (const diagram of labelSafeDiagrams) {
+    for (const marker of diagram.markers) {
+      if (diagramRefByStructureId.has(marker.structureId)) continue;
+      diagramRefByStructureId.set(marker.structureId, {
+        diagramId: diagram.diagramId,
+        diagramTitle: diagram.shortTitle,
+        viewingAngle: diagram.viewingAngle,
+        imageUrl: diagram.quizCleanImageUrl ?? diagram.imageUrl,
+        widthPx: diagram.widthPx,
+        heightPx: diagram.heightPx,
+        targetMarker: { x: marker.x, y: marker.y },
+      });
+    }
+  }
+
   const diagramSeenStructure = new Set<string>();
 
   for (const diagram of labelSafeDiagrams) {
@@ -356,6 +439,7 @@ export function buildAllVerifiedExamQuestions(
           : "hard";
 
       const imageUrl = diagram.quizCleanImageUrl ?? diagram.imageUrl;
+      const paired3D = selectable3D.get(structure.id);
 
       const q: ExamQuestion = {
         id: qId,
@@ -378,6 +462,71 @@ export function buildAllVerifiedExamQuestions(
           widthPx: diagram.widthPx,
           heightPx: diagram.heightPx,
           targetMarker: { x: marker.x, y: marker.y },
+        },
+        model3dRef: paired3D
+          ? {
+              structureId: structure.id,
+              regionId: paired3D.regionId,
+              regionLabel: paired3D.regionLabel,
+              layer: structure.type,
+              side: paired3D.side,
+            }
+          : undefined,
+        sourceLabel: buildSourceLabel(structure),
+      };
+
+      if (validateExamQuestion(q).valid) {
+        allQuestions.push(q);
+      }
+    }
+  }
+
+  // 2b. Interactive 3D model identification questions (from verified 3D catalog)
+  if (selectable3D.size > 0) {
+    for (const structure of eligible) {
+      const ref3d = selectable3D.get(structure.id);
+      if (!ref3d) continue;
+
+      const qId = `gen.model3d.${ref3d.regionId}.${structure.id}`;
+      const seed = hashSeed(qId, baseSeed);
+      const distractors = pickStructureDistractors(structure, eligible, seed);
+      const built = buildOptions(
+        qId,
+        structure.name,
+        distractors.map((d) => d.name),
+        seed
+      );
+      if (!built) continue;
+
+      const difficulty: DifficultyLevel =
+        structure.diagramMarkers.length > 0 && structure.commonName
+          ? "easy"
+          : structure.diagramMarkers.length > 0
+            ? "medium"
+            : "hard";
+
+      const paired2D = diagramRefByStructureId.get(structure.id);
+
+      const q: ExamQuestion = {
+        id: qId,
+        category: "model_3d_identification",
+        categoryLabel: EXAM_CATEGORY_LABELS.model_3d_identification,
+        difficulty,
+        system: structure.type,
+        regionCategory: structure.regionCategory,
+        structureId: structure.id,
+        structureName: structure.name,
+        prompt: `Inspect the highlighted canine ${structure.type} in the interactive 3D ${ref3d.regionLabel.toLowerCase()} model. Which anatomical structure is highlighted?`,
+        options: built.options,
+        correctOptionId: built.correctOptionId,
+        explanation: `${structure.name} (${structure.bodyRegion}): ${firstSentence(structure.shortDefinition)}`,
+        diagramRef: paired2D,
+        model3dRef: {
+          structureId: structure.id,
+          regionId: ref3d.regionId,
+          regionLabel: ref3d.regionLabel,
+          layer: structure.type,
+          side: ref3d.side,
         },
         sourceLabel: buildSourceLabel(structure),
       };
@@ -895,30 +1044,36 @@ export function filterExamQuestions(
     system: SystemFilter;
     region: RegionFilter;
     difficulty: DifficultyFilter;
+    visualMode?: VisualModeFilter;
   }
 ): ExamQuestion[] {
+  const visualMode = filter.visualMode ?? "both";
   return allQuestions.filter((q) => {
     if (filter.system !== "mixed" && q.system !== filter.system) return false;
     if (filter.region !== "all" && q.regionCategory !== filter.region) return false;
     if (filter.difficulty !== "mixed" && q.difficulty !== filter.difficulty) return false;
+    if (visualMode === "2d" && q.category === "model_3d_identification") return false;
+    if (visualMode === "3d" && q.category === "diagram_identification") return false;
     return true;
   });
 }
 
 /**
  * Selects a balanced, non-duplicate set of questions for an examination session.
- * Spreads selections across distinct structures and question categories, and
- * balances option positions across A/B/C/D.
+ * Spreads selections across distinct structures and question categories (including
+ * both 2D diagrams and 3D models when visualMode allows), and balances option
+ * positions across A/B/C/D.
  */
 export function generateMockExamQuestions(
   dataset: AtlasDataset,
   config: ExamConfig,
-  seed: number = Date.now()
+  seed: number = Date.now(),
+  catalog3d?: Canine3DCatalog | null
 ): {
   questions: ExamQuestion[];
   availableCount: number;
 } {
-  const all = buildAllVerifiedExamQuestions(dataset, seed);
+  const all = buildAllVerifiedExamQuestions(dataset, seed, catalog3d);
   const filtered = filterExamQuestions(all, config);
   const availableCount = filtered.length;
 
@@ -932,37 +1087,77 @@ export function generateMockExamQuestions(
   const usedPrompts = new Set<string>();
   const structureUsageCount = new Map<string, number>();
 
+  const promptKeyOf = (q: ExamQuestion) =>
+    q.diagramRef
+      ? `${normalizeStr(q.prompt)}::2d::${q.diagramRef.diagramId}::${q.structureId}`
+      : q.model3dRef
+        ? `${normalizeStr(q.prompt)}::3d::${q.model3dRef.regionId}::${q.structureId}`
+        : normalizeStr(q.prompt);
+
+  const tryAdd = (q: ExamQuestion, maxPerStructure: number): boolean => {
+    if (selected.length >= config.questionCount) return false;
+    const key = promptKeyOf(q);
+    if (usedIds.has(q.id) || usedPrompts.has(key)) return false;
+    if ((structureUsageCount.get(q.structureId) ?? 0) >= maxPerStructure) {
+      return false;
+    }
+    selected.push(q);
+    usedIds.add(q.id);
+    usedPrompts.add(key);
+    structureUsageCount.set(
+      q.structureId,
+      (structureUsageCount.get(q.structureId) ?? 0) + 1
+    );
+    return true;
+  };
+
+  // Seed visual balance so mixed/3D exams reliably include 3D & 2D visual questions
+  const visual3dTarget =
+    config.visualMode === "3d"
+      ? Math.min(Math.ceil(config.questionCount * 0.45), config.questionCount)
+      : config.visualMode === "both"
+        ? Math.min(Math.max(2, Math.round(config.questionCount * 0.2)), config.questionCount)
+        : 0;
+  const visual2dTarget =
+    config.visualMode === "2d" || config.visualMode === "both"
+      ? Math.min(Math.max(1, Math.round(config.questionCount * 0.15)), config.questionCount)
+      : 0;
+
+  if (visual3dTarget > 0) {
+    let added3d = 0;
+    for (const q of shuffled) {
+      if (added3d >= visual3dTarget) break;
+      if (q.category === "model_3d_identification" && tryAdd(q, 1)) {
+        added3d += 1;
+      }
+    }
+  }
+
+  if (visual2dTarget > 0) {
+    let added2d = 0;
+    for (const q of shuffled) {
+      if (added2d >= visual2dTarget) break;
+      if (q.category === "diagram_identification" && tryAdd(q, 1)) {
+        added2d += 1;
+      }
+    }
+  }
+
   // Pass 1: maximize unique anatomical structures (at most 1 question per structure)
   for (const q of shuffled) {
     if (selected.length >= config.questionCount) break;
-    const promptKey = q.diagramRef
-      ? `${normalizeStr(q.prompt)}::${q.diagramRef.diagramId}::${q.structureId}`
-      : normalizeStr(q.prompt);
-    if (usedIds.has(q.id) || usedPrompts.has(promptKey)) continue;
-    if ((structureUsageCount.get(q.structureId) ?? 0) >= 1) continue;
-
-    selected.push(q);
-    usedIds.add(q.id);
-    usedPrompts.add(promptKey);
-    structureUsageCount.set(q.structureId, 1);
+    tryAdd(q, 1);
   }
 
   // Pass 2: if more questions are requested than unique structures in the filter, allow additional distinct question types for those structures
   if (selected.length < config.questionCount) {
     for (const q of shuffled) {
       if (selected.length >= config.questionCount) break;
-      const promptKey = q.diagramRef
-        ? `${normalizeStr(q.prompt)}::${q.diagramRef.diagramId}::${q.structureId}`
-        : normalizeStr(q.prompt);
-      if (usedIds.has(q.id) || usedPrompts.has(promptKey)) continue;
-
-      selected.push(q);
-      usedIds.add(q.id);
-      usedPrompts.add(promptKey);
+      tryAdd(q, 10);
     }
   }
 
-  // Re-shuffle final selection so curated + diagram + text questions interleave naturally
+  // Re-shuffle final selection so curated + 2D + 3D + text questions interleave naturally
   const finalQuestions = shuffleCandidates(selected, seed + 211);
   return {
     questions: finalQuestions,
