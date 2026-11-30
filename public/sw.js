@@ -5,7 +5,7 @@
  *    into named `anatorove-pack-*` caches when the student downloads a study pack.
  */
 
-const SHELL_CACHE = "anatorove-shell-v6";
+const SHELL_CACHE = "anatorove-shell-v7";
 const PACK_CACHE_PREFIX = "anatorove-pack-";
 const SPECIMEN_CACHE = "anatorove-specimens-v1";
 const SHELL_ROUTES = [
@@ -98,6 +98,15 @@ self.addEventListener("fetch", (event) => {
   if (
     url.pathname.includes("webpack-hmr") ||
     url.pathname.includes("hot-update")
+  ) {
+    return;
+  }
+
+  // Never cache or intercept private authenticated PDF study routes or auth APIs
+  if (
+    url.pathname.startsWith("/api/study/") ||
+    url.pathname.startsWith("/api/auth/") ||
+    url.pathname.startsWith("/study/")
   ) {
     return;
   }

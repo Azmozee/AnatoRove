@@ -600,7 +600,7 @@ textarea {
   background: var(--topbar-bg);
   border-top: 1px solid var(--color-border);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
 }
 
 .ar-mobile-nav-item {
@@ -9501,4 +9501,599 @@ textarea {
 
 .ar-review-3d-wrap .ar-practice-3d-card {
   width: 100%;
+}
+
+
+/* ============================================================================
+ * Study Materials & AI PDF Learning System
+ * Maintains approved Mint Light / Deep Teal Dark tokens, Poppins, 6-10px radii
+ * ========================================================================== */
+
+.ar-study-page {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4) var(--space-10);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.ar-study-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.ar-study-header-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.ar-study-account-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.ar-study-user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.ar-study-quota-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-size: 13px;
+}
+
+.ar-study-quota-primary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.ar-study-quota-meta {
+  color: var(--color-text-secondary);
+  font-size: 12.5px;
+}
+
+.ar-auth-card {
+  max-width: 460px;
+  width: 100%;
+  margin: var(--space-6) auto;
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.ar-auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+}
+
+.ar-auth-tab {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ar-auth-tab.is-active {
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 600;
+  border: 1px solid var(--color-border);
+}
+
+.ar-form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.ar-input,
+.ar-textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.ar-textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.ar-input:focus-visible,
+.ar-textarea:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.ar-checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.ar-checkbox-row input {
+  margin-top: 3px;
+  accent-color: var(--color-accent);
+}
+
+.ar-upload-dropzone {
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  border: 1.5px dashed var(--color-border-strong);
+  background: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.ar-upload-dropzone.is-dragging {
+  border-color: var(--color-accent);
+  background: var(--color-surface-hover);
+}
+
+.ar-upload-dropzone-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.ar-upload-dropzone-copy {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.ar-upload-controls-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-3);
+  align-items: end;
+}
+
+.ar-upload-progress-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ar-upload-progress-row {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.ar-study-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.ar-study-toolbar .ar-search-input {
+  flex: 1 1 240px;
+}
+
+.ar-study-doc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ar-study-doc-card {
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.ar-study-doc-main {
+  flex: 1 1 300px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ar-study-doc-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ar-study-doc-title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--color-text);
+  word-break: break-word;
+}
+
+.ar-study-doc-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--color-text-secondary);
+}
+
+.ar-study-doc-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ar-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-text-secondary);
+}
+
+.ar-status-pill.is-ready {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-ink);
+}
+
+.ar-status-pill.is-processing,
+.ar-status-pill.is-uploading {
+  background: var(--color-warning-bg);
+  border-color: var(--color-warning-border);
+  color: var(--color-warning);
+}
+
+.ar-status-pill.is-failed {
+  background: var(--color-error-bg);
+  border-color: var(--color-error-border);
+  color: var(--color-error);
+}
+
+.ar-study-sets-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Document Study Workspace (PDF Viewer + Summary + Mock Exam + Identification) */
+.ar-doc-workspace {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-4) var(--space-10);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.ar-doc-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.ar-doc-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+}
+
+.ar-doc-tab {
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ar-doc-tab.is-active {
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 600;
+  border: 1px solid var(--color-border);
+}
+
+.ar-doc-split-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .ar-doc-split-grid.is-side-by-side {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.ar-doc-panel {
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.ar-doc-panel-head {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ar-doc-panel-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ar-pdf-viewer-stage {
+  background: var(--color-bg);
+  min-height: 520px;
+  max-height: 76vh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+}
+
+.ar-pdf-viewer-stage.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  max-height: none;
+  height: 100vh;
+  background: var(--color-bg);
+}
+
+.ar-pdf-canvas-frame {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 1px 4px rgba(1, 50, 55, 0.08);
+  filter: none !important;
+}
+
+.ar-pdf-canvas-frame canvas {
+  display: block;
+  filter: none !important;
+}
+
+.ar-citation-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-accent-text);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ar-citation-chip:hover {
+  background: var(--color-surface-hover);
+  border-color: var(--color-accent-border);
+}
+
+.ar-summary-section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ar-summary-section-block:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.ar-summary-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ar-summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.ar-summary-table th,
+.ar-summary-table td {
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.ar-summary-table th {
+  background: var(--color-bg);
+  font-weight: 600;
+}
+
+/* Source figures & non-destructive hotspot annotation stage */
+.ar-figure-stage-wrap {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  background: var(--color-specimen-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.ar-figure-stage-img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  filter: none !important;
+}
+
+.ar-figure-hidebox {
+  position: absolute;
+  background: #013237;
+  border: 1.5px solid #4ca771;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.ar-figure-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  background: var(--color-accent);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(1, 50, 55, 0.25);
+}
+
+.ar-figure-hotspot.is-target {
+  background: #b93838;
+}
+
+.ar-figure-hotspot.is-correct {
+  background: #2f7d4d;
+}
+
+.ar-source-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 639px) {
+  .ar-source-selector-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ar-source-doc-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+}
+
+.ar-source-doc-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.ar-source-doc-option.is-selected {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
 }

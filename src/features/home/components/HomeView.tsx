@@ -7,6 +7,7 @@ import {
   AtlasIcon,
   Cube3DIcon,
   PracticeIcon,
+  StudyIcon,
 } from "@/features/atlas/components/BrandIcons";
 
 export function HomeView() {
@@ -15,15 +16,15 @@ export function HomeView() {
       <div className="ar-home-container">
         <header className="ar-home-header">
           <p className="ar-home-eyebrow">YOUR STUDY SPACE</p>
-          <h1 className="ar-home-title">Explore canine anatomy.</h1>
+          <h1 className="ar-home-title">Explore veterinary anatomy.</h1>
           <p className="ar-home-lead">
-            Learn, identify, and understand anatomical structures.
+            Learn, identify, and understand anatomical structures and lecture materials.
           </p>
         </header>
 
         <section
           className="ar-home-modules"
-          aria-label="Anatomy learning modules"
+          aria-label="Learning modules"
         >
           <Link
             href="/atlas"
@@ -66,31 +67,47 @@ export function HomeView() {
               </p>
             </div>
           </Link>
-        </section>
-
-        <section
-          className="ar-practice-panel"
-          aria-label="Practice canine anatomy identification"
-        >
-          <div className="ar-practice-panel-copy">
-            <span className="ar-module-icon is-subtle" aria-hidden="true">
-              <PracticeIcon size={20} />
-            </span>
-            <div className="ar-practice-panel-text">
-              <h2 className="ar-module-title">Test your knowledge</h2>
-              <p className="ar-module-desc">
-                Practice anatomical identification and review.
-              </p>
-            </div>
-          </div>
 
           <Link
             href="/practice"
-            className="ar-btn ar-btn-primary ar-practice-panel-cta"
+            className="ar-module-card"
             data-testid="home-practice-cta"
           >
-            <span>Start practice</span>
-            <ArrowRightIcon size={16} />
+            <div className="ar-module-card-top">
+              <span className="ar-module-icon" aria-hidden="true">
+                <PracticeIcon size={22} />
+              </span>
+              <span className="ar-module-arrow" aria-hidden="true">
+                <ArrowRightIcon size={18} />
+              </span>
+            </div>
+            <div className="ar-module-body">
+              <h2 className="ar-module-title">Practice &amp; Exams</h2>
+              <p className="ar-module-desc">
+                Test your anatomical knowledge.
+              </p>
+            </div>
+          </Link>
+
+          <Link
+            href="/study"
+            className="ar-module-card"
+            data-testid="home-study-cta"
+          >
+            <div className="ar-module-card-top">
+              <span className="ar-module-icon" aria-hidden="true">
+                <StudyIcon size={22} />
+              </span>
+              <span className="ar-module-arrow" aria-hidden="true">
+                <ArrowRightIcon size={18} />
+              </span>
+            </div>
+            <div className="ar-module-body">
+              <h2 className="ar-module-title">Study Materials</h2>
+              <p className="ar-module-desc">
+                Turn your lecture PDFs into summaries and personalized practice questions.
+              </p>
+            </div>
           </Link>
         </section>
       </div>

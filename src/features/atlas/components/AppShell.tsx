@@ -17,6 +17,7 @@ import {
   PracticeIcon,
   SearchIcon,
   SettingsIcon,
+  StudyIcon,
   SunIcon,
   WifiOffIcon,
 } from "./BrandIcons";
@@ -36,6 +37,11 @@ const DESKTOP_CENTER_NAV = [
     label: "Practice",
     match: (p: string) => p.startsWith("/practice"),
   },
+  {
+    href: "/study",
+    label: "Study",
+    match: (p: string) => p.startsWith("/study"),
+  },
 ] as const;
 
 const MOBILE_NAV_ITEMS = [
@@ -54,6 +60,12 @@ const MOBILE_NAV_ITEMS = [
     label: "Practice",
     icon: PracticeIcon,
     match: (p: string) => p.startsWith("/practice"),
+  },
+  {
+    href: "/study",
+    label: "Study",
+    icon: StudyIcon,
+    match: (p: string) => p.startsWith("/study"),
   },
   {
     href: "/settings",
