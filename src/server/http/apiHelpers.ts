@@ -1,5 +1,9 @@
 import { NextResponse } from "next/server";
 import type { AuthUser } from "@/domain/study/types";
+import {
+  AiBudgetExceededError,
+  AiProviderNotConfiguredError,
+} from "@/server/ai/provider";
 import { getCurrentUser } from "@/server/auth/session";
 import { DatabaseNotConfiguredError } from "@/server/db/pool";
 import { QuotaExceededError } from "@/server/quota/uploadQuota";
@@ -49,6 +53,18 @@ export function handleApiError(err: unknown): NextResponse {
     return privateJson(
       { error: err.message, code: err.code },
       err.statusCode
+    );
+  }
+  if (err instanceof AiBudgetExceededError) {
+    return privateJson(
+      { error: err.message, code: err.code },
+      429
+    );
+  }
+  if (err instanceof AiProviderNotConfiguredError) {
+    return privateJson(
+      { error: err.message, code: "AI_NOT_CONFIGURED" },
+      503
     );
   }
   if (err instanceof DatabaseNotConfiguredError) {
