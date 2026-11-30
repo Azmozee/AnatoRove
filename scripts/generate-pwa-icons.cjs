@@ -1,58 +1,119 @@
 "use strict";
+
+/**
+ * anatoRove Official Mint Light Brand & PWA Icon Generator (Zero Dependencies)
+ *
+ * Strictly preserves the exact geometry, curves, proportions, negative space,
+ * and anti-aliased edges of the original 1024x1024 anatoRove logo PNGs.
+ *
+ * Official Brand Colors:
+ *  - Mint Light App Icon Background: #EAF9E7
+ *  - Mint Light App Icon Symbol:     #013237
+ *  - Light Mode Transparent Logo:    #013237
+ *  - Dark Mode Transparent Logo:     #EAF9E7
+ */
+
 const fs = require("node:fs");
 const path = require("node:path");
 const zlib = require("node:zlib");
 
-const OUT_DIR = path.join(process.cwd(), "public", "icons");
+const ROOT = process.cwd();
+const ORIGINALS_DIR = path.join(ROOT, "assets", "logo", "originals");
+const LOGO_DIR = path.join(ROOT, "assets", "logo");
+const PUBLIC_DIR = path.join(ROOT, "public");
+const OUT_DIR = path.join(PUBLIC_DIR, "icons");
+
+const SRC_TRANSPARENT = path.join(
+  ORIGINALS_DIR,
+  "anatorove-logo-light-teal-transparent.png"
+);
+const SRC_APP_ICON = path.join(ORIGINALS_DIR, "anatorove-logo-app-icon.png");
+
+const MINT_BG = [0xea, 0xf9, 0xe7]; // #EAF9E7
+const DEEP_INK = [0x01, 0x32, 0x37]; // #013237
+
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
-// anatoRove AR Paw Monogram geometry (100x100 normalized viewBox)
-const TOES = [
-  { cx: 16.5, cy: 40.5, rx: 6.8, ry: 9.8, rot: -24 },
-  { cx: 37.8, cy: 23.5, rx: 7.4, ry: 10.8, rot: -8 },
-  { cx: 62.2, cy: 23.5, rx: 7.4, ry: 10.8, rot: 8 },
-  { cx: 83.5, cy: 40.5, rx: 6.8, ry: 9.8, rot: 24 },
-];
+// ---------------------------------------------------------------------------
+// Pure-Node PNG Decoder (8-bit RGBA)
+// ---------------------------------------------------------------------------
+function paeth(a, b, c) {
+  const p = a + b - c;
+  const pa = Math.abs(p - a);
+  const pb = Math.abs(p - b);
+  const pc = Math.abs(p - c);
+  if (pa <= pb && pa <= pc) return a;
+  if (pb <= pc) return b;
+  return c;
+}
 
-const PAD_OUTER =
-  "M 49.5 39.5 " +
-  "C 59.8 39.5 67.6 45.8 68.0 54.4 " +
-  "C 68.3 60.2 65.8 64.2 63.0 66.4 " +
-  "C 61.6 67.5 61.8 68.3 63.4 69.2 " +
-  "C 69.6 72.6 74.8 77.0 77.6 82.0 " +
-  "C 79.8 86.0 76.6 90.5 71.0 90.5 " +
-  "C 67.0 90.5 64.2 88.2 61.4 84.2 " +
-  "C 57.6 78.8 54.0 75.8 48.5 75.8 " +
-  "C 42.8 75.8 39.0 78.8 35.0 84.2 " +
-  "C 32.2 88.2 29.4 90.5 25.4 90.5 " +
-  "C 19.6 90.5 16.8 85.4 19.4 79.8 " +
-  "C 24.8 68.0 32.8 52.0 40.6 43.8 " +
-  "C 43.2 41.0 46.0 39.5 49.5 39.5 Z";
+function decodePng(filePath) {
+  const buf = fs.readFileSync(filePath);
+  const sig = [137, 80, 78, 71, 13, 10, 26, 10];
+  for (let i = 0; i < 8; i++) {
+    if (buf[i] !== sig[i]) {
+      throw new Error(`Invalid PNG signature: ${filePath}`);
+    }
+  }
 
-const PAD_COUNTER =
-  "M 48.6 50.2 " +
-  "C 52.0 50.2 56.2 53.6 56.0 58.0 " +
-  "C 55.8 61.6 53.0 63.6 48.6 63.6 " +
-  "L 42.4 63.6 " +
-  "C 39.2 63.6 38.0 61.4 39.6 58.4 " +
-  "C 41.2 55.4 43.4 52.6 45.2 51.2 " +
-  "C 46.2 50.4 47.4 50.2 48.6 50.2 Z";
+  let pos = 8;
+  let width = 0;
+  let height = 0;
+  let bitDepth = 0;
+  let colorType = 0;
+  const idats = [];
 
-// Write crisp SVG app icon with the AR Paw Monogram centered on brand teal #0f766e
-const svgContent = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" rx="112" fill="#0f766e"/>
-  <g transform="translate(66 66) scale(3.8)" fill="#ffffff">
-    <ellipse cx="16.5" cy="40.5" rx="6.8" ry="9.8" transform="rotate(-24 16.5 40.5)"/>
-    <ellipse cx="37.8" cy="23.5" rx="7.4" ry="10.8" transform="rotate(-8 37.8 23.5)"/>
-    <ellipse cx="62.2" cy="23.5" rx="7.4" ry="10.8" transform="rotate(8 62.2 23.5)"/>
-    <ellipse cx="83.5" cy="40.5" rx="6.8" ry="9.8" transform="rotate(24 83.5 40.5)"/>
-    <path fill-rule="evenodd" clip-rule="evenodd" d="M49.5 39.5C59.8 39.5 67.6 45.8 68 54.4C68.3 60.2 65.8 64.2 63 66.4C61.6 67.5 61.8 68.3 63.4 69.2C69.6 72.6 74.8 77 77.6 82C79.8 86 76.6 90.5 71 90.5C67 90.5 64.2 88.2 61.4 84.2C57.6 78.8 54 75.8 48.5 75.8C42.8 75.8 39 78.8 35 84.2C32.2 88.2 29.4 90.5 25.4 90.5C19.6 90.5 16.8 85.4 19.4 79.8C24.8 68 32.8 52 40.6 43.8C43.2 41 46 39.5 49.5 39.5ZM48.6 50.2C47.4 50.2 46.2 50.4 45.2 51.2C43.4 52.6 41.2 55.4 39.6 58.4C38 61.4 39.2 63.6 42.4 63.6H48.6C53 63.6 55.8 61.6 56 58C56.2 53.6 52 50.2 48.6 50.2Z"/>
-  </g>
-</svg>
-`;
-fs.writeFileSync(path.join(OUT_DIR, "icon.svg"), svgContent, "utf8");
+  while (pos < buf.length) {
+    const len = buf.readUInt32BE(pos);
+    const type = buf.toString("ascii", pos + 4, pos + 8);
+    const data = buf.subarray(pos + 8, pos + 8 + len);
+    if (type === "IHDR") {
+      width = data.readUInt32BE(0);
+      height = data.readUInt32BE(4);
+      bitDepth = data[8];
+      colorType = data[9];
+    } else if (type === "IDAT") {
+      idats.push(data);
+    } else if (type === "IEND") {
+      break;
+    }
+    pos += 12 + len;
+  }
 
-// Pure Node PNG encoder (no native deps)
+  if (bitDepth !== 8 || colorType !== 6) {
+    throw new Error(
+      `Unsupported PNG format (${bitDepth}-bit, colorType=${colorType}) in ${filePath}`
+    );
+  }
+
+  const raw = zlib.inflateSync(Buffer.concat(idats));
+  const rgba = Buffer.alloc(width * height * 4);
+  const stride = width * 4;
+
+  for (let y = 0; y < height; y++) {
+    const filter = raw[y * (stride + 1)];
+    const rowOff = y * (stride + 1) + 1;
+    const outOff = y * stride;
+    for (let x = 0; x < stride; x++) {
+      const val = raw[rowOff + x];
+      const a = x >= 4 ? rgba[outOff + x - 4] : 0;
+      const b = y > 0 ? rgba[outOff - stride + x] : 0;
+      const c = x >= 4 && y > 0 ? rgba[outOff - stride + x - 4] : 0;
+      let res = val;
+      if (filter === 1) res = (val + a) & 255;
+      else if (filter === 2) res = (val + b) & 255;
+      else if (filter === 3) res = (val + ((a + b) >> 1)) & 255;
+      else if (filter === 4) res = (val + paeth(a, b, c)) & 255;
+      rgba[outOff + x] = res;
+    }
+  }
+
+  return { width, height, rgba };
+}
+
+// ---------------------------------------------------------------------------
+// Pure-Node PNG Encoder (8-bit RGBA, level 9 deflate)
+// ---------------------------------------------------------------------------
 function crc32(buf) {
   let c = 0xffffffff;
   for (let i = 0; i < buf.length; i++) {
@@ -99,169 +160,359 @@ function encodePng(width, height, rgba) {
   ]);
 }
 
-function samplePath(d, steps = 32) {
-  const tokens = d.match(/[a-zA-Z]|[-+]?(?:\d*\.\d+|\d+)/g) || [];
-  let i = 0;
-  const polys = [];
-  let cur = [];
-  let x = 0,
-    y = 0,
-    sx = 0,
-    sy = 0;
-  let cmd = "";
-  const num = () => parseFloat(tokens[i++]);
+// ---------------------------------------------------------------------------
+// Pure-Node Multi-Resolution ICO Encoder (embeds crisp PNG frames)
+// ---------------------------------------------------------------------------
+function encodeIco(pngFrames) {
+  const header = Buffer.alloc(6);
+  header.writeUInt16LE(0, 0); // reserved
+  header.writeUInt16LE(1, 2); // type 1 = ICO
+  header.writeUInt16LE(pngFrames.length, 4);
 
-  while (i < tokens.length) {
-    if (/^[a-zA-Z]$/.test(tokens[i])) {
-      cmd = tokens[i++];
-    }
-    if (cmd === "M") {
-      if (cur.length > 2) polys.push(cur);
-      x = num();
-      y = num();
-      sx = x;
-      sy = y;
-      cur = [[x, y]];
-      cmd = "L";
-    } else if (cmd === "L") {
-      x = num();
-      y = num();
-      cur.push([x, y]);
-    } else if (cmd === "C") {
-      const x1 = num(),
-        y1 = num(),
-        x2 = num(),
-        y2 = num(),
-        x3 = num(),
-        y3 = num();
-      for (let s = 1; s <= steps; s++) {
-        const t = s / steps;
-        const u = 1 - t;
-        const px =
-          u * u * u * x + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t * x3;
-        const py =
-          u * u * u * y + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y3;
-        cur.push([px, py]);
-      }
-      x = x3;
-      y = y3;
-    } else if (cmd === "Z" || cmd === "z") {
-      if (cur.length > 2) polys.push(cur);
-      cur = [];
-      x = sx;
-      y = sy;
-      cmd = "";
-    }
+  const dirEntries = [];
+  let offset = 6 + pngFrames.length * 16;
+
+  for (const frame of pngFrames) {
+    const entry = Buffer.alloc(16);
+    entry[0] = frame.size >= 256 ? 0 : frame.size;
+    entry[1] = frame.size >= 256 ? 0 : frame.size;
+    entry[2] = 0; // color palette
+    entry[3] = 0; // reserved
+    entry.writeUInt16LE(1, 4); // planes
+    entry.writeUInt16LE(32, 6); // bpp
+    entry.writeUInt32LE(frame.png.length, 8);
+    entry.writeUInt32LE(offset, 12);
+    dirEntries.push(entry);
+    offset += frame.png.length;
   }
-  if (cur.length > 2) polys.push(cur);
-  return polys;
+
+  return Buffer.concat([
+    header,
+    ...dirEntries,
+    ...pngFrames.map((f) => f.png),
+  ]);
 }
 
-function makeEllipsePoly(cx, cy, rx, ry, angleDeg, steps = 48) {
-  const rad = (angleDeg * Math.PI) / 180;
-  const cos = Math.cos(rad);
-  const sin = Math.sin(rad);
-  const poly = [];
-  for (let i = 0; i < steps; i++) {
-    const a = (i / steps) * Math.PI * 2;
-    const lx = rx * Math.cos(a);
-    const ly = ry * Math.sin(a);
-    poly.push([cx + lx * cos - ly * sin, cy + lx * sin + ly * cos]);
-  }
-  return poly;
-}
+// ---------------------------------------------------------------------------
+// Premultiplied Area-Averaged Resampling (smooth anti-aliased downscaling)
+// ---------------------------------------------------------------------------
+function resizeRgbaPremultiplied(src, srcW, srcH, dstW, dstH) {
+  const dst = Buffer.alloc(dstW * dstH * 4);
+  const scaleX = srcW / dstW;
+  const scaleY = srcH / dstH;
 
-function pointInPoly(px, py, poly) {
-  let inside = false;
-  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-    const xi = poly[i][0],
-      yi = poly[i][1];
-    const xj = poly[j][0],
-      yj = poly[j][1];
-    const intersect =
-      yi > py !== yj > py && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi;
-    if (intersect) inside = !inside;
-  }
-  return inside;
-}
+  for (let y = 0; y < dstH; y++) {
+    const sy0 = y * scaleY;
+    const sy1 = (y + 1) * scaleY;
+    const iy0 = Math.floor(sy0);
+    const iy1 = Math.min(srcH - 1, Math.ceil(sy1) - 1);
 
-const SHAPES = [
-  ...TOES.map((t) => ({ polys: [makeEllipsePoly(t.cx, t.cy, t.rx, t.ry, t.rot)] })),
-  { polys: [...samplePath(PAD_OUTER, 36), ...samplePath(PAD_COUNTER, 28)] },
-];
+    for (let x = 0; x < dstW; x++) {
+      const sx0 = x * scaleX;
+      const sx1 = (x + 1) * scaleX;
+      const ix0 = Math.floor(sx0);
+      const ix1 = Math.min(srcW - 1, Math.ceil(sx1) - 1);
 
-function pointInMark(u, v) {
-  for (let s = 0; s < SHAPES.length; s++) {
-    const polys = SHAPES[s].polys;
-    let count = 0;
-    for (let p = 0; p < polys.length; p++) {
-      if (pointInPoly(u, v, polys[p])) count++;
-    }
-    if (count % 2 === 1) return true;
-  }
-  return false;
-}
+      let sumA = 0;
+      let sumR = 0;
+      let sumG = 0;
+      let sumB = 0;
+      let sumWeight = 0;
 
-function renderIcon(size, maskable) {
-  const buf = Buffer.alloc(size * size * 4);
-  const bgR = 15,
-    bgG = 118,
-    bgB = 110; // #0f766e
-  const fgR = 255,
-    fgG = 255,
-    fgB = 255; // #ffffff
-  const pad = maskable ? 0.2 : 0.13;
-  const radius = maskable ? 0 : size * 0.21875; // 112 / 512
-  const scale = 1 - pad * 2;
-  const samples = 4;
+      for (let sy = iy0; sy <= iy1; sy++) {
+        const wy = Math.min(sy + 1, sy1) - Math.max(sy, sy0);
+        if (wy <= 0) continue;
+        const rowOffset = sy * srcW * 4;
 
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      let alphaBg = 1;
-      if (radius > 0) {
-        const dx = Math.max(radius - x, 0, x - (size - 1 - radius));
-        const dy = Math.max(radius - y, 0, y - (size - 1 - radius));
-        const d = Math.hypot(dx, dy);
-        if (d > radius + 0.5) alphaBg = 0;
-        else if (d > radius - 0.5) alphaBg = radius + 0.5 - d;
-      }
-
-      let fg = 0;
-      if (alphaBg > 0) {
-        let hits = 0;
-        for (let sy = 0; sy < samples; sy++) {
-          const py = (y + (sy + 0.5) / samples) / size;
-          const v = ((py - pad) / scale) * 100;
-          if (v < 8 || v > 95) continue;
-          for (let sx = 0; sx < samples; sx++) {
-            const px = (x + (sx + 0.5) / samples) / size;
-            const u = ((px - pad) / scale) * 100;
-            if (u < 6 || u > 94) continue;
-            if (pointInMark(u, v)) hits++;
-          }
+        for (let sx = ix0; sx <= ix1; sx++) {
+          const wx = Math.min(sx + 1, sx1) - Math.max(sx, sx0);
+          if (wx <= 0) continue;
+          const w = wx * wy;
+          const idx = rowOffset + sx * 4;
+          const a = src[idx + 3] / 255;
+          sumWeight += w;
+          sumA += a * w;
+          sumR += src[idx] * a * w;
+          sumG += src[idx + 1] * a * w;
+          sumB += src[idx + 2] * a * w;
         }
-        fg = hits / (samples * samples);
       }
 
-      const r = Math.round(bgR * (1 - fg) + fgR * fg);
-      const g = Math.round(bgG * (1 - fg) + fgG * fg);
-      const b = Math.round(bgB * (1 - fg) + fgB * fg);
-      const a = Math.round(alphaBg * 255);
-
-      const idx = (y * size + x) * 4;
-      buf[idx] = r;
-      buf[idx + 1] = g;
-      buf[idx + 2] = b;
-      buf[idx + 3] = a;
+      const outIdx = (y * dstW + x) * 4;
+      if (sumWeight > 0 && sumA > 1e-6) {
+        const outA = sumA / sumWeight;
+        dst[outIdx] = Math.min(255, Math.round(sumR / sumA));
+        dst[outIdx + 1] = Math.min(255, Math.round(sumG / sumA));
+        dst[outIdx + 2] = Math.min(255, Math.round(sumB / sumA));
+        dst[outIdx + 3] = Math.min(255, Math.round(outA * 255));
+      }
     }
   }
 
-  return encodePng(size, size, buf);
+  return dst;
 }
 
-fs.writeFileSync(path.join(OUT_DIR, "icon-192.png"), renderIcon(192, false));
-fs.writeFileSync(path.join(OUT_DIR, "icon-512.png"), renderIcon(512, false));
-fs.writeFileSync(path.join(OUT_DIR, "icon-maskable-512.png"), renderIcon(512, true));
+/**
+ * Recolors a transparent 1024x1024 original symbol PNG while preserving
+ * 100% of its original anti-aliased alpha channel.
+ */
+function recolorTransparent(srcRgba, width, height, rgb) {
+  const out = Buffer.alloc(width * height * 4);
+  for (let i = 0; i < width * height * 4; i += 4) {
+    const a = srcRgba[i + 3];
+    if (a > 0) {
+      out[i] = rgb[0];
+      out[i + 1] = rgb[1];
+      out[i + 2] = rgb[2];
+      out[i + 3] = a;
+    }
+  }
+  return out;
+}
+
+/**
+ * Crops the transparent symbol tightly to a centered square with minimal margin
+ * so it sits optically aligned beside the navbar wordmark.
+ */
+function cropSquareSymbol(srcRgba, srcW, srcH, marginRatio = 0.04) {
+  let minX = srcW;
+  let minY = srcH;
+  let maxX = 0;
+  let maxY = 0;
+
+  for (let y = 0; y < srcH; y++) {
+    for (let x = 0; x < srcW; x++) {
+      if (srcRgba[(y * srcW + x) * 4 + 3] > 2) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+
+  const bw = maxX - minX + 1;
+  const bh = maxY - minY + 1;
+  const maxDim = Math.max(bw, bh);
+  const pad = Math.round(maxDim * marginRatio);
+  const boxSize = maxDim + pad * 2;
+  const out = Buffer.alloc(boxSize * boxSize * 4);
+
+  const offsetX = Math.floor((boxSize - bw) / 2);
+  const offsetY = Math.floor((boxSize - bh) / 2);
+
+  for (let y = 0; y < bh; y++) {
+    for (let x = 0; x < bw; x++) {
+      const sIdx = ((minY + y) * srcW + (minX + x)) * 4;
+      const dIdx = ((offsetY + y) * boxSize + (offsetX + x)) * 4;
+      out[dIdx] = srcRgba[sIdx];
+      out[dIdx + 1] = srcRgba[sIdx + 1];
+      out[dIdx + 2] = srcRgba[sIdx + 2];
+      out[dIdx + 3] = srcRgba[sIdx + 3];
+    }
+  }
+
+  return { width: boxSize, height: boxSize, rgba: out };
+}
+
+/**
+ * Recolors the original 1024x1024 app icon directly (preserving exact outer squircle
+ * silhouette AND exact inner symbol proportions, curves, and anti-aliasing!).
+ * In the original app icon:
+ *  - outer background pixels are solid dark teal (~[9, 108, 100])
+ *  - inner symbol pixels are solid white ([255, 255, 255])
+ *  - anti-aliased inner edge is a linear blend between teal and white
+ *  - outer squircle edge uses the PNG alpha channel.
+ */
+function recolorOriginalAppIconToMintLight(srcRgba, width, height) {
+  const out = Buffer.alloc(width * height * 4);
+  // Sample exact teal background RGB from interior near top-center (x=512, y=60)
+  const sampleIdx = (60 * width + 512) * 4;
+  const origBgR = srcRgba[sampleIdx];
+  const origBgG = srcRgba[sampleIdx + 1];
+  const origBgB = srcRgba[sampleIdx + 2];
+
+  // Distance vector from original teal background to white symbol (255,255,255)
+  const dR = 255 - origBgR;
+  const dG = 255 - origBgG;
+  const dB = 255 - origBgB;
+  const dLenSq = dR * dR + dG * dG + dB * dB;
+
+  for (let i = 0; i < width * height * 4; i += 4) {
+    const a = srcRgba[i + 3];
+    if (a === 0) continue;
+
+    // Project pixel color onto [origBg -> white] to recover exact anti-aliased symbol coverage t in [0, 1]
+    const vR = srcRgba[i] - origBgR;
+    const vG = srcRgba[i + 1] - origBgG;
+    const vB = srcRgba[i + 2] - origBgB;
+    let t = (vR * dR + vG * dG + vB * dB) / dLenSq;
+    if (t < 0) t = 0;
+    else if (t > 1) t = 1;
+
+    out[i] = Math.round(MINT_BG[0] * (1 - t) + DEEP_INK[0] * t);
+    out[i + 1] = Math.round(MINT_BG[1] * (1 - t) + DEEP_INK[1] * t);
+    out[i + 2] = Math.round(MINT_BG[2] * (1 - t) + DEEP_INK[2] * t);
+    out[i + 3] = a;
+  }
+
+  return out;
+}
+
+/**
+ * Composes a full-bleed flat square Mint Light icon (NO baked-in rounded corners!)
+ * using the exact original transparent symbol scaled cleanly inside a safe zone.
+ */
+function composeFullBleedMintIcon(croppedSymbol, size, symbolScale) {
+  const targetSymSize = Math.max(1, Math.round(size * symbolScale));
+  const scaledSym = resizeRgbaPremultiplied(
+    croppedSymbol.rgba,
+    croppedSymbol.width,
+    croppedSymbol.height,
+    targetSymSize,
+    targetSymSize
+  );
+
+  const out = Buffer.alloc(size * size * 4);
+  for (let i = 0; i < size * size * 4; i += 4) {
+    out[i] = MINT_BG[0];
+    out[i + 1] = MINT_BG[1];
+    out[i + 2] = MINT_BG[2];
+    out[i + 3] = 255;
+  }
+
+  const offX = Math.floor((size - targetSymSize) / 2);
+  const offY = Math.floor((size - targetSymSize) / 2);
+
+  for (let y = 0; y < targetSymSize; y++) {
+    for (let x = 0; x < targetSymSize; x++) {
+      const sIdx = (y * targetSymSize + x) * 4;
+      const t = scaledSym[sIdx + 3] / 255;
+      if (t <= 0) continue;
+      const dIdx = ((offY + y) * size + (offX + x)) * 4;
+      out[dIdx] = Math.round(MINT_BG[0] * (1 - t) + DEEP_INK[0] * t);
+      out[dIdx + 1] = Math.round(MINT_BG[1] * (1 - t) + DEEP_INK[1] * t);
+      out[dIdx + 2] = Math.round(MINT_BG[2] * (1 - t) + DEEP_INK[2] * t);
+      out[dIdx + 3] = 255;
+    }
+  }
+
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// Generate All Official Mint Light Brand Assets & PWA Icons
+// ---------------------------------------------------------------------------
+const origTransparent = decodePng(SRC_TRANSPARENT);
+const origAppIcon = decodePng(SRC_APP_ICON);
+
+// 1. High-res 1024x1024 master assets in assets/logo/
+const lightMaster1024 = recolorTransparent(
+  origTransparent.rgba,
+  origTransparent.width,
+  origTransparent.height,
+  DEEP_INK
+);
+const darkMaster1024 = recolorTransparent(
+  origTransparent.rgba,
+  origTransparent.width,
+  origTransparent.height,
+  MINT_BG
+);
+const mintAppIcon1024 = recolorOriginalAppIconToMintLight(
+  origAppIcon.rgba,
+  origAppIcon.width,
+  origAppIcon.height
+);
+
+fs.writeFileSync(
+  path.join(LOGO_DIR, "anatorove-logo-light-transparent.png"),
+  encodePng(1024, 1024, lightMaster1024)
+);
+fs.writeFileSync(
+  path.join(LOGO_DIR, "anatorove-logo-dark-transparent.png"),
+  encodePng(1024, 1024, darkMaster1024)
+);
+fs.writeFileSync(
+  path.join(LOGO_DIR, "anatorove-logo-mint-light-app-icon.png"),
+  encodePng(1024, 1024, mintAppIcon1024)
+);
+
+// 2. Crisp Transparent Navigation Logos (256x256 tightly cropped for Retina nav header)
+const croppedLight = cropSquareSymbol(lightMaster1024, 1024, 1024, 0.03);
+const croppedDark = cropSquareSymbol(darkMaster1024, 1024, 1024, 0.03);
+
+fs.writeFileSync(
+  path.join(OUT_DIR, "logo-light.png"),
+  encodePng(
+    256,
+    256,
+    resizeRgbaPremultiplied(
+      croppedLight.rgba,
+      croppedLight.width,
+      croppedLight.height,
+      256,
+      256
+    )
+  )
+);
+fs.writeFileSync(
+  path.join(OUT_DIR, "logo-dark.png"),
+  encodePng(
+    256,
+    256,
+    resizeRgbaPremultiplied(
+      croppedDark.rgba,
+      croppedDark.width,
+      croppedDark.height,
+      256,
+      256
+    )
+  )
+);
+
+// 3. Standard Mint Light Icons (all required sizes)
+// Favicons & "any" PWA icons use exact recolored original squircle app icon;
+// Apple Touch Icon (180x180) uses full-bleed Mint Light square (iOS applies its own corner mask).
+const standardSizes = [16, 32, 48, 96, 144, 192, 512];
+const icoFrames = [];
+
+for (const size of standardSizes) {
+  const resized = resizeRgbaPremultiplied(
+    mintAppIcon1024,
+    1024,
+    1024,
+    size,
+    size
+  );
+  const png = encodePng(size, size, resized);
+  fs.writeFileSync(path.join(OUT_DIR, `icon-${size}.png`), png);
+  if (size === 16 || size === 32 || size === 48) {
+    icoFrames.push({ size, png });
+  }
+}
+
+// Apple Touch Icon (180x180, full-bleed flat #EAF9E7 square, 66% centered symbol)
+const apple180 = composeFullBleedMintIcon(croppedLight, 180, 0.66);
+fs.writeFileSync(path.join(OUT_DIR, "icon-180.png"), encodePng(180, 180, apple180));
+
+// Multi-resolution favicon.ico (16x16, 32x32, 48x48)
+fs.writeFileSync(path.join(PUBLIC_DIR, "favicon.ico"), encodeIco(icoFrames));
+
+// 4. Separate Maskable PWA Icons (full-bleed #EAF9E7 square, NO rounded corners, generous 21% safe-area padding -> 58% symbol)
+for (const size of [192, 512]) {
+  const maskableRgba = composeFullBleedMintIcon(croppedLight, size, 0.58);
+  fs.writeFileSync(
+    path.join(OUT_DIR, `icon-maskable-${size}.png`),
+    encodePng(size, size, maskableRgba)
+  );
+}
+
 console.log(
-  "Generated PWA icons in public/icons/: icon.svg, icon-192.png, icon-512.png, icon-maskable-512.png"
+  "Generated Mint Light brand assets in assets/logo/, public/favicon.ico, and public/icons/:\n" +
+    "  - logo-light.png (#013237 transparent, 256x256)\n" +
+    "  - logo-dark.png (#EAF9E7 transparent, 256x256)\n" +
+    "  - icon-16, 32, 48, 96, 144, 180 (apple), 192, 512 (.png)\n" +
+    "  - icon-maskable-192.png, icon-maskable-512.png (full-bleed safe-area)\n" +
+    "  - public/favicon.ico (16/32/48 multi-res)"
 );

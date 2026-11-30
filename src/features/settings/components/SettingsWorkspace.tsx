@@ -7,6 +7,7 @@ import {
   BodyMapIcon,
   CheckCircleIcon,
   DownloadsIcon,
+  MintLightAppIcon,
   MonitorIcon,
   MoonIcon,
   ResetIcon,
@@ -156,14 +157,17 @@ export function SettingsWorkspace() {
           aria-labelledby="settings-offline-heading"
         >
           <div className="ar-settings-card-head">
-            <div>
-              <h2 id="settings-offline-heading" className="ar-settings-heading">
-                Offline Study &amp; App Install
-              </h2>
-              <p className="ar-settings-desc">
-                Download canine anatomy packs for offline access or install
-                anatoRove as a standalone app.
-              </p>
+            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+              <MintLightAppIcon size={44} />
+              <div>
+                <h2 id="settings-offline-heading" className="ar-settings-heading">
+                  Offline Study &amp; App Install
+                </h2>
+                <p className="ar-settings-desc">
+                  Download canine anatomy packs for offline access or install
+                  anatoRove as a standalone app.
+                </p>
+              </div>
             </div>
             <span
               className={`ar-badge ${swRegistered ? "ar-badge-ok" : "ar-badge-draft"}`}

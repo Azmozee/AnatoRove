@@ -136,9 +136,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="ar-topbar-inner">
           <div className="ar-topbar-left">
             <Link href="/" className="ar-brand" aria-label="anatoRove home">
-              <span className="ar-brand-badge" aria-hidden="true">
-                <BrandMarkIcon size={18} />
-              </span>
+              <BrandMarkIcon size={26} />
               <span className="ar-wordmark">anatoRove</span>
             </Link>
           </div>

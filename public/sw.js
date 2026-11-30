@@ -5,7 +5,7 @@
  *    into named `anatorove-pack-*` caches when the student downloads a study pack.
  */
 
-const SHELL_CACHE = "anatorove-shell-v5";
+const SHELL_CACHE = "anatorove-shell-v6";
 const PACK_CACHE_PREFIX = "anatorove-pack-";
 const SPECIMEN_CACHE = "anatorove-specimens-v1";
 const SHELL_ROUTES = [
@@ -17,9 +17,19 @@ const SHELL_ROUTES = [
   "/settings",
   "/downloads",
   "/manifest.webmanifest",
+  "/favicon.ico",
+  "/icons/logo-light.png",
+  "/icons/logo-dark.png",
+  "/icons/icon-16.png",
+  "/icons/icon-32.png",
+  "/icons/icon-48.png",
+  "/icons/icon-96.png",
+  "/icons/icon-144.png",
+  "/icons/icon-180.png",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
-  "/icons/icon.svg",
+  "/icons/icon-maskable-192.png",
+  "/icons/icon-maskable-512.png",
 ];
 
 self.addEventListener("install", (event) => {
@@ -172,6 +182,7 @@ self.addEventListener("fetch", (event) => {
   if (
     url.pathname.startsWith("/_next/static/") ||
     url.pathname.startsWith("/icons/") ||
+    url.pathname === "/favicon.ico" ||
     url.pathname === "/manifest.webmanifest"
   ) {
     event.respondWith(

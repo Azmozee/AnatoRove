@@ -8,6 +8,7 @@ import {
   AlertTriangleIcon,
   CheckCircleIcon,
   DownloadsIcon,
+  MintLightAppIcon,
   PracticeIcon,
   ResetIcon,
   XCircleIcon,
@@ -327,14 +328,21 @@ export function DownloadsWorkspace() {
       </div>
 
       {/* SECTION 3: Separate "Install app" PWA Section */}
-      <section className="ar-install-card" aria-label="Install AnatoRove app">
+      <section className="ar-install-card" aria-label="Install anatoRove app">
         <div className="ar-install-left">
-          <span className="ar-badge ar-badge-teal">
-            PWA MANIFEST · STANDALONE MODE
-          </span>
-          <h2 className="ar-install-title">Install app on your device</h2>
+          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+            <MintLightAppIcon size={44} />
+            <div>
+              <span className="ar-badge ar-badge-teal">
+                PWA · STANDALONE APP
+              </span>
+              <h2 className="ar-install-title" style={{ marginTop: "4px" }}>
+                Install app on your device
+              </h2>
+            </div>
+          </div>
           <p className="ar-install-desc">
-            Installing adds AnatoRove as a standalone app icon on your Android home
+            Installing adds anatoRove as a standalone app icon on your Android home
             screen or desktop without requiring an app store. Ordinary browser access
             always remains available.
           </p>

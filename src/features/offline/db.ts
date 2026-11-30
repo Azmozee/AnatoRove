@@ -25,6 +25,7 @@ export interface StoredPackRecord {
 
 export interface PracticeSessionRecord {
   sessionId: string;
+  mode?: "identification" | "exam";
   diagramId: string;
   diagramTitle: string;
   score: number;
@@ -32,6 +33,10 @@ export interface PracticeSessionRecord {
   missedStructureIds: string[];
   completedAt: string;
   wasOffline: boolean;
+  elapsedSeconds?: number;
+  systemFilter?: string;
+  regionFilter?: string;
+  difficulty?: string;
 }
 
 export interface LocalIssueReport {

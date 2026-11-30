@@ -40,7 +40,7 @@ import {
 } from "./BrandIcons";
 
 export interface PracticePinStatus {
-  kind: "correct" | "wrong" | "target";
+  kind: "correct" | "wrong" | "target" | "highlight";
   label?: string;
 }
 
@@ -721,7 +721,9 @@ export const DiagramStage = React.memo(function DiagramStage({
                       aria-pressed={isSelected}
                       data-testid="diagram-pin"
                       data-structure-id={
-                        practiceMode && !pStatus ? undefined : marker.structureId
+                        practiceMode && (!pStatus || pStatus.kind === "highlight")
+                          ? undefined
+                          : marker.structureId
                       }
                       data-norm-x={marker.x}
                       data-norm-y={marker.y}
@@ -733,7 +735,9 @@ export const DiagramStage = React.memo(function DiagramStage({
                             ? "✕"
                             : pStatus?.kind === "target"
                               ? "★"
-                              : ""}
+                              : pStatus?.kind === "highlight"
+                                ? "?"
+                                : ""}
                       </span>
                     </button>
                   );

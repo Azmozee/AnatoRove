@@ -1,50 +1,53 @@
 import React from "react";
 
-export function BrandMarkIcon({ size = 20 }: { size?: number }) {
+/**
+ * Official theme-aware transparent anatoRove logo symbol.
+ * Renders exact original high-resolution silhouette:
+ *  - Light mode: #013237 (/icons/logo-light.png)
+ *  - Dark mode:  #EAF9E7 (/icons/logo-dark.png)
+ * Visibility switches synchronously via CSS [data-theme="dark"] with zero flash.
+ */
+export function BrandMarkIcon({ size = 26 }: { size?: number }) {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 100 100"
-      fill="none"
+    <span
+      className="ar-brand-logo-wrap"
+      style={{ width: size, height: size }}
       aria-hidden="true"
     >
-      <g fill="currentColor">
-        <ellipse
-          cx="16.5"
-          cy="40.5"
-          rx="6.8"
-          ry="9.8"
-          transform="rotate(-24 16.5 40.5)"
-        />
-        <ellipse
-          cx="37.8"
-          cy="23.5"
-          rx="7.4"
-          ry="10.8"
-          transform="rotate(-8 37.8 23.5)"
-        />
-        <ellipse
-          cx="62.2"
-          cy="23.5"
-          rx="7.4"
-          ry="10.8"
-          transform="rotate(8 62.2 23.5)"
-        />
-        <ellipse
-          cx="83.5"
-          cy="40.5"
-          rx="6.8"
-          ry="9.8"
-          transform="rotate(24 83.5 40.5)"
-        />
-        <path
-          fillRule="evenodd"
-          clipRule="evenodd"
-          d="M49.5 39.5C59.8 39.5 67.6 45.8 68 54.4C68.3 60.2 65.8 64.2 63 66.4C61.6 67.5 61.8 68.3 63.4 69.2C69.6 72.6 74.8 77 77.6 82C79.8 86 76.6 90.5 71 90.5C67 90.5 64.2 88.2 61.4 84.2C57.6 78.8 54 75.8 48.5 75.8C42.8 75.8 39 78.8 35 84.2C32.2 88.2 29.4 90.5 25.4 90.5C19.6 90.5 16.8 85.4 19.4 79.8C24.8 68 32.8 52 40.6 43.8C43.2 41 46 39.5 49.5 39.5ZM48.6 50.2C47.4 50.2 46.2 50.4 45.2 51.2C43.4 52.6 41.2 55.4 39.6 58.4C38 61.4 39.2 63.6 42.4 63.6H48.6C53 63.6 55.8 61.6 56 58C56.2 53.6 52 50.2 48.6 50.2Z"
-        />
-      </g>
-    </svg>
+      <img
+        src="/icons/logo-light.png"
+        alt=""
+        width={size}
+        height={size}
+        className="ar-brand-logo-img ar-brand-logo-light"
+        decoding="async"
+      />
+      <img
+        src="/icons/logo-dark.png"
+        alt=""
+        width={size}
+        height={size}
+        className="ar-brand-logo-img ar-brand-logo-dark"
+        decoding="async"
+      />
+    </span>
+  );
+}
+
+/**
+ * Official Mint Light app icon (#EAF9E7 background, #013237 symbol).
+ * Remains Mint Light in both light and dark modes for installation UI consistency.
+ */
+export function MintLightAppIcon({ size = 44 }: { size?: number }) {
+  return (
+    <img
+      src="/icons/icon-192.png"
+      alt="anatoRove app icon"
+      width={size}
+      height={size}
+      className="ar-app-icon-preview"
+      decoding="async"
+    />
   );
 }
 
@@ -448,6 +451,77 @@ export function PanelLeftIcon({ size = 16 }: { size?: number }) {
         stroke="currentColor"
         strokeWidth="1.85"
         strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function ClipboardCheckIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M9 4.5h6a1.5 1.5 0 0 1 1.5 1.5v1H7.5V6A1.5 1.5 0 0 1 9 4.5Z"
+        stroke="currentColor"
+        strokeWidth="1.85"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M7.5 6H6a2 2 0 0 0-2 2v11.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-1.5"
+        stroke="currentColor"
+        strokeWidth="1.85"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="m9 14 2.1 2.1L15.5 11.7"
+        stroke="currentColor"
+        strokeWidth="1.85"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function FlagIcon({ size = 15, filled = false }: { size?: number; filled?: boolean }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M5 4v16M5 5h11.5l-2.2 4.5 2.2 4.5H5"
+        fill={filled ? "currentColor" : "none"}
+        stroke="currentColor"
+        strokeWidth="1.85"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function ClockIcon({ size = 15 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.85" />
+      <path
+        d="M12 7.5V12l3 2"
+        stroke="currentColor"
+        strokeWidth="1.85"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function ChevronLeftIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="m14.5 6.5-5.5 5.5 5.5 5.5"
+        stroke="currentColor"
+        strokeWidth="1.85"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );

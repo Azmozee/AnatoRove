@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { PracticeWorkspace } from "@/features/practice/components/PracticeWorkspace";
 
 export const metadata: Metadata = {
-  title: "Identification Practice",
+  title: "Practice & Mock Exams",
 };
 
 export const dynamic = "force-dynamic";
